@@ -2,7 +2,7 @@
 
 A practice game for people applying to full-time, tenure-track faculty jobs at California community colleges, with a chemistry focus. Made by Dr. Dan (ItsDrDan).
 
-**Modes:** 🗺️ The Path (8 stops from the posting to tenure) · 📝 Packet Clinic · 🎤 Interview Room · 🧪 Demo Planner · 🏁 Full Hiring Cycle · ⏱️ Mock Interview.
+**Modes:** 🗺️ The Path (8 stops from the posting to tenure) · 📝 Packet Clinic · 🎤 Interview Room (with a 🔥 Chemistry expertise round of hard content questions) · 🧪 Demo Planner · 🏁 Full Hiring Cycle · ⏱️ Mock Interview.
 
 Deep links: `?mode=path|packet|interview|demo|cycle|mock`.
 

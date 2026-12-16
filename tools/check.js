@@ -14,7 +14,7 @@ const fs = require('fs'), path = require('path');
 const file = process.argv[2] || path.join(__dirname, '..', 'index.html');
 const src = fs.readFileSync(file, 'utf8');
 const core = src.split('/*CORE-START*/')[1].split('/*CORE-END*/')[0];
-const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,starsFor};')();
+const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,mockPick,starsFor};')();
 let fails = 0; const bad = m => { fails++; console.log('  ✗ ' + m); };
 const strip = s => String(s).replace(/<[^>]+>/g, '');
 
@@ -66,7 +66,30 @@ for (const q of K.IQ) {
   if (L[si] > 1.5 * other) bad(`${q.id}: strong answer is ${(L[si] / other).toFixed(1)}× longer than the others (length gives it away)`);
 }
 for (const c of Object.keys(K.CATS)) { if (!K.IQ.some(q => q.cat === c)) bad('category ' + c + ' has no questions'); if (!K.HINT_CAT[c]) bad('category ' + c + ' has no hint'); }
-const chemN = K.IQ.filter(q => q.cat === 'chem' || q.cat === 'safety').length;
+const EX = K.IQ.filter(q => q.cat === 'expert');
+if (EX.length < 12) bad('want at least 12 chemistry-expertise questions, have ' + EX.length);
+for (const q of EX) {   /* expertise is the hard round: no length tell at all */
+  const L = q.a.map(a => a[0].length), si = q.a.findIndex(a => K.tierOf(a[1]) === 2), other = Math.max(...L.filter((x, i) => i !== si));
+  if (L[si] > 1.25 * other) bad(`${q.id}: strong answer is ${(L[si] / other).toFixed(2)}× the longest other (expertise limit 1.25×)`);
+  L.forEach((x, i) => { if (i !== si && x < 0.6 * L[si]) bad(`${q.id}: answer ${i + 1} is much shorter than the strong one`); });
+}
+/* recompute every number the expertise answers state */
+const ans = id => K.IQ.find(q => q.id === id).a.map(a => a[0]).join(' ');
+const r1 = (x, d) => x.toFixed(d), nE = 240.0 / (2 * 12.011 + 6 * 1.008), nO = 480.0 / 31.998;
+const nums = {x1: [r1(nE, 2) + ' mol', r1(nO, 1) + ' mol', r1(nE * 3.5, 1) + ' mol'],
+  x2: [r1(nO * 4 / 7, 2) + ' mol', r1(nO * 4 / 7 * 22.4, 0) + ' L', r1(31.2 / (nO * 4 / 7 * 22.4) * 100, 1) + '%', r1(nE * 2 * 22.4, 0) + ' L', r1(31.2 / (nE * 2 * 22.4) * 100, 2) + '%'],
+  x4: [r1(-Math.log10((1e-8 + Math.sqrt(1e-16 + 4e-14)) / 2), 2)],
+  x10: ['+' + (5 * 2 - 1 + 8), '+' + (5 * 3 + 2)],
+  x11: [r1((293 / 283 - 1) * 100, 1) + '%']};
+for (const [id, list] of Object.entries(nums)) for (const n of list) if (!ans(id).includes(n)) bad(`${id}: expected the number ${n} in an answer`);
+/* every mock interview gets at least 2 expertise questions, even when all misses are other kinds */
+const nonEx = K.IQ.filter(q => q.cat !== 'expert');
+for (const m of [[], nonEx.slice(0, 3), nonEx.slice(0, 8)]) {
+  const pick = K.mockPick(m, K.IQ.filter(q => !m.includes(q)));
+  if (pick.length !== 6 || new Set(pick).size !== 6) bad('mockPick should give 6 different questions');
+  if (pick.filter(q => q.cat === 'expert').length < 2) bad('mock interview has fewer than 2 expertise questions');
+}
+const chemN = K.IQ.filter(q => q.cat === 'chem' || q.cat === 'safety' || q.cat === 'expert').length;
 if (chemN < 8) bad('want at least 8 chemistry or lab-safety questions, have ' + chemN);
 console.log(`  ${K.IQ.length} questions (${chemN} chemistry or lab safety)`);
 
