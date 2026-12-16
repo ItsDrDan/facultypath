@@ -1,6 +1,6 @@
 # Hired! art brief
 
-**Status (2026-12-16): no pictures yet.** The game draws its own logo (a flask with a graduation cap) and uses emoji on the mode tiles and badges. When pictures arrive, I wire them in; missing pictures keep the current look.
+**Status (2026-12-16): all 10 pictures done (v1.1).** Made in ChatGPT from the style block below; full-size PNGs are in `Study Games/Hired Faculty Path/art source/`. The game uses 256 px WebP for the logo and mode tiles, 800×450 WebP for the two story endings, and `share.jpg` (1200×630, cropped from the offer scene). If a picture fails to load, the game falls back to its own SVG logo and emoji.
 
 **10 pictures in all:**
 - A. Logo + share picture: 2 (`logo.webp` 512×512, `share.jpg` 1200×630)

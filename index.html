@@ -8,6 +8,10 @@
  Facts are kept general. Anything that varies by district or changes over time is in the "Check before you apply" panel.
  Not a study game: meta.json has "display": false, so it stays off the Study Hub list. -->
 <title>Hired! The Community College Faculty Path • ItsDrDan</title>
+<meta property="og:title" content="Hired! The Community College Faculty Path">
+<meta property="og:description" content="Practice applying for a full-time community college teaching job, with a chemistry focus.">
+<meta property="og:image" content="https://itsdrdan.github.io/facultypath/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="Practice applying for full-time community college faculty jobs, with a chemistry focus: the hiring path, the packet, interview questions with rubric feedback, a teaching demo planner and a full hiring cycle.">
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
@@ -29,7 +33,9 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .hero h1{margin:6px 0 4px;font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:900;letter-spacing:-.02em}
 .hero h1 .a{color:#e0675a}.hero h1 .b{background:linear-gradient(90deg,#4a5fc4,#2f8fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .subtitle{margin:0;color:var(--muted);font-size:15.5px}
-.logo{width:96px;flex:0 0 96px}.logo svg{display:block;width:100%;height:auto}
+.logo{width:96px;flex:0 0 96px}.logo svg{display:block;width:100%;height:auto}.logo img{display:block;width:100%;height:auto}.logo img+svg{display:none}
+.mode .ic img{width:52px;height:52px;margin:-5px;display:block;border-radius:50%}.mode .ic.art{background:none}
+.endart{display:block;width:min(100%,420px);margin:10px auto 0;border-radius:18px}
 .modes>.dd-group,.modes>.dd-mgroup>.dd-group{grid-column:1/-1;margin:6px 0 0}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
 .mode{cursor:pointer;text-align:left;border:2px solid var(--ma);border-bottom-width:5px;border-radius:16px;background:linear-gradient(145deg,#ffffffa6,var(--mb));padding:10px 12px;display:grid;grid-template-columns:44px 1fr;column-gap:10px;align-items:center;min-height:64px;box-shadow:0 4px 12px #2634400d;transition:transform .15s,box-shadow .15s}
@@ -130,7 +136,7 @@ textarea.write{width:100%;min-height:200px;border:2px solid #9fb6c8;border-radiu
  <h1><span class="a">Hired!</span> <span class="b">The Faculty Path</span></h1>
  <p class="subtitle">Practice applying for a full-time community college teaching job, with a chemistry focus: the path, the packet, the interview, the demo.</p>
 </div>
-<div class="logo" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#f2eeff" stroke="#c9bff0" stroke-width="3"/><path d="M41 34h14M44 34v14L31 72a5 5 0 0 0 4.5 7h25a5 5 0 0 0 4.5-7L52 48V34" fill="#fff" stroke="#4a5fc4" stroke-width="3" stroke-linejoin="round"/><path d="M35 64h26l4 8a5 5 0 0 1-4.5 7h-25A5 5 0 0 1 31 72z" fill="#8fd8c8"/><path d="M26 24l22-9 22 9-22 9z" fill="#263840"/><path d="M36 28v7c6 4 18 4 24 0v-7" fill="#263840"/><path d="M70 24v11" stroke="#f7c968" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="37" r="3" fill="#f7c968"/></svg></div>
+<div class="logo" aria-hidden="true"><img src="assets/logo.webp" alt="" width="96" height="96" onerror="this.remove()"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#f2eeff" stroke="#c9bff0" stroke-width="3"/><path d="M41 34h14M44 34v14L31 72a5 5 0 0 0 4.5 7h25a5 5 0 0 0 4.5-7L52 48V34" fill="#fff" stroke="#4a5fc4" stroke-width="3" stroke-linejoin="round"/><path d="M35 64h26l4 8a5 5 0 0 1-4.5 7h-25A5 5 0 0 1 31 72z" fill="#8fd8c8"/><path d="M26 24l22-9 22 9-22 9z" fill="#263840"/><path d="M36 28v7c6 4 18 4 24 0v-7" fill="#263840"/><path d="M70 24v11" stroke="#f7c968" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="37" r="3" fill="#f7c968"/></svg></div>
 </section>
 <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a mode</span></li><li><i>2</i><span>Tap your best choice</span></li><li><i>3</i><span>Stuck? <b>💡 Hint</b></span></li></ol>
 <div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
@@ -535,7 +541,7 @@ const mcard=slip=>MISTAKES[slip]?`<div class="mcard">${MISTAKES[slip][0]}</div>`
 /* Scrolling only through ddView (embed.js), never scrollIntoView */
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
 function reveal(el,keep){if(window.ddView&&el)ddView.reveal(el,keep?{keep}:{})}
-function buildModes(){const fresh=!J.xp;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).map(([g,ms],gi)=>`<div class="dd-mgroup" style="--n:${ms.length}"><h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===S.mode?'on':''}" aria-pressed="${m.id===S.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic">${m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${m.short}</small></button>`).join('')+'</div>').join('');
+function buildModes(){const fresh=!J.xp;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).map(([g,ms],gi)=>`<div class="dd-mgroup" style="--n:${ms.length}"><h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===S.mode?'on':''}" aria-pressed="${m.id===S.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic art"><img src="assets/mode-${m.id}.webp" alt="" onerror="this.parentNode.classList.remove('art');this.parentNode.textContent='${m.icon}'"></span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${m.short}</small></button>`).join('')+'</div>').join('');
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ui.mode=S.mode;saveUI();buildModes();openMode();goTop()})}
 function openMode(){stopTimer();$('modeTitle').textContent=MODES.find(m=>m.id===S.mode).title;S.t0=Date.now();({path:pathRender,packet:packetMenu,interview:iqMenu,demo:demoRender,cycle:cycleStart,mock:mockStart})[S.mode]()}
 const stage=h=>{$('stage').innerHTML=h};
@@ -675,7 +681,7 @@ function choose(k){const C=S.c,sc=CYCLE.scenes[C.i],c=sc.ch[k],d=c[3]||{},first=
   if(last)return cycleFinish();C.i++;sceneRender();goTop()};
  reveal($('nextBtn'),$('stage').querySelector('.prompt'))}
 function cycleFinish(){const C=S.c,e=cycleEnd(C.m);setStars('cycle',e.stars);if(e.stars===3)bigParty();
- stage(metersHTML()+`<div class="fb ${e.stars===3?'good':e.stars===2?'mid':'bad'}" style="font-size:18px"><b>${e.t}</b> ${stars(e.stars)}<br>${e.x}</div><p>Strongest choice on the first try: <b>${C.best} of ${CYCLE.scenes.length}</b>.</p>
+ stage(metersHTML()+`<div class="fb ${e.stars===3?'good':e.stars===2?'mid':'bad'}" style="font-size:18px"><b>${e.t}</b> ${stars(e.stars)}<br>${e.x}</div>${e.stars>=2?`<img class="endart" src="assets/end-${e.stars===3?'offer':'finalist'}.webp" alt="${e.stars===3?'A handshake and a new faculty ID card':'A phone ringing on a desk'}" onerror="this.remove()">`:''}<p>Strongest choice on the first try: <b>${C.best} of ${CYCLE.scenes.length}</b>.</p>
  ${C.cards.length?`<p><b>Cards earned:</b></p><div>${C.cards.map(c=>`<div class="mcard">${c}</div>`).join(' ')}</div>`:''}
  <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ Play the cycle again</button></div>`);$('again').onclick=()=>{cycleStart();goTop()};goTop()}
 
