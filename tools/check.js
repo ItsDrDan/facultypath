@@ -1,0 +1,124 @@
+/* Hired! content check: node tools/check.js [index.html]
+   Loads the CORE block (between CORE-START and CORE-END) and checks:
+   1. The Path: 8 stops, each with a card, a tip and 2 checks; 4 different choices; a reason for every choice; a hint
+   2. Packet Clinic: every pair has a strong and a weak version, a reason, and a slip that names a Common mistakes card; ids unique
+   3. Interview Room: every question has exactly one strong (6–8), one okay (3–5) and one weak (0–2) answer on the 4-line rubric,
+      scores 0–2, feedback on every answer, known category; ids unique; every category has a round
+   4. Demo Planner: hand-built good plans earn 3 stars for every time limit; bad plans lose points for the right reason;
+      every topic has every text a segment shows
+   5. Full Hiring Cycle: every scene has one choice per tier; all-strong ends with the offer, all-weak does not, all-okay is in between
+   6. Mock Interview scoring and round stars
+   Interview and Packet: the strong choice is not much longer than the others, so length doesn't give it away
+   7. Accuracy guards: key facts are still stated; no real college or district names; no "always/never" claims about district rules */
+const fs = require('fs'), path = require('path');
+const file = process.argv[2] || path.join(__dirname, '..', 'index.html');
+const src = fs.readFileSync(file, 'utf8');
+const core = src.split('/*CORE-START*/')[1].split('/*CORE-END*/')[0];
+const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,starsFor};')();
+let fails = 0; const bad = m => { fails++; console.log('  ✗ ' + m); };
+const strip = s => String(s).replace(/<[^>]+>/g, '');
+
+console.log('1. The Path');
+if (K.PATH.length !== 8) bad('expected 8 stops, got ' + K.PATH.length);
+const pids = new Set();
+for (const p of K.PATH) {
+  if (pids.has(p.id)) bad('duplicate stop id ' + p.id); pids.add(p.id);
+  if (!p.card || !p.tip || !p.icon || !p.t) bad(p.id + ': missing card/tip/icon/title');
+  if (p.checks.length !== 2) bad(p.id + ': needs 2 checks');
+  p.checks.forEach((c, i) => {
+    if (c.o.length !== 4) bad(`${p.id} check ${i + 1}: needs 4 choices`);
+    if (new Set(c.o).size !== c.o.length) bad(`${p.id} check ${i + 1}: duplicate choices`);
+    if (!Array.isArray(c.w) || c.w.length !== c.o.length || c.w.some(x => !x || x.length < 15)) bad(`${p.id} check ${i + 1}: every choice needs a reason`);
+    if (!c.h) bad(`${p.id} check ${i + 1}: no hint`);
+    const lens = c.o.map(x => x.length), longest = lens.indexOf(Math.max(...lens));
+    if (longest === 0 && lens[0] > 2.2 * Math.max(...lens.slice(1))) bad(`${p.id} check ${i + 1}: right choice is far longer than the others (gives it away)`);
+  });
+}
+
+console.log('2. Packet Clinic');
+const kids = new Set();
+for (const p of K.PACKET) {
+  if (kids.has(p.id)) bad('duplicate packet id ' + p.id); kids.add(p.id);
+  if (!K.DOCS[p.doc]) bad(p.id + ': unknown doc ' + p.doc);
+  if (!p.p || !p.g || !p.x || !p.why) bad(p.id + ': missing prompt/strong/weak/why');
+  if (!K.MISTAKES[p.slip]) bad(p.id + ': slip "' + p.slip + '" has no Common mistakes card');
+  if (p.g === p.x) bad(p.id + ': strong and weak are the same');
+  if (p.g.length > 1.8 * p.x.length) bad(`${p.id}: strong version is ${(p.g.length / p.x.length).toFixed(1)}× longer (length gives it away)`);
+}
+for (const d of Object.keys(K.DOCS)) if (K.PACKET.filter(p => p.doc === d).length < 3) bad('doc ' + d + ' has fewer than 3 pairs');
+console.log(`  ${K.PACKET.length} pairs in ${Object.keys(K.DOCS).length} rounds`);
+
+console.log('3. Interview Room');
+const qids = new Set();
+for (const q of K.IQ) {
+  if (qids.has(q.id)) bad('duplicate question id ' + q.id); qids.add(q.id);
+  if (!K.CATS[q.cat]) bad(q.id + ': unknown category ' + q.cat);
+  if (q.a.length !== 3) { bad(q.id + ': needs 3 answers'); continue; }
+  const tiers = q.a.map(a => {
+    if (!a[0] || !a[2]) bad(q.id + ': answer or feedback missing');
+    if (a[1].length !== K.RUBRIC.length || a[1].some(v => ![0, 1, 2].includes(v))) bad(q.id + ': rubric must be 4 scores of 0–2');
+    return K.tierOf(a[1]);
+  });
+  if ([...tiers].sort().join() !== '0,1,2') bad(`${q.id}: tiers are ${tiers.join(',')} (need one each of strong, okay, weak)`);
+  const tot = q.a.map(a => a[1].reduce((x, y) => x + y, 0)), si = tiers.indexOf(2);
+  if (tot.some((t, i) => i !== si && t >= tot[si])) bad(q.id + ': strong answer is not the top score');
+  const L = q.a.map(a => a[0].length), other = Math.max(...L.filter((x, i) => i !== si));
+  if (L[si] > 1.5 * other) bad(`${q.id}: strong answer is ${(L[si] / other).toFixed(1)}× longer than the others (length gives it away)`);
+}
+for (const c of Object.keys(K.CATS)) { if (!K.IQ.some(q => q.cat === c)) bad('category ' + c + ' has no questions'); if (!K.HINT_CAT[c]) bad('category ' + c + ' has no hint'); }
+const chemN = K.IQ.filter(q => q.cat === 'chem' || q.cat === 'safety').length;
+if (chemN < 8) bad('want at least 8 chemistry or lab-safety questions, have ' + chemN);
+console.log(`  ${K.IQ.length} questions (${chemN} chemistry or lab safety)`);
+
+console.log('4. Demo Planner');
+const GOOD = { 15: ['hook', 'obj', 'model', 'pair', 'try', 'exit'], 20: ['hook', 'obj', 'mini', 'model', 'pair', 'try', 'exit'] };
+for (const lim of [15, 20]) {
+  const r = K.scoreDemo(GOOD[lim], lim);
+  if (r.stars !== 3) bad(`good ${lim}-min plan scores ${r.score} (${r.notes.filter(n => !n[0]).map(n => n[1]).join(' | ')})`);
+  if (r.min > lim) bad(`good ${lim}-min plan is ${r.min} min`);
+}
+const expectLow = (plan, lim, slipOrText, label) => {
+  const r = K.scoreDemo(plan, lim), miss = r.notes.filter(n => !n[0]);
+  if (r.stars === 3) bad(label + ': should not get 3 stars');
+  if (!miss.some(n => n[2] === slipOrText || n[1].includes(slipOrText))) bad(label + ': expected a note about ' + slipOrText + ', got ' + miss.map(n => n[1]).join(' | '));
+};
+expectLow(['hook', 'obj', 'long', 'model', 'exit'], 15, 'lecture', 'all lecture');
+expectLow(['hook', 'obj', 'derive', 'model', 'try', 'pair', 'exit'], 20, 'research', 'derivation');
+expectLow(['hook', 'obj', 'model', 'pair', 'try', 'poll', 'mini', 'exit'], 15, 'time', 'over time');
+expectLow(['hook', 'obj', 'model', 'pair', 'try', 'anyq'], 15, '"Any questions?"', 'any questions only');
+expectLow(['obj', 'try', 'model', 'pair', 'exit'], 15, 'Model it first', 'try before model');
+expectLow(['model', 'pair', 'try', 'exit', 'obj'], 15, 'Open with', 'weak opening');
+if (K.scoreDemo([], 15).stars !== 0) bad('empty plan should get 0 stars');
+for (const [k, t] of Object.entries(K.TOPICS)) for (const f of ['n', 'hook', 'obj', 'model', 'try', 'poll']) if (!t[f]) bad(`topic ${k} missing ${f}`);
+for (const s of K.SEGS) if (!s.id || !s.t || !(s.min > 0) || !s.k) bad('segment incomplete: ' + JSON.stringify(s));
+
+console.log('5. Full Hiring Cycle');
+const run = tier => { const m = { p: 50, c: 50, f: 50 }; for (const sc of K.CYCLE.scenes) { const c = sc.ch.find(x => x[0] === tier); for (const k in c[3]) m[k] = Math.max(0, Math.min(100, m[k] + c[3][k])); } return K.cycleEnd(m); };
+for (const sc of K.CYCLE.scenes) {
+  if ([...sc.ch.map(c => c[0])].sort().join() !== '0,1,2') bad(sc.t + ': needs one choice per tier');
+  if (!sc.take || !sc.x) bad(sc.t + ': missing text or takeaway');
+  for (const c of sc.ch) for (const k in c[3]) if (!K.METERS.some(m => m[0] === k)) bad(sc.t + ': unknown meter ' + k);
+}
+const best = run(2), mid = run(1), worst = run(0);
+if (best.stars !== 3) bad('all-strong path should end with the offer, got ' + best.t);
+if (worst.stars >= 2) bad('all-weak path should not reach the finals, got ' + worst.t);
+if (mid.stars === 3 || mid.stars === 0) bad('all-okay path should be in between, got ' + mid.t);
+console.log(`  strong ${best.t} · okay ${mid.t} · weak ${worst.t}`);
+
+console.log('6. Scoring');
+const strongR = K.IQ.slice(0, 6).map(q => q.a.find(a => K.tierOf(a[1]) === 2)[1]);
+if (K.scoreMock(strongR).stars < 2) bad('six strong answers should earn at least 2 stars');
+if (K.scoreMock(Array(6).fill([0, 0, 0, 0])).stars !== 0) bad('six timeouts should earn 0 stars');
+if (K.starsFor(4, 4) !== 3 || K.starsFor(0, 4) !== 0 || K.starsFor(3, 4) !== 2) bad('starsFor thresholds');
+
+console.log('7. Accuracy guards');
+const all = strip(core);
+for (const must of ['master’s in chemistry', 'bachelor’s in chemistry or biochemistry', 'chemical engineering, chemical physics, physics, molecular biology or geochemistry', 'the equivalent', '87359', '87360', 'pending approval', 'CCC Registry', 'first review date'])
+  if (!all.includes(must) && !src.includes(must)) bad('missing key fact text: ' + must);
+for (const banned of ['Fresno', 'State Center', 'SCCCD', 'Clovis', 'Reedley', 'Madera', 'De Anza', 'Pasadena City', 'Santa Monica'])
+  if (src.includes(banned)) bad('names a real college or district: ' + banned);
+if (/\b(always|never)\s+(require|grant|accept|hire)/i.test(all)) bad('absolute claim about district rules (always/never require/grant…)');
+if (/teaching credential is required|requires a teaching credential/i.test(all)) bad('claims a teaching credential is required');
+
+console.log(fails ? `\n${fails} problem(s).` : '\nAll checks passed.');
+process.exit(fails ? 1 : 0);

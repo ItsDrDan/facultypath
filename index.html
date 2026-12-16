@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Hired! The Community College Faculty Path (ItsDrDan). Career-prep game for people applying to full-time,
+ tenure-track community college faculty jobs in California, with a chemistry focus. Built from game-template.html.
+ Reuses: Real Life 101 (collegeplaybook) story engine (3 tiered choices, meters, try another choice, earned cards)
+ and its step bar; Salt Mine structure (CORE block checked in Node by tools/check.js, rounds with stars, mistakes
+ come back, badges, deep links ?mode=path|packet|interview|demo|cycle|mock).
+ Facts are kept general. Anything that varies by district or changes over time is in the "Check before you apply" panel.
+ Not a study game: meta.json has "display": false, so it stays off the Study Hub list. -->
+<title>Hired! The Community College Faculty Path • ItsDrDan</title>
+<meta name="description" content="Practice applying for full-time community college faculty jobs, with a chemistry focus: the hiring path, the packet, interview questions with rubric feedback, a teaching demo planner and a full hiring cycle.">
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/track.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<style>
+:root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45;min-height:100vh;
+ background:radial-gradient(circle at 8% -5%,#e6f0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#fff0d9 0,transparent 34%),linear-gradient(120deg,#f4f8ff,#fffaf2 50%,#f7f3ff);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}.hidden{display:none!important}
+html{touch-action:manipulation}   /* required: stops iOS Safari zooming when a student double-taps a button */
+button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.app{max-width:1280px;margin:0 auto;padding:14px 14px 40px}
+.card{background:var(--card);border:1px solid #dfe8ef;border-radius:22px;box-shadow:0 8px 22px #2a5a7a10;padding:18px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 26px;border-radius:24px;border:1px solid #d9e6f1;background:linear-gradient(115deg,#fff,#f2f5ff 55%,#fff4e6);box-shadow:0 12px 30px #2a5a7a14}
+.badge{display:inline-block;background:#fff;border:1px solid #e3dccd;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+.hero h1{margin:6px 0 4px;font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:900;letter-spacing:-.02em}
+.hero h1 .a{color:#e0675a}.hero h1 .b{background:linear-gradient(90deg,#4a5fc4,#2f8fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin:0;color:var(--muted);font-size:15.5px}
+.logo{width:96px;flex:0 0 96px}.logo svg{display:block;width:100%;height:auto}
+.modes>.dd-group,.modes>.dd-mgroup>.dd-group{grid-column:1/-1;margin:6px 0 0}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.mode{cursor:pointer;text-align:left;border:2px solid var(--ma);border-bottom-width:5px;border-radius:16px;background:linear-gradient(145deg,#ffffffa6,var(--mb));padding:10px 12px;display:grid;grid-template-columns:44px 1fr;column-gap:10px;align-items:center;min-height:64px;box-shadow:0 4px 12px #2634400d;transition:transform .15s,box-shadow .15s}
+.mode:hover{transform:translateY(-3px);box-shadow:0 10px 20px #26344018}
+.mode.on{outline:3px solid var(--ma);outline-offset:3px}
+.mode .ic{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ma);color:#fff;font-size:22px}
+.mode b{font-size:17px;line-height:1.2}.mode small{font-size:12px;color:#4c5a65;font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card mist" "card jour";gap:14px;align-items:start;margin-top:10px}
+#practice{grid-area:card;position:relative;overflow:hidden}#refPanel{grid-area:ref}#mistPanel{grid-area:mist}#journey{grid-area:jour}
+#practice:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#e0675a,#f7c968,#43b6a8,#2f8fd0,#8c7bd6)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toprow h2{margin:0;font-size:27px;font-weight:900;flex:1 1 auto}
+.stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;flex-direction:column;align-items:center;min-width:76px;padding:5px 10px;border-radius:14px;line-height:1.05}
+.stat b{font-size:22px;font-weight:900}.stat small{font-size:11.5px;font-weight:800;color:#4c5a65}
+.s1{background:#fff1d1}.s2{background:#efe8fb}.pop b{animation:pop .45s}@keyframes pop{40%{transform:scale(1.35)}}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:900;font-size:17px;cursor:pointer;min-height:48px;transition:transform .08s}
+.btn:active:not(:disabled){transform:translateY(2px)}.btn:disabled{opacity:.55;cursor:default}
+.prompt{font-size:20px;font-weight:800;margin:14px 0 8px}
+.qbox{background:radial-gradient(circle at 50% 0,#f7fbff,#fff 70%);border:2px solid #e1ebf3;border-radius:18px;padding:14px;margin:8px 0;font-size:17px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.options.one{grid-template-columns:1fr}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid #dcd6c8;border-bottom-width:4px;border-radius:16px;padding:10px 14px;min-height:56px;font-size:16.5px;font-weight:650;cursor:pointer;width:100%}
+.opt .L{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e6f2ff;color:#3b82b4;font-size:14px;font-weight:900;align-self:flex-start}
+.opt.para{align-items:flex-start;font-weight:500;line-height:1.5}
+.opt.right{border-color:#4fa36a;background:#e8f7ec}.opt.right .L{background:#4fa36a;color:#fff}
+.opt.okay{border-color:#d9a640;background:#fff6e0}.opt.okay .L{background:#d9a640;color:#fff}
+.opt.wrong{border-color:#d9776f;background:#fdeeed}.opt.wrong .L{background:#d9776f;color:#fff}
+.opt:disabled{cursor:default}
+.tip{font-size:13.5px;color:var(--muted);margin:4px 2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row>.dd-btn{flex:1 1 220px}
+.hintbox{margin-top:10px;border-radius:14px;padding:10px 14px;border-left:7px solid #efc94c;background:linear-gradient(90deg,#fff5d2,#fffbec);font-weight:600}
+.fb{margin-top:10px;border-radius:14px;line-height:1.5}
+.fb.good{border-left:7px solid #4fa36a;background:linear-gradient(90deg,#e6f6ea,#f4fbf6);padding:12px 14px}
+.fb.mid{border-left:7px solid #d9a640;background:linear-gradient(90deg,#fff4dc,#fffaf0);padding:12px 14px}
+.fb.bad{border-left:7px solid #d9776f;background:linear-gradient(90deg,#fdecea,#fff7f6);padding:12px 14px}
+.mcard{display:inline-block;margin-top:6px;background:#fff;border:2px solid #f0cf86;border-radius:12px;padding:4px 10px;font-size:13.5px;font-weight:800}
+.lesson{background:#fff;border:1px solid #e6e0d2;border-left:6px solid #8c7bd6;border-radius:14px;padding:12px 14px;font-size:16px}
+.lesson .tip2{margin-top:8px;font-size:14.5px;background:#f6f3ff;border-radius:10px;padding:8px 10px}
+/* step bar (Real Life 101 style) */
+.stops{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:12px 0}
+.stop{border:2px solid #d8d2e8;background:#fff;border-radius:12px;padding:6px 2px;cursor:pointer;font-size:12px;font-weight:800;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+.stop .e{font-size:20px}.stop.on{border-color:#8c7bd6;background:#f2eeff;outline:2px solid #8c7bd6}.stop.done{background:#e8f7ec;border-color:#9fd1ac}
+/* round menus */
+.rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
+.round{cursor:pointer;text-align:left;background:#fff;border:2px solid #d9e2ea;border-bottom-width:4px;border-radius:16px;padding:10px 12px;min-height:72px}
+.round b{display:block;font-size:16.5px}.round small{color:var(--muted);font-weight:600;font-size:13px}.round .st{float:right;font-size:15px;letter-spacing:1px}
+/* rubric table */
+.rub{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+.rub th,.rub td{border:1px solid #e6e0d2;padding:6px 7px;text-align:center}.rub th:first-child,.rub td:first-child{text-align:left}
+.rub tr.me td{background:#f2f8ff;font-weight:800}.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 1px;background:#e3ddd0}.dots i.f{background:#4fa36a}
+.timer{font-weight:900;font-size:18px;padding:4px 12px;border-radius:999px;background:#eef4ff;min-width:74px;text-align:center}.timer.low{background:#fdeeed;color:#b4453c}
+/* demo planner */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid #cfdbe6;background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;min-height:40px;font-size:14.5px}
+.chip.on{background:#263840;color:#fff;border-color:#263840}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.lib,.line{display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #dcd6c8;border-radius:12px;padding:7px 10px;font-size:14.5px;text-align:left;cursor:pointer;min-height:46px}
+.seg .m{margin-left:auto;font-weight:900;font-size:13px;background:#eef4ff;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.seg small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.seg.k-hook,.seg.k-obj{border-left:6px solid #8c7bd6}.seg.k-active{border-left:6px solid #43b6a8}.seg.k-check{border-left:6px solid #2f8fd0}.seg.k-close{border-left:6px solid #f0b54a}.seg.k-lect,.seg.k-model{border-left:6px solid #9aa8b3}.seg.k-anyq{border-left:6px solid #d9776f}
+.lineitem{display:flex;align-items:center;gap:6px}.lineitem .seg{flex:1;cursor:default}
+.mini{border:2px solid #d5dce2;background:#fff;border-radius:10px;min-width:40px;min-height:40px;font-weight:900;cursor:pointer}
+.bar{height:14px;background:#ece5d6;border-radius:99px;overflow:hidden;margin:6px 0}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8fd8c8,#2f8fd0)}.bar.over>i{background:#d9776f}
+/* story (Real Life 101 engine) */
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.meter{background:#fff;border:1px solid #e6e0d2;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:800}
+.meter .bar{height:10px;margin:4px 0 0}.meter .d{float:right;font-size:12px}.meter .d.up{color:#2e8a4b}.meter .d.dn{color:#b4453c}
+.scene{background:#fff;border:1px solid #e6e0d2;border-radius:14px;padding:12px 14px}.scene h3{margin:0 0 4px}
+.side{padding:0}.side>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center;gap:8px;border-radius:22px}
+.side>summary::-webkit-details-marker{display:none}.side>summary:after{content:'▸';margin-left:auto;transition:transform .15s}.side[open]>summary:after{transform:rotate(90deg)}
+.side>.body{padding:6px 16px 14px}
+#refPanel>summary{background:linear-gradient(120deg,#f2ecff,#eaf5ff)}#mistPanel>summary{background:linear-gradient(120deg,#fff1e6,#fdeef2)}#journey>summary{background:linear-gradient(120deg,#fff8e6,#eef6ff)}
+.refcard{background:#fff;border:1px solid #e6e0d2;border-left:5px solid #82afd2;border-radius:12px;padding:7px 10px;font-size:13.5px;margin-bottom:7px}
+.refcard.m{border-left-color:#e0a05a}
+.xprow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}
+.track{height:12px;background:#ece5d6;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#8fd8c8,#f7c968);transition:width .3s}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.bdg{border:2px dashed #d5dce2;border-radius:12px;padding:7px 9px;font-size:12.5px;opacity:.55;background:#fff}.bdg.got{opacity:1;border:2px solid #f0cf86;background:#fff8e6}.bdg b{display:block;font-size:13.5px}
+textarea.write{width:100%;min-height:200px;border:2px solid #9fb6c8;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.5}
+.checklist{list-style:none;padding:0;margin:8px 0}.checklist li{padding:4px 0;font-weight:650}.checklist li:before{content:'⬜ ';}.checklist li.ok:before{content:'✅ '}.checklist li.no:before{content:'❗ '}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50}.toast.on{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
+@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "mist" "jour"}}
+@media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.options{grid-template-columns:1fr}
+ .toprow h2{font-size:23px}.prompt{font-size:18px}.stops{grid-template-columns:repeat(4,minmax(0,1fr))}.demo{grid-template-columns:1fr}.meters{grid-template-columns:1fr}.card{padding:14px}
+ .rub{font-size:12.5px}.rub th,.rub td{padding:5px 3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
+</head><body>
+<div class="toast" id="toast" role="status"></div>
+<div class="app">
+<section class="hero"><div>
+ <span class="badge">🎓 Career prep • ItsDrDan • for future community college faculty</span>
+ <h1><span class="a">Hired!</span> <span class="b">The Faculty Path</span></h1>
+ <p class="subtitle">Practice applying for a full-time community college teaching job, with a chemistry focus: the path, the packet, the interview, the demo.</p>
+</div>
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#f2eeff" stroke="#c9bff0" stroke-width="3"/><path d="M41 34h14M44 34v14L31 72a5 5 0 0 0 4.5 7h25a5 5 0 0 0 4.5-7L52 48V34" fill="#fff" stroke="#4a5fc4" stroke-width="3" stroke-linejoin="round"/><path d="M35 64h26l4 8a5 5 0 0 1-4.5 7h-25A5 5 0 0 1 31 72z" fill="#8fd8c8"/><path d="M26 24l22-9 22 9-22 9z" fill="#263840"/><path d="M36 28v7c6 4 18 4 24 0v-7" fill="#263840"/><path d="M70 24v11" stroke="#f7c968" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="37" r="3" fill="#f7c968"/></svg></div>
+</section>
+<ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a mode</span></li><li><i>2</i><span>Tap your best choice</span></li><li><i>3</i><span>Stuck? <b>💡 Hint</b></span></li></ol>
+<div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
+ <li>New here? Go in order: <b>The Path → Practice → Test yourself</b>.</li>
+ <li>Every choice explains itself. Wrong picks come back later in 🔁 My misses and the Mock Interview.</li>
+ <li>Rules differ by district and change over time. Check the <b>📋 Check before you apply</b> panel.</li></ul></details></div>
+<nav class="modes dd-modes-wide" id="modes" aria-label="Choose a mode"></nav>
+<div class="main">
+<section class="card" id="practice">
+ <div class="toprow"><h2 id="modeTitle">Mode</h2><div class="stats">
+  <span class="stat s1"><b id="nStars">0</b><small>⭐ Stars</small></span><span class="stat s2"><b id="nBadges">0</b><small>🏅 Badges</small></span></div></div>
+ <div id="stage" aria-live="polite"></div>
+</section>
+<details class="card side" id="refPanel" open><summary>📋 Check before you apply</summary><div class="body" id="refBody"></div></details>
+<details class="card side" id="mistPanel"><summary>⚠️ Common mistakes</summary><div class="body" id="mistBody"></div></details>
+<details class="card side" id="journey"><summary>🧭 My Path <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Level 1</span></summary><div class="body">
+ <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
+ <div class="badges" id="badges"></div><button class="btn dd-btn-quiet" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:40px">Reset progress</button></div></details>
+</div></div>
+<script>
+/*CORE-START*/
+/* ============================ CONTENT + RULES (no DOM; tools/check.js loads this block in Node) ============================ */
+const RUBRIC=[['A','🎯 Answers every part'],['S','🧑‍🎓 Students first'],['E','📌 Real example or evidence'],['Q','🌉 Equity and community college fit']];
+const tierOf=r=>{const t=r.reduce((a,b)=>a+b,0);return t>=6?2:t>=3?1:0};   /* 0–8 points: 6+ strong, 3–5 okay, 0–2 weak */
+
+/* Common mistakes: every slip in Packet Clinic and the story points at one of these cards */
+const MISTAKES={
+ research:['🔬 Writing for a research university','Community college hiring is about teaching. Lead with courses taught and how students learned, not grants and publications. Research can be one short line.'],
+ generic:['🌫️ No specifics','"I’m passionate about student success" says nothing. Name a course, an activity, the students, and what changed.'],
+ mission:['🏫 Not knowing the college','Read the mission, the student data (often called a fact book or data dashboard), and the equity plan. Connect your teaching to them.'],
+ deficit:['🚧 Deficit language','Describing students by what they "lack" signals low expectations. Describe what you do so every student can meet a high bar.'],
+ self:['🪞 About you, not students','Committees want to know what students do and learn in your class, more than how good a lecturer you are.'],
+ posting:['📄 Not following the posting','Upload exactly what is asked, in the format asked, within word limits. HR may screen out an incomplete packet before faculty see it.'],
+ wrongcollege:['✂️ Copy-paste slip','The wrong college name in a letter is one of the fastest ways out. Reread every document for each posting.'],
+ jargon:['🎓 Jargon over practice','Theory words without classroom practice read as filler. Say what students do on a Tuesday.'],
+ parts:['🧩 Skipping parts of a question','Answer every part of a multi-part question. Committees often may not ask follow-ups.'],
+ time:['⏱️ Running over time','Demos and interviews have firm limits. Committees may stop you mid-sentence. Practice with a timer.'],
+ lecture:['🗣️ All lecture, no learning','A demo of nonstop talking hides how you teach. Show students working and a check for understanding.']};
+
+/* The hiring path: 8 stops, each with a short card and 2 checks. o[0] is right; w[i] says why o[i] is right or wrong. */
+const PATH=[
+ {id:'find',lab:'Find',icon:'🔎',t:'Find the job',card:`Full-time (tenure-track) community college jobs are posted on each district’s human resources (HR) website and on the <b>CCC Registry</b>, the statewide job board for California community colleges. Many full-time postings open in fall and close in winter or early spring, for jobs that start the next fall. Part-time (adjunct) pools often stay open all year, and adjunct teaching is a common way to get community college experience first.`,
+  tip:`Read two dates: the closing date and the <b>first review date</b>. "Open until filled" often means the committee reads the packets in by the first review date first.`,
+  checks:[{q:`A posting says: "First review date: February 2. Open until filled." When should you apply?`,o:['By February 2','Any time before the job is filled','Just after February 2, so your packet is on top','Only after a dean invites you'],
+   w:['Packets in by the first review date are read first. Later packets may never be read if the pool is strong.','"Open until filled" is not a promise to read late packets. The committee may already have its interview list.','There is no "top of the pile." Late packets may not be read at all.','You apply on your own through the posting. Invitations come later, for interviews.'],h:'Look at the tip under the card: which date does the committee read first?'},
+  {q:'Where are California community college faculty jobs usually posted?',o:['The district’s HR website and the CCC Registry','Only on a college’s social media','Only through a professor’s referral','On a state civil-service exam list'],
+   w:['Both. Set job alerts on the Registry and on each district you would move for.','Colleges may share posts there, but the official posting and application are on the district HR site.','Referrals don’t replace the application. Every candidate goes through the same posting.','Faculty jobs are hired by each district, not through a state civil-service exam.'],h:'The card names two places.'}]},
+ {id:'mq',lab:'MQs',icon:'🎓',t:'Minimum qualifications',card:`The state sets <b>minimum qualifications (MQs)</b> for each subject in the Chancellor’s Office handbook <i>Minimum Qualifications for Faculty and Administrators in California Community Colleges</i> (the Disciplines List). For chemistry it has read: a <b>master’s in chemistry</b>, OR a <b>bachelor’s in chemistry or biochemistry AND a master’s in biochemistry, chemical engineering, chemical physics, physics, molecular biology or geochemistry</b>, OR <b>the equivalent</b>. "The equivalent" means the district’s own <b>equivalency</b> process: you ask for it in your application and show how your degrees and coursework match. A teaching credential is not required.`,
+  tip:`The Disciplines List is updated every few years. Check the wording in the current edition before you apply.`,
+  checks:[{q:'Jordan has a B.S. in chemistry and an M.S. in chemical engineering. For a chemistry posting, Jordan…',o:['meets the MQ through the bachelor’s + related master’s path','must ask for equivalency','does not qualify without a Ph.D.','also needs a teaching credential'],
+   w:['A bachelor’s in chemistry plus a master’s in chemical engineering is one of the listed paths.','Equivalency is for people who don’t match a listed path. Jordan matches one.','The chemistry MQ is a master’s degree path. A Ph.D. is not required.','California community colleges use minimum qualifications, not teaching credentials.'],h:'Read the second path in the card: bachelor’s in chemistry AND a master’s in one of the listed fields.'},
+  {q:'Sam has a B.S. in biology and an M.S. in pharmacology with many upper-division chemistry courses. Best move?',o:['Apply and request equivalency, showing the chemistry coursework','Skip it: districts don’t grant equivalency','List the degree as a "chemistry master’s" since it is close','Wait for HR to notice the chemistry courses'],
+   w:['That’s what equivalency is for. Follow the district’s process and give transcripts and course details.','Districts do grant equivalency when the evidence shows it. The rules differ by district.','Never misstate a degree. It can end an application or a job later.','HR checks against the listed paths. You must ask for equivalency yourself.'],h:'Sam’s degrees aren’t on a listed path. What does "the equivalent" mean?'}]},
+ {id:'packet',lab:'Packet',icon:'📁',t:'Build the packet',card:`Most districts take applications online. A typical packet: the application form, a cover letter, a CV or résumé, transcripts (often unofficial to apply), and answers to supplemental questions. Many ask about your experience with students from diverse backgrounds (a <b>diversity, equity, inclusion and accessibility (DEIA)</b> statement or question). Some ask for a teaching philosophy or letters of reference. <b>Follow the posting exactly.</b>`,
+  tip:`HR checks for a complete packet and the MQs first. A missing item can end your application before any faculty member reads it.`,
+  checks:[{q:'The posting asks for a cover letter, CV, transcripts and a DEIA statement. You also have a great teaching philosophy. What do you upload?',o:['Exactly what is asked, in the places asked','Everything you have: more is better','Only the CV, since the rest repeats it','The teaching philosophy in place of the DEIA statement'],
+   w:['Give the committee exactly what its rubric scores. You can weave your philosophy into the cover letter.','Extra files may not be read, and they can bury the required ones.','A missing required item can get the packet screened out.','A swap counts as a missing item.'],h:'Check the tip: what does HR check first?'},
+  {q:'What should a community college cover letter mostly be about?',o:['Your teaching, and how you would serve this college’s students','Your research program and grants','Your full publication list','Why you left your last job'],
+   w:['Community colleges are teaching colleges. Lead with teaching and students.','Research can be a line, but it is not what the committee is hiring for.','Publications belong on the CV, briefly.','Keep it forward-looking and about the job.'],h:'What is the main job at a community college?'}]},
+ {id:'screen',lab:'Screening',icon:'📋',t:'Paper screening',card:`A hiring committee reads the packets. It is usually faculty from chemistry and nearby fields, often a dean, and a member trained in equal employment opportunity (EEO). They score each packet with a rubric built from the job announcement. California’s Education Code (section 87360) asks districts to look for a sensitivity to and understanding of the diverse academic, socioeconomic, cultural, disability and ethnic backgrounds of community college students. Committees read for <b>evidence</b>: what you did, with whom, and what happened.`,
+  tip:`Turn each "desirable qualification" in the posting into one sentence of evidence somewhere in your packet.`,
+  checks:[{q:'How does a screening committee usually score packets?',o:['With a rubric built from the job announcement','By the prestige of your graduate school','By number of publications','First come, first served'],
+   w:['That’s why the posting is your outline: the rubric comes from it.','School names aren’t a rubric item. Evidence of teaching is.','Publications are rarely central for community college teaching jobs.','Every complete packet in by the review date gets read with the same rubric.'],h:'The card says where the rubric comes from.'},
+  {q:'The posting lists "experience with active learning." The strongest way to show it:',o:['Name one activity, the course, and what students did or how results changed','Write "I use active learning" in the cover letter','List "active learning" as a skill on the CV','Save it for the interview'],
+   w:['That’s evidence: specific, in a real course, with a result.','A claim with no example earns few rubric points.','A one-word skill gives the committee nothing to score.','If it isn’t in the packet, you may never reach the interview.'],h:'Committees read for evidence. Which choice gives some?'}]},
+ {id:'interview',lab:'Interview',icon:'🎤',t:'First interview',card:`Strong packets earn a first interview, often 45–60 minutes in person or online. Many colleges hand you the questions a short time before (often 10–20 minutes) so you can make notes. Every candidate gets the same questions, so committee members may not ask follow-ups beyond clarifying. Answer <b>every part</b> of each question with a short real example, and watch the clock. Practice in 🎤 Interview Room.`,
+  tip:`In the prep time, write 2–3 bullets per question, including one example each. Don’t write full answers word for word.`,
+  checks:[{q:'A question has three parts. You’ve spent 5 minutes on part one. What now?',o:['Wrap up part one and answer parts two and three','Keep going: depth beats breadth','Ask the committee to skip the rest','Wait for a follow-up to bring up parts two and three'],
+   w:['Each part is usually scored. An unanswered part scores zero.','Depth on one part can’t make up for the missing parts.','Every candidate gets the same questions. Skipping is not an option.','There may be no follow-ups. Same questions for everyone.'],h:'Each part is often scored on its own.'},
+  {q:'Why might committee members not ask you follow-up questions?',o:['Every candidate gets the same questions, for fairness','They aren’t interested in you','It means you answered wrong','Follow-ups are saved for the president'],
+   w:['Same questions for everyone keeps the process fair. Don’t read silence as a bad sign.','It’s the process, not a reaction to you.','Silence is normal in a structured interview.','The final interview is its own conversation, not saved follow-ups.'],h:'Think about fairness: what does every candidate get?'}]},
+ {id:'demo',lab:'Demo',icon:'🧪',t:'Teaching demo',card:`Most first interviews include a teaching demonstration, often 10–20 minutes, with the committee acting as students. Some colleges give the topic; others let you choose. Teach the way you would really teach a community college class: a quick hook, a clear objective, a worked example, students doing something, and a check for understanding. Some colleges add a written exercise or a lab scenario. Practice in 🧪 Demo Planner.`,
+  tip:`Bring what you need (markers, handouts, a backup copy of slides) and finish a minute early.`,
+  checks:[{q:'Your demo is 15 minutes. Which plan fits best?',o:['Hook, objective, worked example, students try one, quick check, wrap-up','15 minutes of slides covering the whole chapter','A derivation of the ideal gas law from kinetic theory','Your research and how it ties to the topic'],
+   w:['Short pieces, students working, a check, a close: that’s how a real class runs.','Nonstop slides hide how you teach and usually run over.','A derivation is a research-style talk, not a community college lesson.','The committee wants to see you teach students, not present research.'],h:'Which plan has students doing something?'},
+  {q:'The committee acts as students. When you ask them a question, you should…',o:['Treat them like students: wait, call on someone, and respond to the answer','Skip questions since they already know chemistry','Answer your own question right away to save time','Ask only yes-or-no questions'],
+   w:['Play it straight. They are scoring how you handle a real class.','Then they can’t see how you check understanding.','Answering your own question shows no check for understanding.','"Does that make sense?" rarely tells you who understands.'],h:'They are pretending to be your students.'}]},
+ {id:'final',lab:'Final',icon:'🏛️',t:'Final interview',card:`The committee sends several finalists to a final interview with the college president or a vice president, often with the dean. It is usually shorter and broader: why this college, how you would serve its students and goals, how you work with colleagues, and your questions. Know the college’s mission, its student population, the programs that depend on chemistry (nursing, allied health, engineering, transfer), and its goals. References are often checked around now.`,
+  tip:`Have two real questions ready about students and support, not about salary or leave.`,
+  checks:[{q:'Best prep for a president’s interview:',o:['Read the mission, student data and equity plan; tie them to your teaching','Reread your dissertation and your recent papers','Prepare another full 15-minute chemistry lecture','Memorize the college’s founding year and mascot'],
+   w:['That’s what a president asks about: fit with the college’s students and goals.','The president is hiring a teacher for this college, not a researcher.','The demo is done. This round is a conversation about fit.','Trivia doesn’t show how you would serve the students.'],h:'The card lists what to know.'},
+  {q:'The president asks, "Do you have any questions for us?" Best reply:',o:['A real question, like how chemistry supports the nursing pathway','"No, you covered everything."','"What’s the salary, and when is my first sabbatical?"','"How soon could I move on to a university?"'],
+   w:['It shows interest in the students and the college.','No questions can read as no interest.','Save pay questions for the offer, with HR.','This tells them you don’t plan to stay.'],h:'Ask about students or support.'}]},
+ {id:'offer',lab:'Offer',icon:'🤝',t:'Offer and tenure',card:`An offer usually comes from HR or the president’s office and is <b>pending approval by the district’s governing board</b>. Salary comes from the district’s salary schedule: columns for education and steps for experience. Ask how your prior teaching counts toward your step. Tenure-track faculty are on a probationary contract, usually about 4 years, with regular evaluations by colleagues, students and administrators before the tenure decision (Education Code sections 87600 and after, plus your district’s faculty contract).`,
+  tip:`Get the offer and step placement in writing. Ask who your mentor will be.`,
+  checks:[{q:'You get a verbal offer. What’s a normal question to ask?',o:['How step placement is figured, and what counts as experience','To skip board approval','For tenure on day one','To teach only one class a term'],
+   w:['Placement rules are set by the district, and prior teaching often counts. Ask how.','Every hire goes to the governing board.','Tenure comes after the probationary years and evaluations.','Load is set by the contract. This would sink the offer.'],h:'Salary has columns and steps.'},
+  {q:'About how long is tenure-track probation at a California community college?',o:['About 4 years, with evaluations','One semester','No evaluations at all','10 years'],
+   w:['Usually about 4 years of contracts and evaluations. Check your district’s contract.','Far longer than a semester.','Evaluations are a core part of tenure review.','Much shorter than that.'],h:'The card gives a number.'}]}];
+
+/* Packet Clinic: two versions of the same piece. g = stronger, x = weaker, slip = the mistake the weaker one makes. */
+const PACKET=[
+ {id:'cl1',doc:'cover',p:'Cover letter, opening paragraph. Which is stronger?',
+  g:'I am applying for the full-time Chemistry Instructor position. For three years I have taught general and preparatory chemistry part-time at two community colleges, where most of my students work, many are the first in their families in college, and many are headed into nursing. I would bring that experience, and the habit of using my class data to close gaps, to your department.',
+  x:'I am writing to express my interest in the Chemistry position. I recently completed my Ph.D. in physical chemistry, where my research on ultrafast spectroscopy of metal complexes led to five first-author papers in high-impact journals.',
+  slip:'research',why:'The stronger one opens with community college teaching and the students this job serves. The other reads like a research-university letter, and the committee is hiring a teacher.'},
+ {id:'cl2',doc:'cover',p:'Which paragraph shows the candidate knows this college?',
+  g:'Your college’s equity plan sets a goal of closing gaps in STEM course success. In my preparatory chemistry sections I paired weekly low-stakes quizzes with an embedded tutor, and the gap between student groups in my sections narrowed from 14 to 6 percentage points over three terms. I would like to build on that with your tutoring center.',
+  x:'I am excited about the opportunity to join a prestigious institution with a strong reputation for excellence in research and teaching. Your college is known throughout the region, and I believe my background and my passion for chemistry would make me a valuable addition to your outstanding faculty.',
+  slip:'mission',why:'The stronger one names the college’s own goal and shows matching evidence. "Prestigious institution" could be any school, and "research" signals the wrong job.'},
+ {id:'cl3',doc:'cover',p:'You are applying to College A. Which closing paragraph is ready to send?',
+  g:'Thank you for considering my application. I would welcome the chance to talk about how I can support College A’s students in the chemistry courses that lead into its nursing, allied health and transfer programs.',
+  x:'Thank you for considering my application. I would welcome the chance to talk about how I can support College B’s students in the chemistry courses that lead into its nursing, allied health and transfer programs.',
+  slip:'wrongcollege',why:'The second one names the wrong college: a copy-paste slip that committees notice right away.'},
+ {id:'cl4',doc:'cover',p:'Which paragraph earns more rubric points?',
+  g:'In my sections, students solve a short problem in pairs about every 15 minutes while I walk the room. I use their answers to decide whether to move on or reteach. On my last two finals, the class average on stoichiometry questions rose by 11 points after I added these pair problems.',
+  x:'I am passionate, hardworking, a team player and deeply dedicated to student success. I believe every student deserves the best education possible, and I bring energy and enthusiasm to every class I teach. My students consistently tell me they enjoy my classes.',
+  slip:'generic',why:'Committees score evidence. The first gives an activity, how it’s used and a result. The second is all adjectives.'},
+ {id:'tp1',doc:'philosophy',p:'Teaching philosophy. Which is stronger?',
+  g:'Every student can learn chemistry when the steps are visible. I model each problem out loud, then fade my help: students finish a half-worked example, then solve one alone. I check understanding every class with a two-question poll, and I reteach the next day when fewer than 70% get it right.',
+  x:'My teaching philosophy is grounded in constructivist epistemology, wherein learners actively construct knowledge through a dialectical process of assimilation and accommodation, situated within a sociocultural framework that foregrounds the zone of proximal development.',
+  slip:'jargon',why:'The first describes what students do and how the instructor checks. The second is theory words with no classroom in it.'},
+ {id:'tp2',doc:'philosophy',p:'Which paragraph has higher expectations for students?',
+  g:'Many of my students work and care for family. I post every deadline in week one, allow one late pass, and record short videos so students can review on their own schedule. The standards stay high; the paths to meet them get wider.',
+  x:'Many community college students lack the motivation and background to succeed in chemistry, so I keep my expectations realistic. I cover the essentials, skip the harder topics, and curve exams so more students pass.',
+  slip:'deficit',why:'The second describes students by what they "lack" and lowers the bar. The first keeps the bar high and removes barriers.'},
+ {id:'tp3',doc:'philosophy',p:'Which paragraph centers students?',
+  g:'Students learn chemistry by doing it, so most of my class time is students working problems while I coach. Lecture comes in short pieces between their practice.',
+  x:'I am known for my engaging lectures. Students often tell me I am the best lecturer they have had.',
+  slip:'self',why:'The second is about the instructor’s performance. The first is about what students do to learn.'},
+ {id:'d1',doc:'deia',p:'DEIA statement. Which paragraph is stronger?',
+  g:'In my preparatory chemistry course, students who used the tutoring center passed at higher rates, but my evening students couldn’t get there before it closed. I worked with the center to add an online evening drop-in hour and put its link in every module. Evening students’ tutoring visits tripled, and their pass rate rose the next term.',
+  x:'I believe in diversity and value every student. In my classroom I treat all students exactly the same, regardless of their background, because fairness means everyone gets identical treatment. I hold everyone to the same rules with no exceptions.',
+  slip:'generic',why:'The first finds a barrier, acts on it and checks the result. "Treat everyone the same" ignores that students face different barriers.'},
+ {id:'d2',doc:'deia',p:'Which paragraph shows equity-minded practice?',
+  g:'Each term I look at my course success data by student group (for example race and ethnicity, age and part-time status). I pick one change to test, such as a reworked first exam review, and I check the next term whether the gap moved.',
+  x:'I haven’t had many students from diverse backgrounds, so I don’t have experience in this area yet, but I am open to learning and would attend any training the college offers.',
+  slip:'generic',why:'Even with little experience, you can describe what you do and will do. The first shows a repeatable practice with data.'},
+ {id:'d3',doc:'deia',p:'Which paragraph shows accessible teaching?',
+  g:'My handouts work with screen readers, my videos have edited captions, and I meet with the disabled students office (DSPS) early so lab accommodations, such as an adjustable bench or a lab assistant, are ready before the first lab.',
+  x:'If a student has a disability, they can let me know and I will see what I can do. I am flexible and reasonable, and I have never had a problem working things out with a student one on one when something comes up.',
+  slip:'generic',why:'The first plans for access ahead of time. The second waits for students to ask and promises nothing specific.'},
+ {id:'d4',doc:'deia',p:'Which paragraph builds belonging in chemistry?',
+  g:'I use examples from students’ lives and goals: IV fluid concentrations for future nurses, fertilizer chemistry for students from farming families. In week one I ask students what they hope chemistry will help them do, and I return to their answers all term.',
+  x:'Chemistry is the same for everyone, so culture and background don’t really belong in a chemistry class. I keep my examples neutral and close to the textbook so no student feels singled out.',
+  slip:'deficit',why:'Chemistry is universal, but how students connect to it is not. The first gives every student a reason to stay.'},
+ {id:'cv1',doc:'cv',p:'CV for a community college job. What should come first, after your name and contact information?',
+  g:'Teaching Experience: courses taught, colleges, terms, class sizes, in-person or online.',
+  x:'Publications: 23 entries, listed first, with full citations and journal impact factors.',
+  slip:'research',why:'Put teaching first. A long publication list up top reads as a research CV.'},
+ {id:'cv2',doc:'cv',p:'Which CV entry is stronger?',
+  g:'Part-time Instructor, Chemistry, College A, Fall 2024–present. Taught preparatory chemistry (4 sections, in person and hybrid). Wrote an open lab manual now used in 6 sections.',
+  x:'Instructor, 2024–present. Taught classes. Responsible for teaching, grading and holding office hours as needed.',
+  slip:'generic',why:'The first tells the committee what, where, how many and what you built.'},
+ {id:'cv3',doc:'cv',p:'Which CV plan fits a community college search?',
+  g:'2–4 pages: teaching first, then education, professional development, and service such as committees and outreach.',
+  x:'9 pages: research talks and poster abstracts first, teaching on page 7.',
+  slip:'research',why:'Committees skim. Put what they score (teaching) where they look first.'},
+ {id:'s1',doc:'supp',p:'Supplemental question: "Describe your experience teaching students from diverse backgrounds (300 words max)." Which answer is ready?',
+  g:'A 280-word answer with two examples from your own classes and what changed for students.',
+  x:'Your full 700-word DEIA statement, pasted in, because it covers the topic in more depth.',
+  slip:'posting',why:'Word limits are part of the posting. An answer over the limit may be cut off or marked down.'},
+ {id:'s2',doc:'supp',p:'Supplemental question: "How do you use technology to support learning?" Which is stronger?',
+  g:'I post short worked-example videos for each homework set, and I use quick polls in class to see who understands. Students in my hybrid section used the videos most the night before quizzes, so I moved quizzes earlier in the week, where tutoring is open.',
+  x:'I am very comfortable with technology and use it often in my teaching. I know many platforms and tools, and I am always eager to learn new ones as they come out.',
+  slip:'generic',why:'The first names tools, why, and a change made from what the instructor saw.'},
+ {id:'s3',doc:'supp',p:'Supplemental question about teaching lab safety. Which is stronger?',
+  g:'Before the first lab, students pass a short safety quiz. I show goggles, the eyewash, the safety shower, Safety Data Sheets (SDS) and the waste containers, and I circulate the whole lab. Goggles stay on until every bench is clean.',
+  x:'Safety is each student’s responsibility. The rules are printed in the syllabus and the lab manual, and students sign a form saying they have read them, so they know what is expected.',
+  slip:'self',why:'Safety is the instructor’s job. The first shows teaching and supervision, not just a rule on paper.'}];
+const DOCS={cover:['✉️ Cover letter','Open strong, know the college, show evidence'],philosophy:['💭 Teaching philosophy','What students do in your class'],deia:['🌉 DEIA statement','Action, students, results'],cv:['🗂️ CV','Teaching first, specific entries'],supp:['📝 Supplemental questions','Answer the question, within the limit']};
+
+/* Interview Room: committee questions. a = [answer, rubric [A,S,E,Q] 0–2 each, feedback]. One strong (6+), one okay (3–5), one weak (0–2). */
+const IQ=[
+ {id:'f1',cat:'fit',q:'Why do you want to teach at a community college?',a:[
+  ['Most of my part-time students worked, many were the first in their families in college, and many were headed into nursing. I added weekly check-ins, and my success rate rose from 68% to 77% in two terms. Here, teaching is the center of the job. That’s the job I want.',[2,2,2,2],'Teaching-first reason, the real students, and a result.'],
+  ['I’ve always loved teaching, and community colleges are where teaching matters most. I like smaller classes where I can learn names and get to know students, and I enjoy that community college students come from so many backgrounds and stages of life. I’d be proud to be part of that.',[1,1,0,1],'Warm but general. Add a real class and what you did for those students.'],
+  ['Honestly, it’s a great fit for my life right now. The schedule is predictable, the benefits are strong, and the teaching load would leave me time to keep publishing while I keep applying to university positions. I think I’d be a strong lecturer for your students in the meantime.',[1,0,0,0],'This tells the committee you plan to leave and that teaching comes second.']]},
+ {id:'f2',cat:'fit',q:'What do you know about our college and its students?',a:[
+  ['Your fact book shows most students attend part-time and over half are first-generation, and nursing and allied health fill most preparatory chemistry sections. So I’d build for a student coming from a shift: short videos, a clear weekly schedule and some evening office hours.',[2,2,2,2],'Shows homework on this college and turns it into teaching choices.'],
+  ['I know you’re a well-respected college with a strong nursing program and a diverse student body, and I’ve heard great things from people who work here. I like the community feel of the campus, and I’d be excited to bring my teaching experience to a college with such a good reputation.',[1,1,0,1],'True of many colleges. Name a fact and what it means for your teaching.'],
+  ['I haven’t had time to look into your college closely yet, but I assume your students are much like students everywhere: some are motivated and some aren’t. My approach works for any group, so I’d teach the way I always have and expect students to adjust.',[0,0,0,0],'Not knowing the college is one of the most common reasons candidates lose points.']]},
+ {id:'f3',cat:'fit',q:'Tell us about yourself. (2 minutes)',a:[
+  ['I’m a chemist who teaches. For four years I’ve taught general and preparatory chemistry part-time at two community colleges, about 600 students, mostly future nurses, engineers and transfer students. I’m proud of the open lab manual I wrote with a colleague, which brought lab costs to zero. This job excites me because chemistry here is a gateway to your health programs.',[2,2,2,2],'Under 2 minutes, teaching-focused, one proud example, tied to this college.'],
+  ['I grew up in this area and I’ve loved science since high school, when a great chemistry teacher got me hooked. I recently finished my master’s, and I’ve worked as a tutor and a teaching assistant. I’m a hard worker, I’m organized, and I really love helping people understand things.',[1,1,0,1],'Friendly, but there’s no teaching evidence yet.'],
+  ['I’ll start from the beginning. I was born in a small town, and when I was six my family moved… (Seven minutes later the candidate is describing an undergraduate summer research project and still hasn’t mentioned teaching.)',[0,0,0,0],'Way over time, and none of it is about teaching.']]},
+ {id:'t1',cat:'teach',q:'How do you know your students are learning during class?',a:[
+  ['I check every 10–15 minutes. After a worked example, students do one on mini whiteboards or a quick poll. If fewer than about 70% get it, I reteach with a new example before moving on. I end with a two-question exit ticket and start the next class with the one most missed.',[2,2,2,1],'Frequent checks, a rule for what to do with results, and a follow-up.'],
+  ['I give homework every week and a short quiz every Friday, and I look closely at the scores to see where students are struggling. If many students miss the same idea, I go over it again at the start of the next week and post extra practice problems online so students can catch up on their own.',[1,1,1,0],'Useful, but it’s after class. The question asks about during class.'],
+  ['I can usually read the room. If students look lost, I slow down, and I always ask “Any questions?” before moving on. If nobody asks, we’re good. Exam scores tell me the rest, and students who don’t do well usually didn’t study enough.',[1,0,0,0],'“Any questions?” rarely shows who understands, exam scores come too late to help, and it puts all the blame on students.']]},
+ {id:'t2',cat:'teach',q:'Describe a lesson that didn’t work and what you changed.',a:[
+  ['My first limiting-reactant lesson flopped: half the class missed the exit ticket. I rebuilt it around a paper "sandwich" model, then a worked example, then pairs solving one. The next term, exit-ticket scores went from about 50% to 80%.',[2,2,2,1],'Honest, specific, and shows the change worked.'],
+  ['Students struggled with gas laws one term, and their exam scores showed it. The next time I taught it, I added more practice problems to the homework and spent an extra day reviewing before the exam. I think the extra practice helped, and I plan to keep doing it.',[1,1,1,0],'A real change, but no result and no change to the lesson itself.'],
+  ['Honestly, my lessons generally go well, because I prepare carefully and my slides are very thorough. When a lesson doesn’t land, it’s usually because students didn’t do the reading or didn’t come to office hours, so I remind them how important it is to keep up.',[0,0,0,0],'Committees want reflection. "It was the students" is a red flag.']]},
+ {id:'t3',cat:'teach',q:'How do you use active learning in a large lecture?',a:[
+  ['In a 60-seat lecture I stop every 10–15 minutes for a think-pair-share or a poll. Pairs work one problem, I call on tables, and wrong answers become teaching moments. Everyone works, not just the front row.',[2,2,2,1],'A clear routine with timing, and it reaches the whole room.'],
+  ['I try to add group work when I can. About once a week, near the end of class, students work on a worksheet together in small groups while I walk around and answer questions. Students seem to enjoy it, and it breaks up the lecture.',[1,1,1,0],'It’s something, but it’s rare and easy to cut when time runs short.'],
+  ['In a large lecture, lecture is honestly the most efficient way to cover all the content in the course outline. I keep my slides clear and post them online so students can review on their own. Students who want more interaction can come to office hours.',[0,0,0,0],'Coverage isn’t learning. This answer misses the question.']]},
+ {id:'t4',cat:'teach',q:'How do you use student learning outcomes (SLOs) in your courses?',a:[
+  ['Each course SLO maps to specific exam questions. After the term I look at those questions, report results in the department’s assessment, and pick one change, like adding a dilution activity when the solutions SLO came in low.',[2,1,2,1],'Shows the full loop: measure, report, change.'],
+  ['My course SLOs are listed on the syllabus, and I make sure my lectures and exams cover each one. At the end of the term I fill out the department’s SLO form, and I mention the outcomes to students at the start of each unit so they know what’s coming.',[1,1,0,1],'Covering is a start. Committees want to hear how you measure them and act on the results.'],
+  ['I’m not that familiar with SLOs. At my university we focused on covering the content and writing good exams, so I haven’t had to work with them, but I’m sure I could pick it up quickly once I’m here.',[0,0,0,0],'SLO assessment is part of the job at every California community college. Learn it before the interview.']]},
+ {id:'e1',cat:'equity',q:'Your data show Black and Latinx students pass your course at lower rates than other students. What would you do?',a:[
+  ['First I’d find where the gap opens: which assignments, which weeks. Then I’d change what I control: early low-stakes quizzes, exam wrappers, a clear path to tutoring, and a week-3 check-in to anyone under 70%. I’d check the data again next term and share what I learn.',[2,2,2,2],'Looks at data, acts on what the instructor controls, and checks again.'],
+  ['I want every student to have the same chance, so I’d hold extra review sessions before each exam and invite the whole class. I’d also remind everyone about tutoring and office hours, and encourage students who are struggling to come see me.',[1,1,0,1],'Kind, but untargeted. Who comes, and does the gap close?'],
+  ['I grade every student with the same rubric and the same standards, so my grading is fair. If some groups pass at lower rates, that likely comes from things before they reach my class, like high school preparation, which I can’t control.',[0,0,0,0],'Denying a gap in your own course data is the weakest possible answer here.']]},
+ {id:'e2',cat:'equity',q:'How do you support students facing basic-needs challenges like food or housing insecurity?',a:[
+  ['I put the campus basic needs center, financial aid and counseling links in my syllabus and first-week announcement, and I mention them out loud so they feel normal. When a student tells me they’re struggling, I connect them directly, sometimes walking them over, and we make a plan for missed work.',[2,2,2,2],'Builds support into the course and follows through with a person.'],
+  ['If a student tells me they’re struggling with food or housing, I’d tell them to go talk to a counselor, since counselors know the campus resources. I’d be understanding about a late assignment if it happened once, and I’d keep the conversation private. Students should know their instructor cares about them as people.',[1,1,0,1],'Right direction, but passive. How do they find out about it before they’re in crisis?'],
+  ['That’s a personal matter, and I think it’s important to respect students’ privacy. My role is to teach chemistry well and keep standards high. If students need other help, the college has offices for that, and they can find them on the website.',[0,0,0,0],'Instructors are often the first person a student tells.']]},
+ {id:'e3',cat:'equity',q:'How do you make your course accessible to students with disabilities?',a:[
+  ['I design for access from the start: captioned videos, screen-reader-friendly files, and lab directions with pictures. I follow DSPS accommodations quickly and privately, and for lab I work with DSPS ahead of time on things like bench height or a lab assistant.',[2,2,2,2],'Plans ahead and works with the disability services office.'],
+  ['I follow whatever accommodations the DSPS office sends me, like extra time on exams or a quiet testing room. I make sure those are in place, and if a student asks me about something else, I’m happy to talk with them about it. I want every student to feel comfortable coming to me.',[1,1,0,1],'Required, but the minimum. What do you build in for everyone?'],
+  ['I treat all students the same, so I don’t change my course for anyone. If students need help seeing the board or hearing me, they can sit in the front, and they can always record my lectures on their phones.',[0,1,0,0],'Doesn’t address access, and accommodations aren’t the instructor’s to choose.']]},
+ {id:'e4',cat:'equity',q:'A student emails the night before an exam: their child is sick and they can’t come. What do you do?',a:[
+  ['I reply that I’m glad they told me, point them to my make-up policy, and set a time. My syllabus already says life happens and to message me before, not after. The standard stays the same; the path is flexible.',[2,2,1,2],'Kind, follows a clear policy, and keeps the standard.'],
+  ['I’d allow a make-up exam, since a sick child isn’t something they can control. To keep it fair to students who tested on time, I’d take 10% off the make-up score, and I’d ask for a doctor’s note so I apply the rule the same way for everyone.',[1,1,0,1],'Better than a zero, but it penalizes a parent for a sick child.'],
+  ['My syllabus clearly says there are no make-up exams, and students agree to it in week one. If I make an exception for one student, I have to make it for everyone, so the student would get a zero on that exam.',[0,0,0,0],'Rigid rules hit working parents hardest.']]},
+ {id:'e5',cat:'equity',q:'How do you build a sense of belonging in a chemistry class?',a:[
+  ['I learn names by week two and share that chemistry was hard for me at first. Examples come from students’ goals: IV drips for nursing, batteries for engineering. Groups get roles so every voice is heard, and I say early that confusion is normal.',[2,2,2,2],'Concrete moves that any student would notice.'],
+  ['I try to be friendly and approachable from day one. I tell students my door is always open, and I answer every email within a day. I think when students see that you care, they feel like they belong.',[1,1,0,1],'Nice, but many students won’t walk through an open door on their own.'],
+  ['Chemistry is chemistry: the rules are the same for everyone, so I keep the focus on the content. Belonging and feelings matter, but that’s really what counseling and student services are for, not a chemistry class.',[0,0,0,0],'Belonging affects who stays in STEM. It’s part of teaching.']]},
+ {id:'c1',cat:'chem',q:'How would you teach stoichiometry to students who are underprepared in math?',a:[
+  ['One method all term: dimensional analysis. I start with everyday ratios like recipes, then grams → moles → moles → grams with the same step chart every time. Short refreshers cover scientific notation and calculators, and students practice in pairs before working alone.',[2,2,2,1],'One consistent method, a bridge from everyday math, and guided practice.'],
+  ['I’d start with a review of the math they need, like ratios, fractions and scientific notation, in the first week of the unit. Once they’re comfortable, I’d move into stoichiometry and follow the textbook’s examples closely, with plenty of homework for practice.',[1,1,0,1],'A review helps, but how do you teach stoichiometry so it sticks?'],
+  ['Students who can’t do the math should really take a math class first. It isn’t my job to reteach algebra in a chemistry course, and slowing down holds back students who are ready. I’d point them to the math lab and keep the class on pace.',[0,0,0,0],'Meeting students where they are is the job at a community college.']]},
+ {id:'c2',cat:'chem',q:'Many students in your preparatory chemistry course are pre-nursing. How do you make chemistry matter to them?',a:[
+  ['I tie each unit to their future work: dosage and dimensional analysis, molarity with IV bags, pH with blood buffers, gas laws with breathing. I’ve asked nursing faculty which chemistry their students need most, and I put those examples on quizzes too, not just in lecture.',[2,2,2,2],'Specific links, built with the nursing program, and assessed.'],
+  ['I mention health examples when they come up in the textbook, like blood pH or IV solutions, and I let students know chemistry shows up on nursing entrance exams. Pre-nursing students are motivated, so mostly I keep the course rigorous and fast-paced, because nursing programs expect that.',[1,1,0,1],'Occasional examples help, but plan them on purpose.'],
+  ['Nursing students take the same course as everyone else, and chemistry is the same no matter your major. I don’t change my examples for any one group. If they understand the fundamentals, they’ll be able to apply it to nursing later.',[0,0,0,0],'Same standards don’t mean the same examples.']]},
+ {id:'c3',cat:'chem',q:'What is your view on open educational resources (OER) and zero-textbook-cost courses?',a:[
+  ['Cost blocks access: some students wait weeks for the book. I’ve taught from OpenStax Chemistry and an open lab manual, so everyone has the text on day one. I check open materials for accuracy and accessibility, and I’d help build a zero-textbook-cost pathway.',[2,2,2,2],'Ties OER to access, shows experience, and offers to help.'],
+  ['OER is fine as long as the quality is there. I’d want to look at the materials closely before switching, since some free books have errors or thin problem sets. If the department decided to move to OER, I’d go along with it and adapt my course.',[1,1,0,1],'Reasonable but lukewarm. Many colleges are actively building zero-cost pathways.'],
+  ['I prefer the publisher’s book and its online homework system: it’s polished, it grades automatically, and the problem banks are good. Students pay for many things, and the book is an investment in their education, so I’d keep using it.',[0,0,0,0],'Ignores cost as a barrier for many community college students.']]},
+ {id:'c4',cat:'chem',q:'How would you teach a chemistry lab in a hybrid or online course?',a:[
+  ['I’d follow the course outline of record and the transfer rules for lab hours first. Where online labs are allowed, I use simulations and home kits that produce real data, and students still analyze, graph and explain error, the same as in person. Safety rules and report standards stay the same.',[2,2,1,1],'Starts with the rules, keeps the science real, and holds standards.'],
+  ['I’d have students watch videos of each experiment being done, then answer questions about the procedure and the data shown. That way they still see the technique, and I can grade the questions online, which works well for students with busy schedules and long commutes.',[1,1,0,1],'Watching isn’t doing. Where can students work with data themselves?'],
+  ['Honestly, I don’t think online labs are real chemistry. Students need to be at a bench with real glassware, so I wouldn’t teach a hybrid or online lab section, and I’d encourage the department not to offer them.',[0,0,0,0],'Many colleges offer hybrid sections. Refusing outright closes the conversation.']]},
+ {id:'c5',cat:'chem',q:'How do you teach a topic students find abstract, like Lewis structures or bonding?',a:[
+  ['Models first: students hold a model kit, then draw it, then learn the rule. For Lewis structures I teach a step routine, students practice in pairs with a checklist, and quick polls catch the common slip of forgetting lone pairs.',[2,2,2,1],'Concrete to abstract, a routine, and targeted checks.'],
+  ['I explain it as clearly as I can with good slides and a lot of examples. For Lewis structures I work several molecules step by step on the board, and I post the slides and examples online so students can review them before the quiz.',[1,1,1,0],'Clear explanations help, but students also need to practice.'],
+  ['Bonding is abstract, and some students just aren’t visual thinkers. I tell them not to worry too much: they’ll see it again in organic chemistry, and it usually clicks later. For now I have them memorize the common shapes.',[0,0,0,0],'That puts it off and leaves students lost now.']]},
+ {id:'c6',cat:'chem',q:'How do you handle generative AI tools (like chatbots) in your chemistry course?',a:[
+  ['My syllabus says when AI is allowed. On homework students may use it to check an explanation, but they show their own work; exams and lab reports test their own reasoning. I also show examples where chatbots get chemistry wrong, so students learn to judge them.',[2,2,2,1],'Clear policy, thoughtful use, and teaches judgment.'],
+  ['I ban AI tools for all graded work and explain why in the syllabus: students need to do their own thinking. I go over the policy on the first day, and if I suspect a student used a chatbot, I follow the college’s academic integrity process and report it.',[1,1,1,0],'Clear, but students will meet these tools anyway. How do you teach them to use or judge them?'],
+  ['I don’t really think about it. Students who use chatbots to cheat are only hurting themselves, and it will show up on their exams eventually. I’d rather spend my time teaching than policing technology.',[0,0,0,0],'Committees expect a plan for academic integrity.']]},
+ {id:'s1',cat:'safety',q:'During lab, you see a student without goggles pouring hydrochloric acid. What do you do?',a:[
+  ['I stop them right away, calmly: set it down, goggles on. I check that no one was splashed, remind the class why without shaming anyone, and follow our lab rules for documenting it. Then I look at why it happened: are goggles fogging, or is there no spare pair at that bench?',[2,2,2,1],'Immediate safety, respect for the student, and a fix for the cause.'],
+  ['I’d tell the student to put their goggles on right away and give them a verbal warning. I’d remind them that goggles are required whenever chemicals are out, and if it happened again I’d ask them to leave the lab for the day. Rules only work if they’re enforced.',[1,1,0,1],'Right action, but check for splashes, and look at why it happened.'],
+  ['Students are adults, and the goggle rule is clearly in the syllabus and the safety contract they signed. I’d let them finish pouring and mention it afterward, since it’s their responsibility to follow the rules they agreed to.',[0,0,0,0],'The instructor is responsible for safety in the lab.']]},
+ {id:'s2',cat:'safety',q:'How do you prepare students for their first lab?',a:[
+  ['Before lab one, students pass a safety quiz and sign the agreement. I show the goggles, eyewash, shower, fire extinguisher, Safety Data Sheets and waste containers. In lab one I model each step and circulate, and the rules stay the same every week so they become habit.',[2,2,2,1],'Training, a check, modeling and routine.'],
+  ['Students read the safety rules in the lab manual, sign the safety form and take a short quiz on the rules. I point out where the goggles are kept, and I remind them they can always ask me if they’re unsure about something.',[1,1,1,0],'Good basics, but add a walk-through of the room and modeling.'],
+  ['Safety is covered in the syllabus and the lab manual, and students are expected to read both before lab. To make the most of lab time, we start the experiment right away, and I answer safety questions as they come up.',[0,0,0,0],'No training before handling chemicals is a serious safety gap.']]},
+ {id:'s3',cat:'safety',q:'A student spills a small amount of acid on the bench. None touched skin. What do you do?',a:[
+  ['Keep others back and have the student step away. If any had reached skin, I’d flush with water for 15 minutes. For a small bench spill I use the spill kit to neutralize it, wearing gloves, then clean up. Then it’s a teaching moment: how to pour safely next time.',[2,2,2,0],'Follows spill steps, knows the skin rule, and teaches from it.'],
+  ['I’d clear the area so no one walks through it, then clean it up myself with the spill kit and gloves so no student is at risk. Once it’s cleaned up, I’d let the student get back to the experiment.',[1,1,1,0],'Safe, but use it to teach the class.'],
+  ['It’s a small spill, so I’d have the student wipe it up with paper towels, throw them in the trash and keep going. Making a big deal of it would embarrass them and slow down the whole lab.',[0,0,0,0],'Paper towels on acid without gloves or neutralizing is unsafe.']]},
+ {id:'g1',cat:'college',q:'What would you contribute to the department and college beyond teaching?',a:[
+  ['I’d help with SLO reports and course outline updates, join a committee such as the Academic Senate, mentor part-time faculty, and help with outreach like a chemistry club or a STEM night for local high schools.',[2,1,2,2],'Shows you know shared governance and the college’s community role.'],
+  ['I’d be happy to serve on a committee if the department needs me, and I’d help with department events like open houses. I’m a team player and I’ll pitch in wherever I’m asked, as long as my teaching comes first.',[1,1,0,1],'Willing, but which committee and why?'],
+  ['I’d rather focus on my own classes. Committees and meetings take a lot of time away from teaching and grading, and I think I serve students best by putting all my energy into the classroom.',[0,0,0,0],'Service and governance are part of a full-time faculty job.']]},
+ {id:'g2',cat:'college',q:'How do you work with colleagues who teach differently than you do?',a:[
+  ['I start with what we share: student success. When a colleague and I disagreed about curving exams, we compared section data, agreed on common final exam questions, and kept our own styles. I’d rather learn from someone’s methods than argue about them.',[2,1,2,1],'A real example of working through a disagreement.'],
+  ['I respect everyone’s academic freedom. Every instructor has their own style, and I think that variety is healthy for students. I focus on my own students and my own sections, and I stay out of how other people run their classes. I expect the same courtesy in return.',[1,1,0,1],'Respectful, but departments need you to work together, too.'],
+  ['If a colleague is doing it wrong, for example grading too easily, I’d take it to the dean or the department chair. Standards matter, and it isn’t fair to students in other sections if someone isn’t holding the line.',[0,0,0,0],'Starting with the dean skips the colleague and signals conflict.']]},
+ {id:'q1',cat:'close',q:'What questions do you have for us?',a:[
+  ['Two: How does the chemistry department work with nursing and allied health faculty on what their students need? And what support do new faculty get in their first year, like mentoring or a teaching center?',[2,1,1,2],'Real interest in students and in growing here.'],
+  ['Yes: What do your students struggle with most in general chemistry? And how many sections would I usually teach each term, and at what times of day?',[1,1,0,1],'The first question is good. The second is about your schedule; ask about students or support for new faculty instead.'],
+  ['No, I think you covered everything really well. I appreciate your time today, and I just want to say again how excited I am about this opportunity.',[0,0,0,0],'No questions can read as no interest.']]}];
+const CATS={fit:['🏫 Why here?','Fit and motivation'],teach:['🧑‍🏫 Teaching','Learning, checks, reflection'],equity:['🌉 Equity and students','Gaps, belonging, access'],chem:['⚗️ Chemistry teaching','Stoichiometry, nursing, OER, labs'],safety:['🥽 Lab safety','Goggles, first lab, spills'],college:['🤝 Colleagues and college','Service and teamwork'],close:['❓ Your questions','The last question']};
+const HINT_CAT={fit:'Look for a teaching-first reason tied to these students, with a real example.',teach:'Look for what students do, how the instructor checks, and what changed.',equity:'Look for data, an action in the instructor’s control, and a check on whether it worked.',chem:'Look for one clear method, links to students’ goals, and practice before students work alone.',safety:'Safety first, right away. Then the cause, and teaching from it.',college:'Look for a specific way to serve or work with others.',close:'Ask about students or support, not salary.'};
+
+/* Demo Planner: segments and topics */
+const SEGS=[
+ {id:'hook',t:'Hook question',min:2,k:'hook'},{id:'obj',t:'Learning objective',min:1,k:'obj'},
+ {id:'prior',t:'Prior-knowledge poll',min:2,k:'check'},{id:'mini',t:'Mini-lecture',min:4,k:'lect'},
+ {id:'model',t:'Worked example, thinking out loud',min:4,k:'model'},{id:'pair',t:'Think-pair-share',min:3,k:'active'},
+ {id:'try',t:'Students try one',min:3,k:'active'},{id:'poll',t:'Check for understanding (poll)',min:2,k:'check'},
+ {id:'exit',t:'Exit ticket',min:2,k:'close',check:1},{id:'sum',t:'Summary and what’s next',min:1,k:'close'},
+ {id:'long',t:'Full-chapter lecture',min:10,k:'lect'},{id:'slides',t:'Read the slides aloud',min:5,k:'lect',bad:'lecture'},
+ {id:'derive',t:'Derivation from first principles',min:6,k:'lect',bad:'research'},{id:'research',t:'My research connection',min:3,k:'lect',bad:'research'},
+ {id:'anyq',t:'"Any questions?"',min:1,k:'anyq'}];
+const TOPICS={
+ limit:{n:'Limiting reactant',hook:'10 buns and 8 patties: how many burgers?',obj:'Find the limiting reactant from grams of each reactant.',model:'2 H₂ + O₂ → 2 H₂O with 4.0 g H₂ and 16.0 g O₂',try:'N₂ + 3 H₂ → 2 NH₃ with 28 g of each',poll:'Which runs out first? (pick one)'},
+ molar:{n:'Molarity and dilution',hook:'Why does a saline IV bag say 0.9%?',obj:'Find molarity and use M₁V₁ = M₂V₂.',model:'5.85 g NaCl in 250 mL of solution',try:'Dilute 50.0 mL of 2.0 M HCl to 250 mL',poll:'Did the moles of solute change?'},
+ lewis:{n:'Lewis structures',hook:'Why is water bent but CO₂ straight?',obj:'Draw Lewis structures with a step routine.',model:'H₂O, step by step',try:'NH₃ and CO₂ in pairs',poll:'How many lone pairs on O in H₂O?'},
+ gas:{n:'Gas laws',hook:'Why does a chip bag puff up on a mountain drive?',obj:'Use P₁V₁ = P₂V₂ and PV = nRT.',model:'A 2.0 L balloon from 1.0 atm to 0.80 atm',try:'Moles of gas in a 10.0 L tank',poll:'Pressure up, volume…?'},
+ ph:{n:'Acids, bases and pH',hook:'How does an antacid settle your stomach?',obj:'Find pH from [H₃O⁺] and say acidic or basic.',model:'[H₃O⁺] = 1 × 10⁻³ M',try:'pH of 1 × 10⁻⁵ M H₃O⁺',poll:'pH 3 vs pH 5: which is more acidic?'},
+ naming:{n:'Naming ionic compounds',hook:'"Iron oxide" on a label: which one?',obj:'Name ionic compounds, with Roman numerals when needed.',model:'FeCl₃ → iron(III) chloride',try:'CuO and Na₂SO₄',poll:'Does CaCl₂ need a Roman numeral?'}};
+const SEG_SHOW={hook:'hook',obj:'obj',model:'model',try:'try',poll:'poll',pair:'try'};
+/* score a plan: list of seg ids, time limit (min) → {score, min, stars, notes:[[ok, text, slip?]]} */
+function scoreDemo(plan,limit){const S=plan.map(id=>SEGS.find(s=>s.id===id)).filter(Boolean),min=S.reduce((a,s)=>a+s.min,0),notes=[];let pen=0;
+ const add=(ok,txt,p,slip)=>{notes.push([ok,txt,slip||''] );if(!ok)pen+=p};
+ if(!S.length)return {score:0,min:0,stars:0,notes:[[false,'Add some segments first.','']]};
+ add(min<=limit,min<=limit?`Fits in ${limit} minutes (${min} min).`:`Over by ${min-limit} min. Committees often stop you at the limit.`,25,'time');
+ if(min<=limit&&min<limit-3)add(false,`${limit-min} minutes unused. Use the time to let students practice.`,10);
+ add(['hook','obj','prior'].includes(S[0].id),['hook','obj','prior'].includes(S[0].id)?'Strong opening.':'Open with a hook or the objective, so students know why and what.',10);
+ add(S.some(s=>s.k==='obj'),S.some(s=>s.k==='obj')?'States the learning objective.':'No objective. Say what students will be able to do.',10);
+ const act=S.filter(s=>s.k==='active').length;add(act>=2,act>=2?`Students work ${act} times.`:act===1?'Students work only once. Add a second chance to practice.':'Students never work on their own. Add think-pair-share or a try-it.',act===1?10:25,'lecture');
+ const chk=S.some(s=>s.k==='check'||s.check);add(chk,chk?'Checks for understanding.':S.some(s=>s.k==='anyq')?'"Any questions?" isn’t a check: most students stay quiet. Add a poll or exit ticket.':'No check for understanding. Add a poll or exit ticket.',15);
+ let run=0,worst=0;S.forEach(s=>{if(s.k==='lect'){run+=s.min;worst=Math.max(worst,run)}else run=0});add(worst<=6,worst<=6?'Talk comes in short pieces.':`${worst} minutes of talk in a row. Break it up with student work.`,15,'lecture');
+ const bads=[...new Set(S.filter(s=>s.bad).map(s=>s.bad))];bads.forEach(b=>add(false,b==='research'?'Research-style pieces (derivations, your research) aren’t what the committee is looking for.':'Reading slides aloud hides how you teach.',10,b));
+ const ti=S.findIndex(s=>s.id==='try'),mi=S.findIndex(s=>s.id==='model');if(ti>=0)add(mi>=0&&mi<ti,mi>=0&&mi<ti?'Worked example comes before students try.':'Students try before they see a worked example. Model it first.',15);
+ const last=S[S.length-1];add(last.k==='close',last.k==='close'?'Clear close.':'End with a summary or an exit ticket.',10);
+ const score=Math.max(0,100-pen);return {score,min,stars:score>=90?3:score>=70?2:score>=50?1:0,notes}}
+
+/* Full Hiring Cycle: Real Life 101 story format. ch = [tier 0–2, choice, what happens, meter change, card]. Meters: p packet, c committee, f fit. */
+const CYCLE={name:'Alex',tag:'Alex has an M.S. in chemistry and has taught part-time at two community colleges for three years. A full-time chemistry job just opened.',
+ scenes:[
+ {t:'The Posting',x:'The posting has a first review date in three weeks. It lists "experience with diverse students" and "active learning" as desirable qualifications.',
+  take:'The posting is the outline of the rubric.',
+  ch:[[2,'Read the whole posting, highlight each desirable qualification, and plan one piece of evidence for each.','Every rubric line has a matching sentence in Alex’s packet.',{p:15},'📌 Mirror the posting with evidence.'],
+   [1,'Reuse last year’s packet and change the college name.','Mostly fine, but it misses this posting’s qualifications.',{p:-5}],
+   [0,'Wait until the weekend after the first review date.','The committee already has a strong pool. Alex’s packet may never be read.',{p:-20}]]},
+ {t:'The Application Form',x:'The form asks: "Do you meet the minimum qualifications?" Alex has an M.S. in chemistry. The posting asks for transcripts.',
+  take:'HR checks MQs and completeness first.',
+  ch:[[2,'Answer yes and upload transcripts showing the degree, as the posting asks.','HR clears the packet for the committee on the first pass.',{p:10}],
+   [1,'Answer yes and plan to send transcripts later if asked.','HR flags the packet as incomplete. Alex scrambles to fix it.',{p:-5}],
+   [0,'Choose "equivalency" just to be safe.','Now HR routes the packet to an equivalency review Alex didn’t need, and it’s delayed.',{p:-10}]]},
+ {t:'The DEIA Statement',x:'The posting asks for a one-page DEIA statement.',
+  take:'Show a barrier, an action and a result.',
+  ch:[[2,'Write about the evening tutoring hour Alex set up and how evening students’ pass rates changed.','Committee members underline the result. It’s evidence.',{p:15},'🌉 Barrier → action → result.'],
+   [1,'Write a heartfelt paragraph about valuing every student.','Sincere, but the rubric asks for evidence, and there isn’t any.',{p:3}],
+   [0,'Paste a statement written for a research-university job about diversity in graduate labs.','It talks about grad students and research labs. It doesn’t fit a community college.',{p:-10}]]},
+ {t:'The Call',x:'HR calls: Alex has a first interview in ten days, with a 15-minute teaching demo on limiting reactant.',
+  take:'Prep the college, not just the chemistry.',
+  ch:[[2,'Read the college’s mission, fact book and equity plan, then practice answers out loud with a timer.','Alex can connect answers to the college’s own students and goals.',{f:15,c:5},'🏫 Know the college.'],
+   [1,'Reread the posting and Alex’s own packet.','Helpful, but Alex still can’t say much about this college.',{f:5}],
+   [0,'Wing it. Interviews are just conversations.','Alex runs long and repeats stories. A structured interview is not a chat.',{f:-10}]]},
+ {t:'The Prep Room',x:'Fifteen minutes before the interview, Alex gets five questions on paper. One has three parts.',
+  take:'Bullets, not scripts. Every part of every question.',
+  ch:[[2,'Jot 2–3 bullets and one example per question, and mark each part of the three-part question.','Alex answers every part and finishes on time.',{c:15},'🧩 Answer every part.'],
+   [1,'Write the first answer out word for word.','A polished first answer, but time runs out before the other questions get notes.',{c:5}],
+   [0,'Read them once and relax.','Alex forgets part three of the long question. No one asks a follow-up.',{c:-10}]]},
+ {t:'The Hard Question',x:'"Our data show equity gaps in general chemistry. What would you do in your sections?"',
+  take:'Data → action you control → check again.',
+  ch:[[2,'Look at where the gap opens, add early low-stakes quizzes and a week-3 check-in, and check the data again next term.','Two committee members nod and write fast.',{c:15}],
+   [1,'Offer extra review sessions for everyone.','A kind idea, but it’s not aimed at the gap.',{c:3}],
+   [0,'Say the grading is fair, so gaps aren’t the instructor’s problem.','The room goes quiet. This is the answer committees worry about most.',{c:-15}]]},
+ {t:'The Demo',x:'Fifteen minutes on limiting reactant. The committee plays students.',
+  take:'Teach like it’s your real class.',
+  ch:[[2,'A burger hook, the objective, a worked example, pairs try one, a quick poll, a summary. Done at 14 minutes.','The committee members actually work the problem. One "student" gets it wrong, and Alex handles it kindly.',{c:15},'🧪 Short pieces, students working, a check.'],
+   [1,'A clear, polished lecture with good slides and no student activity.','Accurate and clear, but the committee never sees how Alex checks understanding.',{c:3}],
+   [0,'A derivation plus Alex’s research tie-in. The committee stops Alex at 15:00, mid-slide.','The timekeeper calls time. The worked example never happens.',{c:-15}]]},
+ {t:'The President',x:'Alex is a finalist. The president asks why this college, then asks for Alex’s questions.',
+  take:'Fit with this college’s students and goals.',
+  ch:[[2,'Connect Alex’s nursing-pathway examples to the college’s goals, then ask how new faculty are mentored.','The president asks a follow-up about the nursing link. A good sign.',{f:15}],
+   [1,'Give strong but general answers and no questions.','Fine, but forgettable.',{f:3}],
+   [0,'Ask how soon Alex could move on to a university.','The president writes something down. It isn’t good.',{f:-15}]]},
+ {t:'The Offer',x:'HR calls with a verbal offer, pending board approval.',
+  take:'Ask about step placement; get it in writing.',
+  ch:[[2,'Thank them, ask how three years of part-time teaching count toward step placement, and ask for the offer in writing.','HR explains the salary schedule, and Alex’s part-time years count toward placement.',{f:10},'🤝 Ask about step placement.'],
+   [1,'Accept on the spot with no questions.','Alex is hired, but never asked how prior teaching counts toward placement.',{f:5}],
+   [0,'Demand tenure and a lighter load, or Alex walks.','Those aren’t negotiable. The call gets awkward fast.',{f:-15}]]}]};
+const METERS=[['p','📁 Packet'],['c','🎤 Committee'],['f','🏛️ Fit']];
+function cycleEnd(m){const avg=(m.p+m.c+m.f)/3;return avg>=75?{stars:3,t:'🎉 Offer!',x:'Strong packet, strong interview, strong fit. Alex gets the offer, pending board approval.'}:avg>=55?{stars:2,t:'📞 Finalist',x:'Alex reaches the final round. Another candidate edges ahead this time. Try a different choice where a meter dipped.'}:{stars:avg>=40?1:0,t:'📬 Not this time',x:'The packet or interview didn’t show enough evidence. Look at the cards and try again.'}}
+
+/* Mock Interview: score picks on the rubric */
+function scoreMock(picks){const tot=[0,0,0,0];picks.forEach(r=>r.forEach((v,i)=>tot[i]+=v));const sum=tot.reduce((a,b)=>a+b,0),max=picks.length*8;
+ return {tot,sum,max,stars:sum>=max*5/6?3:sum>=max*2/3?2:sum>=max/2?1:0}}
+const starsFor=(right,n)=>n?(right===n?3:right>=n*2/3?2:right>=n/3?1:0):0;
+/*CORE-END*/
+
+/* ============================ PAGE ============================ */
+const GAME_ID='facultypath',GAME_KEY='itsdrdan-facultypath';
+const MODES=[
+ {id:'path',title:'The Path',short:'8 stops from posting to tenure',icon:'🗺️',mb:'#efe9ff',ma:'#8c7bd6',group:'Learn'},
+ {id:'packet',title:'Packet Clinic',short:'Pick the stronger paragraph',icon:'📝',mb:'#e6f2ff',ma:'#5a9bd0',group:'Practice'},
+ {id:'interview',title:'Interview Room',short:'Committee questions + rubric',icon:'🎤',mb:'#e6f6f2',ma:'#43a596',group:'Practice'},
+ {id:'demo',title:'Demo Planner',short:'Plan a 15–20 min teaching demo',icon:'🧪',mb:'#fff3dd',ma:'#d99a3a',group:'Practice'},
+ {id:'cycle',title:'Full Hiring Cycle',short:'One story from posting to offer',icon:'🏁',mb:'#fdeeed',ma:'#d9776f',group:'Test yourself'},
+ {id:'mock',title:'Mock Interview',short:'6 timed questions, your misses first',icon:'⏱️',mb:'#f0f2f5',ma:'#4c6170',group:'Test yourself'}];
+const GROUPS=['Learn','Practice','Test yourself'];
+const REFERENCE=[
+ ['Minimum qualifications','The current edition of the Chancellor’s Office handbook <i>Minimum Qualifications for Faculty and Administrators in California Community Colleges</i> (Disciplines List) at <a href="https://www.cccco.edu" target="_blank" rel="noopener">cccco.edu</a>. The Academic Senate (<a href="https://www.asccc.org" target="_blank" rel="noopener">asccc.org</a>) recommends changes to it.'],
+ ['Equivalency','Each district runs its own equivalency process (Education Code 87359). Read that district’s procedure and form before you apply.'],
+ ['DEIA expectations','Education Code 87360 (hiring criteria) and the Title 5 DEIA regulations adopted in 2023, which are written mainly for evaluation and tenure review. How each district uses them in hiring varies, and the rules may change. Check the posting and the district’s EEO plan.'],
+ ['Job postings','District HR websites and the CCC Registry. Application steps, required documents, word limits and dates differ by posting.'],
+ ['Tenure and pay','Education Code sections 87600 and after set the probationary process; the district’s faculty contract and salary schedule set the details.'],
+ ['About this game','General practice only, not legal or HR advice. Every sample paragraph and answer was written for this game, not taken from real hiring materials.']];
+
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const params=new URLSearchParams(location.search);
+let ui={};try{ui=JSON.parse(localStorage.getItem(GAME_KEY+'-ui')||'{}')}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(GAME_KEY+'-ui',JSON.stringify(ui))}catch(e){}};
+const S={mode:MODES.some(m=>m.id===params.get('mode'))?params.get('mode'):MODES.some(m=>m.id===ui.mode)?ui.mode:'path',t0:Date.now()};
+const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,stars:{},badges:{},miss:{},path:{step:0,done:{}},demo:{topic:'limit',limit:15,plan:[]},draft:''});
+let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
+const saveJ=()=>{try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
+function bigParty(){try{if(window.ddParty&&ddParty.big)ddParty.big()}catch(e){}confetti()}
+const totalStars=()=>Object.values(J.stars).reduce((a,b)=>a+b,0);
+const BADGES=[['first','🌱 First Step','Answer your first question',j=>(j.answered||0)>=1],
+ ['path','🗺️ Mapped','Finish all 8 stops',j=>PATH.every(p=>j.path.done[p.id])],
+ ['packet','📝 Packet Pro','3 stars in every Packet round',j=>Object.keys(DOCS).every(d=>j.stars['packet:'+d]===3)],
+ ['room','🎤 Ready to Talk','Finish every interview round',j=>Object.keys(CATS).every(c=>j.stars['iq:'+c]>=1)],
+ ['demo','🧪 Demo Day','3 stars on a demo plan',j=>Object.keys(j.stars).some(k=>k.startsWith('demo:')&&j.stars[k]===3)],
+ ['hired','🤝 Hired!','Get the offer in Full Hiring Cycle',j=>j.stars.cycle===3],
+ ['mock','⏱️ Mock Star','3 stars on a Mock Interview',j=>j.stars.mock===3]];
+function setStars(key,n){if((J.stars[key]||0)<n){J.stars[key]=n;saveJ()}renderJ()}
+function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`Level ${l} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
+ BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;saveJ();toast('Badge earned: '+t)}});
+ $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${t}</b>${d}</div>`).join('');
+ pop('nStars',totalStars());pop('nBadges',Object.keys(J.badges).length)}
+function pop(id,v){const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}
+function award(first,right){const before=Math.floor(J.xp/100);J.xp+=first&&right?10:3;if(first)J.answered=(J.answered||0)+1;if(first&&right)J.correct++;saveJ();if(Math.floor(J.xp/100)>before)toast('Level up!');renderJ()}
+function track(o){try{if(window.ddTrack)ddTrack(Object.assign({game:GAME_ID,course:'faculty',mode:MODES.find(m=>m.id===S.mode).title,sec:Math.round((Date.now()-S.t0)/1000)},o))}catch(e){}S.t0=Date.now()}
+const mcard=slip=>MISTAKES[slip]?`<div class="mcard">${MISTAKES[slip][0]}</div>`:'';
+/* Scrolling only through ddView (embed.js), never scrollIntoView */
+function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
+function reveal(el,keep){if(window.ddView&&el)ddView.reveal(el,keep?{keep}:{})}
+function buildModes(){const fresh=!J.xp;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).map(([g,ms],gi)=>`<div class="dd-mgroup" style="--n:${ms.length}"><h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===S.mode?'on':''}" aria-pressed="${m.id===S.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic">${m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${m.short}</small></button>`).join('')+'</div>').join('');
+ $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ui.mode=S.mode;saveUI();buildModes();openMode();goTop()})}
+function openMode(){stopTimer();$('modeTitle').textContent=MODES.find(m=>m.id===S.mode).title;S.t0=Date.now();({path:pathRender,packet:packetMenu,interview:iqMenu,demo:demoRender,cycle:cycleStart,mock:mockStart})[S.mode]()}
+const stage=h=>{$('stage').innerHTML=h};
+const hintBtn=`<button type="button" class="btn dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button>`;
+function wireHint(txt){const b=$('hintBtn');if(b)b.onclick=()=>{$('hintOut').innerHTML=`<div class="hintbox">💡 ${txt}</div>`;b.disabled=true}}
+
+/* ---------- 🗺️ The Path ---------- */
+function pathRender(){const P=J.path,st=PATH[Math.min(P.step,PATH.length-1)];P.ci=P.ci||0;if(P.ci>=st.checks.length)P.ci=0;
+ const bar=`<div class="stops" role="list">${PATH.map((p,k)=>`<button type="button" role="listitem" class="stop ${k===P.step?'on':''} ${P.done[p.id]?'done':''}" data-k="${k}" aria-label="Stop ${k+1}: ${p.t}${P.done[p.id]?' (done)':''}"><span class="e">${P.done[p.id]?'✅':p.icon}</span>${k+1}. ${p.lab}</button>`).join('')}</div>`;
+ const c=st.checks[P.ci];S.order=shuf(c.o.map((x,k)=>k));S.first=true;
+ stage(bar+`<p class="tip">Stop ${P.step+1} of ${PATH.length}</p><div class="lesson"><h3 style="margin:0 0 6px">${st.icon} ${st.t}</h3>${st.card}<div class="tip2">💡 ${st.tip}</div></div>
+  <p class="prompt">Quick check ${P.ci+1} of ${st.checks.length}: ${c.q}</p><div class="options one">${S.order.map((k,n)=>`<button type="button" class="opt" data-k="${k}"><span class="L">${n+1}</span><span>${c.o[k]}</span></button>`).join('')}</div>
+  <div class="row">${hintBtn}</div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
+ $('stage').querySelectorAll('.stop').forEach(b=>b.onclick=()=>{P.step=+b.dataset.k;P.ci=0;P.right=0;saveJ();pathRender();goTop()});
+ wireHint(c.h);
+ $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(S.answered)return;
+  if(k===0){S.answered=true;b.classList.add('right');$('stage').querySelectorAll('.opt').forEach(x=>x.disabled=true);
+   if(S.first){P.right=(P.right||0)+1;award(true,true)}if(S.first)track({topic:st.t,correct:true});
+   $('out').className='fb good';$('out').innerHTML='✅ '+c.w[0];
+   const lastCheck=P.ci===st.checks.length-1,lastStop=P.step===PATH.length-1;
+   $('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">${!lastCheck?'Next check →':lastStop?'Finish the path 🎓':'Next stop →'}</button></div>`;
+   $('nextBtn').onclick=()=>{if(!lastCheck){P.ci++}else{const firstTry=(P.right||0)===st.checks.length;P.done[st.id]=1;setStars('path:'+st.id,firstTry?3:2);P.right=0;P.ci=0;
+     if(lastStop){saveJ();renderJ();bigParty();return pathFinish()}P.step++;confetti()}saveJ();pathRender();if(lastCheck)goTop();else if(window.ddView)ddView.toQuestion($('stage').querySelector('.prompt'),{behavior:'auto'})};
+   reveal($('nextBtn'),$('stage').querySelector('.prompt'))}
+  else{b.classList.add('wrong');b.disabled=true;if(S.first){track({topic:st.t,correct:false,slip:'path'});award(true,false)}S.first=false;$('out').className='fb bad';$('out').innerHTML='🔎 '+c.w[k]+' Try again.';reveal($('out'))}});
+ S.answered=false}
+function pathFinish(){const done=PATH.filter(p=>J.path.done[p.id]).length;stage(`<div class="fb good" style="font-size:18px">🎓 You walked the whole path: ${done} of ${PATH.length} stops.</div><p>Next, practice each piece:</p>
+ <div class="rounds">${MODES.filter(m=>m.group!=='Learn').map(m=>`<button type="button" class="round" data-m="${m.id}"><b>${m.icon} ${m.title}</b><small>${m.short}</small></button>`).join('')}</div>
+ <div class="row"><button type="button" class="btn dd-btn-quiet" id="again">↺ Walk the path again</button></div>`);
+ $('stage').querySelectorAll('.round').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ui.mode=S.mode;saveUI();buildModes();openMode();goTop()});
+ $('again').onclick=()=>{J.path.step=0;J.path.ci=0;saveJ();pathRender()}}
+
+/* ---------- shared round menu ---------- */
+const stars=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
+function roundMenu(intro,list,onPick,extra){stage(`<p class="tip" style="font-size:15px">${intro}</p><div class="rounds">${list.map(r=>`<button type="button" class="round" data-r="${r.id}"><span class="st" aria-label="${r.star||0} of 3 stars">${r.noStar?'':stars(r.star||0)}</span><b>${r.t}</b><small>${r.s}</small></button>`).join('')}</div>${extra||''}`);
+ $('stage').querySelectorAll('.round').forEach(b=>b.onclick=()=>{onPick(b.dataset.r);goTop()})}
+const missList=kind=>Object.keys(J.miss).filter(k=>k.startsWith(kind+':')).map(k=>k.slice(kind.length+1));
+function saveMiss(kind,id,on){const k=kind+':'+id;if(on)J.miss[k]=Date.now();else delete J.miss[k];saveJ()}
+
+/* ---------- 📝 Packet Clinic ---------- */
+function packetMenu(){const ms=missList('pk').filter(id=>PACKET.some(p=>p.id===id));
+ const list=Object.entries(DOCS).map(([d,[t,s]])=>({id:d,t,s:s+` • ${PACKET.filter(p=>p.doc===d).length} pairs`,star:J.stars['packet:'+d]}));
+ if(ms.length)list.unshift({id:'_miss',t:`🔁 My misses (${ms.length})`,s:'Pairs you missed, back for another try',noStar:1});
+ list.push({id:'_write',t:'✍️ Write your own',s:'Draft one supplemental answer with a live checklist',noStar:1});
+ roundMenu('Read two versions of the same paragraph. Tap the one a hiring committee would score higher.',list,id=>{if(id==='_write')return writeRender();const items=id==='_miss'?PACKET.filter(p=>ms.includes(p.id)):PACKET.filter(p=>p.doc===id);
+  S.round={kind:'packet',key:id==='_miss'?null:'packet:'+id,items:shuf(items),i:0,right:0};packetItem()})}
+function packetItem(){const R=S.round,it=R.items[R.i];S.first=true;S.answered=false;const ord=shuf(['g','x']);
+ stage(`<p class="tip">${(DOCS[it.doc]||['',''])[0]} • ${R.i+1} of ${R.items.length}</p><p class="prompt">${it.p}</p>
+  <div class="options one">${ord.map((k,n)=>`<button type="button" class="opt para" data-k="${k}"><span class="L">${'AB'[n]}</span><span>${it[k]}</span></button>`).join('')}</div>
+  <div class="row">${hintBtn}<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button></div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
+ wireHint('Which one gives the committee something specific to score: a course, an action, students, a result?');$('backBtn').onclick=packetMenu;
+ $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.answered)return;S.answered=true;const ok=b.dataset.k==='g';
+  $('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k==='g')x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  if(ok)R.right++;award(true,ok);track({topic:'Packet: '+it.doc,correct:ok,slip:ok?'':it.slip});saveMiss('pk',it.id,!ok);
+  $('out').className='fb '+(ok?'good':'bad');$('out').innerHTML=(ok?'✅ Yes. ':'🔎 The other one is stronger. ')+it.why+`<br>The weaker one: ${mcard(it.slip)} <span class="tip">${MISTAKES[it.slip][1]}</span>`;
+  nextBtn(R,packetItem,packetMenu)})}
+function nextBtn(R,again,menu){const last=R.i===R.items.length-1;$('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">${last?'See my stars →':'Next →'}</button></div>`;
+ $('nextBtn').onclick=()=>{if(!last){R.i++;again();goTop();return}roundDone(R,menu)};reveal($('nextBtn'),$('stage').querySelector('.prompt'))}
+function roundDone(R,menu){const n=starsFor(R.right,R.items.length);if(R.key)setStars(R.key,n);if(n===3)bigParty();
+ stage(`<div class="fb ${n===3?'good':n>=2?'mid':'bad'}" style="font-size:18px">${stars(n)} ${R.right} of ${R.items.length} on the first try.</div><p>${n===3?'Committee-ready.':'Missed ones wait in 🔁 My misses, and in the Mock Interview.'}</p>
+  <div class="row"><button type="button" class="btn dd-btn dd-wide" id="menuBtn">Back to rounds</button></div>`);$('menuBtn').onclick=()=>{menu();goTop()};goTop()}
+/* ✍️ builder with live checklist (Real Life 101 message builder pattern) */
+const WRITE_Q='Describe how you have supported (or would support) students from diverse backgrounds in a chemistry course.';
+const WCHECK=[['A real course or class',t=>/\b(chem|course|class|section|lab)\w*/i.test(t)],['Something you did (I added, I built, I changed…)',t=>/\bI (added|built|changed|created|started|used|worked|set up|redesigned|moved|asked|paired|met|wrote|made)\b/i.test(t)],
+ ['Who it helped (students who work, first-generation, evening, nursing…)',t=>/(work|first[- ]gen|evening|parent|nursing|part-time|veteran|disabilit|DSPS|English learner|returning|Latin|Black|Pell)/i.test(t)],
+ ['A result or how you checked (rose, %, pass rate, data…)',t=>/(\d+\s?%|percent|rose|increased|improved|pass rate|success rate|data|scores?|narrowed|closed)/i.test(t)],
+ ['No deficit words (lack, unmotivated, low-level…)',t=>t.trim().length>0&&!/(lack|unmotivated|low[- ]level|weak students|can'?t handle|not college material)/i.test(t)],['150–300 words',t=>{const n=(t.trim().match(/\S+/g)||[]).length;return n>=150&&n<=300}]];
+function writeRender(){stage(`<p class="prompt">✍️ ${WRITE_Q}</p><p class="tip">Draft it here. The checklist is a rough guide, not a grade. Your draft stays on this device.</p>
+ <textarea class="write" id="draft" aria-label="Your draft">${esc(J.draft||'')}</textarea><p class="tip" id="wc"></p><ul class="checklist" id="cl"></ul>
+ <div class="row"><button type="button" class="btn dd-btn" id="copyBtn">📋 Copy my draft</button>${hintBtn}<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button></div><div id="hintOut"></div>`);
+ wireHint('Use barrier → action → result: what got in students’ way, what you did, and what changed. One story beats five claims.');
+ const upd=()=>{const t=$('draft').value;J.draft=t;saveJ();$('wc').textContent=((t.trim().match(/\S+/g)||[]).length)+' words';$('cl').innerHTML=WCHECK.map(([l,f])=>`<li class="${f(t)?'ok':''}">${l}</li>`).join('')};
+ $('draft').oninput=upd;upd();$('backBtn').onclick=packetMenu;
+ $('copyBtn').onclick=()=>{const t=$('draft').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied!'),()=>{$('draft').select();toast('Select all and copy')})}}
+
+/* ---------- 🎤 Interview Room ---------- */
+function iqMenu(){const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id));
+ const list=Object.entries(CATS).map(([c,[t,s]])=>({id:c,t,s:s+` • ${IQ.filter(q=>q.cat===c).length} question${IQ.filter(q=>q.cat===c).length>1?'s':''}`,star:J.stars['iq:'+c]}));
+ if(ms.length)list.unshift({id:'_miss',t:`🔁 My misses (${ms.length})`,s:'Questions where you didn’t pick the strongest answer',noStar:1});
+ roundMenu('Read the committee’s question. Tap the answer that would score highest. Then see the rubric for all three.',list,id=>{const items=id==='_miss'?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat===id);
+  S.round={kind:'iq',key:id==='_miss'?null:'iq:'+id,items:shuf(items),i:0,right:0};iqItem()})}
+function rubricTable(q,picked){return `<table class="rub"><thead><tr><th>Answer</th>${RUBRIC.map(([,l])=>`<th title="${l}">${l.split(' ')[0]}</th>`).join('')}<th>Total</th></tr></thead><tbody>${S.ord.map((k,n)=>{const r=q.a[k][1],t=r.reduce((a,b)=>a+b,0);
+  return `<tr class="${k===picked?'me':''}"><td>${'ABC'[n]} ${['😬 weak','🤔 okay','💪 strong'][tierOf(r)]}${k===picked?' (you)':''}</td>${r.map(v=>`<td><span class="dots" aria-label="${v} of 2">${'<i class="f"></i>'.repeat(v)}${'<i></i>'.repeat(2-v)}</span></td>`).join('')}<td><b>${t}/8</b></td></tr>`}).join('')}</tbody></table>
+  <p class="tip">${RUBRIC.map(([,l])=>l).join(' · ')}</p>`}
+function iqQuestionHTML(q,head){return `<p class="tip">${head}</p><div class="qbox"><b>Committee:</b> “${q.q}”</div><p class="tip">🗣️ Try saying your own answer out loud first. Then pick the one that would score highest.</p>
+ <div class="options one">${S.ord.map((k,n)=>`<button type="button" class="opt para" data-k="${k}"><span class="L">${'ABC'[n]}</span><span>${q.a[k][0]}</span></button>`).join('')}</div>`}
+function iqItem(){const R=S.round,q=R.items[R.i];S.ord=shuf([0,1,2]);S.answered=false;
+ stage(iqQuestionHTML(q,`${CATS[q.cat][0]} • ${R.i+1} of ${R.items.length}`)+`<div class="row">${hintBtn}<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button></div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
+ wireHint(HINT_CAT[q.cat]);$('backBtn').onclick=iqMenu;
+ $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.answered)return;S.answered=true;const k=+b.dataset.k,tier=tierOf(q.a[k][1]),ok=tier===2;
+  markIq(q,k);if(ok)R.right++;award(true,ok);track({topic:'Interview: '+CATS[q.cat][0],correct:ok,slip:ok?'':['weak','okay'][tier]});saveMiss('iq',q.id,!ok);
+  const best=q.a.findIndex(a=>tierOf(a[1])===2);
+  $('out').className='fb '+['bad','mid','good'][tier];$('out').innerHTML=`<b>${['😬 Weak answer.','🤔 Okay, but it leaves points on the table.','💪 Strongest answer!'][tier]}</b> ${q.a[k][2]}${ok?'':`<br><b>Why the strongest scores higher:</b> ${q.a[best][2]}`}`+rubricTable(q,k);
+  nextBtn(R,iqItem,iqMenu)})}
+function markIq(q,k){$('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;const kk=+x.dataset.k,t=tierOf(q.a[kk][1]);if(kk===k||t===2)x.classList.add(['wrong','okay','right'][t]);else x.style.opacity=.65})}
+
+/* ---------- 🧪 Demo Planner ---------- */
+function demoRender(){const D=J.demo,T=TOPICS[D.topic]||TOPICS.limit,min=D.plan.reduce((a,id)=>a+(SEGS.find(s=>s.id===id)||{min:0}).min,0);
+ const segHTML=(s,extra)=>`<span><b>${s.t}</b>${SEG_SHOW[s.id]?`<small>${T[SEG_SHOW[s.id]]}</small>`:''}</span><span class="m">${s.min} min</span>${extra||''}`;
+ stage(`<p class="tip" style="font-size:15px">Build a teaching demo the way a committee would want to see it. Tap a piece to add it, then <b>Check my plan</b>.</p>
+ <div class="chips" role="group" aria-label="Topic">${Object.entries(TOPICS).map(([k,t])=>`<button type="button" class="chip ${k===D.topic?'on':''}" aria-pressed="${k===D.topic}" data-t="${k}">${t.n}${J.stars['demo:'+k]?' '+'⭐'.repeat(J.stars['demo:'+k]):''}</button>`).join('')}</div>
+ <div class="chips" role="group" aria-label="Time limit" style="margin-top:8px">${[15,20].map(n=>`<button type="button" class="chip ${n===D.limit?'on':''}" aria-pressed="${n===D.limit}" data-l="${n}">⏱️ ${n} minutes</button>`).join('')}</div>
+ <div class="demo"><div><h3 style="margin:6px 0">Pieces</h3><div class="lib">${SEGS.map(s=>`<button type="button" class="seg k-${s.k}" data-add="${s.id}" aria-label="Add ${s.t}, ${s.min} minutes">${segHTML(s)}</button>`).join('')}</div></div>
+ <div><h3 style="margin:6px 0">My ${D.limit}-minute plan: ${T.n}</h3><div class="bar ${min>D.limit?'over':''}"><i style="width:${Math.min(100,min/D.limit*100)}%"></i></div><p class="tip"><b>${min}</b> of ${D.limit} minutes</p>
+ <div class="line">${D.plan.length?D.plan.map((id,i)=>{const s=SEGS.find(x=>x.id===id);return s?`<div class="lineitem"><div class="seg k-${s.k}">${segHTML(s)}</div><button type="button" class="mini" data-up="${i}" aria-label="Move ${s.t} up" ${i?'':'disabled'}>↑</button><button type="button" class="mini" data-del="${i}" aria-label="Remove ${s.t}">✕</button></div>`:''}).join(''):'<p class="tip">Empty. Tap pieces on the left (or above, on a phone) to add them in order.</p>'}</div>
+ <div class="row"><button type="button" class="btn dd-btn" id="checkPlan" ${D.plan.length?'':'disabled'}>Check my plan</button>${hintBtn}<button type="button" class="btn dd-btn-quiet" id="clearPlan">Clear</button></div><div id="hintOut"></div><div id="out" class="fb" role="status"></div></div></div>`);
+ wireHint('A strong pattern: hook → objective → worked example → students try → check → close. Keep talk under about 6 minutes in a row.');
+ $('stage').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{D.topic=b.dataset.t;saveJ();demoRender()});
+ $('stage').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{D.limit=+b.dataset.l;saveJ();demoRender()});
+ $('stage').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{D.plan.push(b.dataset.add);saveJ();demoRender();toast('Added: '+SEGS.find(s=>s.id===b.dataset.add).t+' • '+D.plan.reduce((a,id)=>a+(SEGS.find(s=>s.id===id)||{min:0}).min,0)+' of '+D.limit+' min')});
+ $('stage').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[D.plan[i-1],D.plan[i]]=[D.plan[i],D.plan[i-1]];saveJ();demoRender()});
+ $('stage').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{D.plan.splice(+b.dataset.del,1);saveJ();demoRender()});
+ $('clearPlan').onclick=()=>{D.plan=[];saveJ();demoRender()};
+ $('checkPlan').onclick=()=>{const r=scoreDemo(D.plan,D.limit);setStars('demo:'+D.topic,r.stars);award(true,r.stars===3);track({topic:'Demo: '+T.n,correct:r.stars===3,slip:r.stars===3?'':(r.notes.find(n=>!n[0]&&n[2])||[,,'plan'])[2]});
+  if(r.stars===3)bigParty();
+  $('out').className='fb '+(r.stars===3?'good':r.stars===2?'mid':'bad');
+  $('out').innerHTML=`<b>${stars(r.stars)} ${r.score}/100</b><ul class="checklist">${r.notes.map(([ok,t,slip])=>`<li class="${ok?'ok':'no'}">${t}${!ok&&slip?' '+mcard(slip):''}</li>`).join('')}</ul>${r.stars<3?'Fix the ❗ items and check again.':'Committee-ready. Try another topic or the other time limit.'}`;reveal($('out'))}}
+
+/* ---------- 🏁 Full Hiring Cycle (Real Life 101 story engine) ---------- */
+function cycleStart(){S.c={i:0,m:{p:50,c:50,f:50},snap:null,picked:null,best:0,cards:[]};
+ stage(`<div class="scene"><h3>🏁 ${CYCLE.name}’s hiring cycle</h3><p>${CYCLE.tag}</p><p>Nine decisions, from the posting to the offer. Three meters track how it’s going: ${METERS.map(m=>m[1]).join(', ')}.</p></div>
+ <div class="row"><button type="button" class="btn dd-btn dd-wide" id="go">Start the story →</button></div>`);$('go').onclick=()=>{sceneRender();goTop()}}
+function metersHTML(d){const m=S.c.m;d=d||{};return `<div class="meters">${METERS.map(([k,l])=>`<div class="meter">${l}${d[k]?`<span class="d ${d[k]>0?'up':'dn'}">${d[k]>0?'+':''}${d[k]}</span>`:''}<div class="bar"><i style="width:${m[k]}%"></i></div></div>`).join('')}</div>`}
+function sceneRender(delta){const C=S.c,sc=CYCLE.scenes[C.i];if(C.picked===null||C.orderFor!==C.i){C.order=shuf(sc.ch.map((c,k)=>k));C.orderFor=C.i}
+ stage(metersHTML(delta)+`<p class="tip">Scene ${C.i+1} of ${CYCLE.scenes.length}</p><div class="scene"><h3>${sc.t}</h3><p>${sc.x}</p></div><p class="prompt">What should ${CYCLE.name} do?</p>
+ <div class="options one">${C.order.map((k,n)=>`<button type="button" class="opt" data-k="${k}"><span class="L">${n+1}</span><span>${sc.ch[k][1]}</span></button>`).join('')}</div><div class="row">${hintBtn}</div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
+ wireHint(sc.take);$('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k))}
+function choose(k){const C=S.c,sc=CYCLE.scenes[C.i],c=sc.ch[k],d=c[3]||{},first=C.picked===null;
+ if(first){C.snap={...C.m};C.picked=k}else C.m={...C.snap};
+ for(const key in d)C.m[key]=Math.max(0,Math.min(100,C.m[key]+d[key]));
+ if(first){if(c[0]===2){C.best++;if(c[4])C.cards.push(c[4])}award(true,c[0]===2);track({topic:'Cycle: '+sc.t,correct:c[0]===2,slip:c[0]===2?'':'tier'+c[0]})}
+ sceneRender(d);$('stage').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.disabled=false;if(kk===k)b.classList.add(['wrong','okay','right'][c[0]]);else b.style.opacity=.6});
+ const best=sc.ch.find(x=>x[0]===2);$('out').className='fb '+['bad','mid','good'][c[0]];
+ $('out').innerHTML=`<b>${['😬 Rough call.','🤔 Okay, but…','💪 Strong move!'][c[0]]}</b> ${c[2]}${c[0]<2?`<br><span class="tip">Tap another choice to see how it would go (the first pick counts for stars).</span>`:''}<br><b>Takeaway:</b> ${sc.take}${c[4]?`<div class="mcard">${c[4]}</div>`:''}`;
+ const last=C.i===CYCLE.scenes.length-1;$('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">${last?'See how it ends →':'Next scene →'}</button></div>`;
+ $('nextBtn').onclick=()=>{C.m={...C.snap};const pc=sc.ch[C.picked][3]||{};for(const key in pc)C.m[key]=Math.max(0,Math.min(100,C.m[key]+pc[key]));C.picked=null;
+  if(last)return cycleFinish();C.i++;sceneRender();goTop()};
+ reveal($('nextBtn'),$('stage').querySelector('.prompt'))}
+function cycleFinish(){const C=S.c,e=cycleEnd(C.m);setStars('cycle',e.stars);if(e.stars===3)bigParty();
+ stage(metersHTML()+`<div class="fb ${e.stars===3?'good':e.stars===2?'mid':'bad'}" style="font-size:18px"><b>${e.t}</b> ${stars(e.stars)}<br>${e.x}</div><p>Strongest choice on the first try: <b>${C.best} of ${CYCLE.scenes.length}</b>.</p>
+ ${C.cards.length?`<p><b>Cards earned:</b></p><div>${C.cards.map(c=>`<div class="mcard">${c}</div>`).join(' ')}</div>`:''}
+ <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ Play the cycle again</button></div>`);$('again').onclick=()=>{cycleStart();goTop()};goTop()}
+
+/* ---------- ⏱️ Mock Interview ---------- */
+let TM=null;function stopTimer(){if(TM){clearInterval(TM);TM=null}}
+function mockStart(){const timerOn=ui.timer!==false;
+ stage(`<div class="scene"><h3>⏱️ Mock Interview</h3><p>Six committee questions, with the ones you missed before first. Pick the strongest answer. Scores add up on the rubric: 8 points a question, 48 in all.</p><p class="tip">Timer: 60 seconds a question. In a real interview you’d talk for 2–4 minutes; here you’re choosing, so it’s shorter.</p></div>
+ <div class="row"><button type="button" class="btn dd-btn" id="go">Start the mock interview →</button><button type="button" class="btn dd-btn-quiet" id="tmBtn" aria-pressed="${timerOn}">⏱️ Timer: ${timerOn?'on':'off'}</button></div>`);
+ $('tmBtn').onclick=()=>{ui.timer=!timerOn;saveUI();mockStart()};
+ $('go').onclick=()=>{const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id)),missed=shuf(IQ.filter(q=>ms.includes(q.id))),rest=shuf(IQ.filter(q=>!ms.includes(q.id)));
+  S.mk={items:[...missed,...rest].slice(0,6),i:0,picks:[]};mockItem();goTop()}}
+function mockItem(){const M=S.mk,q=M.items[M.i],timerOn=ui.timer!==false;S.ord=shuf([0,1,2]);S.answered=false;
+ stage(`<div class="toprow"><span class="tip">Question ${M.i+1} of ${M.items.length}</span>${timerOn?`<span class="timer" id="tm" role="timer">1:00</span>`:''}</div>`+iqQuestionHTML(q,CATS[q.cat][0])+`<div class="row">${hintBtn}</div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
+ wireHint(HINT_CAT[q.cat]);
+ const pickIt=k=>{if(S.answered)return;S.answered=true;stopTimer();const r=k<0?[0,0,0,0]:q.a[k][1],tier=tierOf(r);M.picks.push(r);
+  if(k>=0)markIq(q,k);else $('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(tierOf(q.a[+x.dataset.k][1])===2)x.classList.add('right')});
+  award(true,tier===2);track({topic:'Mock: '+CATS[q.cat][0],correct:tier===2,slip:k<0?'time':tier===2?'':['weak','okay'][tier]});saveMiss('iq',q.id,tier!==2);
+  $('out').className='fb '+['bad','mid','good'][tier];$('out').innerHTML=(k<0?'<b>⏱️ Time’s up.</b> In a real interview, a short complete answer beats a long unfinished one. '+mcard('time'):`<b>${['😬 Weak.','🤔 Okay.','💪 Strongest!'][tier]}</b> ${q.a[k][2]}`)+rubricTable(q,k);
+  const last=M.i===M.items.length-1;$('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">${last?'See my scorecard →':'Next question →'}</button></div>`;
+  $('nextBtn').onclick=()=>{if(last)return mockDone();M.i++;mockItem();goTop()};reveal($('nextBtn'),$('stage').querySelector('.qbox'))};
+ $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickIt(+b.dataset.k));
+ if(timerOn){let t=60;TM=setInterval(()=>{t--;const e=$('tm');if(!e){stopTimer();return}e.textContent='0:'+String(Math.max(0,t)).padStart(2,'0');e.classList.toggle('low',t<=10);if(t<=0)pickIt(-1)},1000)}}
+function mockDone(){const r=scoreMock(S.mk.picks);setStars('mock',r.stars);if(r.stars===3)bigParty();
+ stage(`<div class="fb ${r.stars===3?'good':r.stars===2?'mid':'bad'}" style="font-size:18px"><b>${stars(r.stars)} ${r.sum} of ${r.max} points</b></div>
+ <table class="rub"><thead><tr><th>Rubric line</th><th>Points</th></tr></thead><tbody>${RUBRIC.map(([,l],i)=>`<tr><td>${l}</td><td><b>${r.tot[i]}</b> / ${S.mk.picks.length*2}</td></tr>`).join('')}</tbody></table>
+ <p>${(()=>{const lo=r.tot.indexOf(Math.min(...r.tot));return `Lowest line: <b>${RUBRIC[lo][1]}</b>. ${['Answer every part of each question, briefly.','Center what students do and learn.','Bring one real example to every answer.','Tie answers to community college students and equity.'][lo]}`})()}</p>
+ <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ New mock interview</button></div>`);$('again').onclick=()=>{mockStart();goTop()};goTop()}
+
+/* ---------- panels, start ---------- */
+$('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${t}</b><div>${d}</div></div>`).join('');
+$('mistBody').innerHTML=Object.values(MISTAKES).map(([t,d])=>`<div class="refcard m"><b>${t}</b><div>${d}</div></div>`).join('');
+{let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();saveJ();$('resetBtn').textContent='Reset progress';renderJ();buildModes();openMode()}}
+if(!matchMedia('(max-width:1000px)').matches){$('journey').open=true;$('mistPanel').open=true}
+/* keyboard: 1–9 picks an option, Enter presses the filled button */
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t)||e.target.isContentEditable)return;
+ const bs=[...$('stage').querySelectorAll('.opt')];if(/^[1-9]$/.test(e.key)&&bs[e.key-1]&&!bs[e.key-1].disabled){bs[e.key-1].click();return}
+ if(e.key==='Enter'&&!/^(BUTTON|SUMMARY|A)$/.test(t)){const nb=$('nextBtn');if(nb){e.preventDefault();nb.click()}}});
+const TOUR_STEPS=[
+ ['#modes','Go in order: The Path teaches the hiring steps, then practice the packet, interview and demo, then test yourself.'],
+ ['#stage','Tap your best choice. Every choice explains itself, right or wrong.'],
+ ['#hintBtn','Stuck? 💡 Hint gives a nudge.'],
+ ['#refPanel','Rules differ by district and change. Check these sources before you apply.'],
+ ['#mistPanel','The most common mistakes. Your wrong picks point to these cards.'],
+ ['#journey','Your XP, stars and badges are saved on this device.']];
+buildModes();renderJ();openMode();
+if(params.get('mode'))addEventListener('load',()=>setTimeout(goTop,300));   /* deep link: open on the game card */
+if(window.ddTour)ddTour.init({id:'facultypath',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!params.get('mode')});
+</script>
+</body></html>
