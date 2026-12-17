@@ -16,7 +16,7 @@ const fs = require('fs'), path = require('path');
 const file = process.argv[2] || path.join(__dirname, '..', 'index.html');
 const src = fs.readFileSync(file, 'utf8');
 const core = src.split('/*CORE-START*/')[1].split('/*CORE-END*/')[0];
-const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,TOPIC_GROUPS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,mockPick,prepPick,FOLLOW,starsFor};')();
+const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,TOPIC_GROUPS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,mockPick,mqCheck,MQ_FIELDS,MQ_BACH,prepPick,FOLLOW,starsFor};')();
 let fails = 0; const bad = m => { fails++; console.log('  ✗ ' + m); };
 const strip = s => String(s).replace(/<[^>]+>/g, '');
 
@@ -172,6 +172,16 @@ const strongR = K.IQ.slice(0, 6).map(q => q.a.find(a => K.tierOf(a[1]) === 2)[1]
 if (K.scoreMock(strongR).stars < 2) bad('six strong answers should earn at least 2 stars');
 if (K.scoreMock(Array(6).fill([0, 0, 0, 0])).stars !== 0) bad('six timeouts should earn 0 stars');
 if (K.starsFor(4, 4) !== 3 || K.starsFor(0, 4) !== 0 || K.starsFor(3, 4) !== 2) bad('starsFor thresholds');
+
+console.log('6b. MQ checker (chemistry, Disciplines List)');
+const mqWant = (m, b) => m === 'chemistry' ? 'yes' : m === 'none' ? 'no' : (['biochemistry', 'chemical engineering', 'chemical physics', 'physics', 'molecular biology', 'geochemistry'].includes(m) && ['chemistry', 'biochemistry'].includes(b)) ? 'yes' : 'maybe';
+let mqN = 0;
+for (const [m] of K.MQ_FIELDS) for (const [b] of K.MQ_BACH) { mqN++; const r = K.mqCheck(m, b);
+  if (r.v !== mqWant(m, b)) bad(`mqCheck(${m}, ${b}) gives ${r.v}, want ${mqWant(m, b)}`);
+  if (!r.t || r.t.length < 40) bad(`mqCheck(${m}, ${b}) has no explanation`); }
+if (!K.MQ_FIELDS.some(([m]) => m === 'chemistry') || K.MQ_FIELDS.length < 9) bad('MQ checker is missing master’s fields');
+if (K.IQ.filter(q => q.cat === 'final').length < 5) bad('want at least 5 final-interview questions');
+console.log(`  ${mqN} degree combinations checked`);
 
 console.log('7. Accuracy guards');
 const all = strip(core);
