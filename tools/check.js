@@ -16,7 +16,7 @@ const fs = require('fs'), path = require('path');
 const file = process.argv[2] || path.join(__dirname, '..', 'index.html');
 const src = fs.readFileSync(file, 'utf8');
 const core = src.split('/*CORE-START*/')[1].split('/*CORE-END*/')[0];
-const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,mockPick,prepPick,FOLLOW,starsFor};')();
+const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,TOPIC_GROUPS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,mockPick,prepPick,FOLLOW,starsFor};')();
 let fails = 0; const bad = m => { fails++; console.log('  ✗ ' + m); };
 const strip = s => String(s).replace(/<[^>]+>/g, '');
 
@@ -149,6 +149,9 @@ expectLow(['obj', 'try', 'model', 'pair', 'exit'], 15, 'Model it first', 'try be
 expectLow(['model', 'pair', 'try', 'exit', 'obj'], 15, 'Open with', 'weak opening');
 if (K.scoreDemo([], 15).stars !== 0) bad('empty plan should get 0 stars');
 for (const [k, t] of Object.entries(K.TOPICS)) for (const f of ['n', 'hook', 'obj', 'model', 'try', 'poll']) if (!t[f]) bad(`topic ${k} missing ${f}`);
+for (const [g, l] of K.TOPIC_GROUPS) { const n = Object.values(K.TOPICS).filter(t => t.g === g).length; if (n < 5) bad(`topic group ${l} has only ${n} topics`); }
+for (const [k, t] of Object.entries(K.TOPICS)) if (!K.TOPIC_GROUPS.some(([g]) => g === t.g)) bad(`topic ${k} has no group`);
+console.log(`  ${Object.keys(K.TOPICS).length} demo topics`);
 for (const s of K.SEGS) if (!s.id || !s.t || !(s.min > 0) || !s.k) bad('segment incomplete: ' + JSON.stringify(s));
 
 console.log('5. Full Hiring Cycle');
