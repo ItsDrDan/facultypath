@@ -22,7 +22,8 @@
 :root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45;min-height:100vh;
- background:radial-gradient(circle at 8% -5%,#e6f0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#fff0d9 0,transparent 34%),linear-gradient(120deg,#f4f8ff,#fffaf2 50%,#f7f3ff);background-attachment:fixed}
+ background:radial-gradient(circle at 8% -5%,#e6f0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#fff0d9 0,transparent 34%),linear-gradient(120deg,#f4f8ff,#fffaf2 50%,#f7f3ff)}
+@supports(-webkit-touch-callout:none){body{background:none}body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 8% -5%,#e6f0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#fff0d9 0,transparent 34%),linear-gradient(120deg,#f4f8ff,#fffaf2 50%,#f7f3ff)}}
 button,input,select,textarea{font:inherit;color:inherit}.hidden{display:none!important}
 html{touch-action:manipulation}   /* required: stops iOS Safari zooming when a student double-taps a button */
 button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -43,9 +44,9 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .mode.on{outline:3px solid var(--ma);outline-offset:3px}
 .mode .ic{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ma);color:#fff;font-size:22px}
 .mode b{font-size:17px;line-height:1.2}.mode small{font-size:12px;color:#4c5a65;font-weight:600}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card mist" "card jour";gap:14px;align-items:start;margin-top:10px}
-#practice{grid-area:card;position:relative;overflow:hidden}#refPanel{grid-area:ref}#mistPanel{grid-area:mist}#journey{grid-area:jour}
-#practice:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#e0675a,#f7c968,#43b6a8,#2f8fd0,#8c7bd6)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ready" "card ref" "card mist" "card jour";gap:14px;align-items:start;margin-top:10px}
+#practice{grid-area:card;position:relative}#ready{grid-area:ready}#refPanel{grid-area:ref}#mistPanel{grid-area:mist}#journey{grid-area:jour}
+#practice:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#e0675a,#f7c968,#43b6a8,#2f8fd0,#8c7bd6)}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .toprow h2{margin:0;font-size:27px;font-weight:900;flex:1 1 auto}
 .stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -59,7 +60,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .options.one{grid-template-columns:1fr}
 .opt{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid #dcd6c8;border-bottom-width:4px;border-radius:16px;padding:10px 14px;min-height:56px;font-size:16.5px;font-weight:650;cursor:pointer;width:100%}
-.opt .L{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e6f2ff;color:#3b82b4;font-size:14px;font-weight:900;align-self:flex-start}
+.opt .L{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e6f2ff;color:#2a6a99;font-size:14px;font-weight:900;align-self:flex-start}
 .opt.para{align-items:flex-start;font-weight:500;line-height:1.5}
 .opt.right{border-color:#4fa36a;background:#e8f7ec}.opt.right .L{background:#4fa36a;color:#fff}
 .opt.okay{border-color:#d9a640;background:#fff6e0}.opt.okay .L{background:#d9a640;color:#fff}
@@ -88,6 +89,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .rub{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
 .rub th,.rub td{border:1px solid #e6e0d2;padding:6px 7px;text-align:center}.rub th:first-child,.rub td:first-child{text-align:left}
 .rub tr.me td{background:#f2f8ff;font-weight:800}.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 1px;background:#e3ddd0}.dots i.f{background:#4fa36a}
+.tmrow{position:sticky;top:0;z-index:6;background:var(--card);padding:6px 0;margin-top:-6px}
 .timer{font-weight:900;font-size:18px;padding:4px 12px;border-radius:999px;background:#eef4ff;min-width:74px;text-align:center}.timer.low{background:#fdeeed;color:#b4453c}
 /* demo planner */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -117,7 +119,7 @@ textarea.write.own{min-height:130px}textarea.write.prep{min-height:72px}.prepq{m
 .side>summary::-webkit-details-marker{display:none}.side>summary:after{content:'▸';margin-left:auto;transition:transform .15s}.side[open]>summary:after{transform:rotate(90deg)}
 .side>.body{padding:6px 16px 14px}
 #refPanel>summary{background:linear-gradient(120deg,#f2ecff,#eaf5ff)}#mistPanel>summary{background:linear-gradient(120deg,#fff1e6,#fdeef2)}#journey>summary{background:linear-gradient(120deg,#fff8e6,#eef6ff)}
-.mq label{display:block;margin:6px 0;font-weight:700}.mq select{display:block;width:100%;margin-top:3px;min-height:40px;border:2px solid #9fb6c8;border-radius:10px;background:#fff;font-size:15px;padding:4px 8px}.mq small{display:block;color:var(--muted);margin-top:6px}
+.mq label{display:block;margin:6px 0;font-weight:700}.mq select{display:block;width:100%;margin-top:3px;min-height:40px;border:2px solid #9fb6c8;border-radius:10px;background:#fff;font-size:16px;padding:4px 8px}.mq small{display:block;color:var(--muted);margin-top:6px}
 .mqr{margin:8px 0;padding:8px 10px;border-radius:10px;font-weight:700}.mqr.yes{background:#e6f6ea}.mqr.maybe{background:#fff6dd}.mqr.no{background:#fdeeed}
 #printSheet{display:none}
 @media print{body{background:#fff!important;min-height:0}body>*:not(#printSheet){display:none!important}#printSheet{display:block;font:10.5pt/1.35 Georgia,'Times New Roman',serif;color:#000;margin:0}
@@ -127,12 +129,26 @@ textarea.write.own{min-height:130px}textarea.write.prep{min-height:72px}.prepq{m
 .xprow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}
 .track{height:12px;background:#ece5d6;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#8fd8c8,#f7c968);transition:width .3s}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
-.bdg{border:2px dashed #d5dce2;border-radius:12px;padding:7px 9px;font-size:12.5px;opacity:.55;background:#fff}.bdg.got{opacity:1;border:2px solid #f0cf86;background:#fff8e6}.bdg b{display:block;font-size:13.5px}
+.bdg{border:2px dashed #c3ccd4;border-radius:12px;padding:7px 9px;font-size:12.5px;color:#5c6a75;background:#fbfbfa}.bdg:not(.got) b{color:#4c5a65}.bdg.got{color:inherit;border:2px solid #f0cf86;background:#fff8e6}.bdg b{display:block;font-size:13.5px}
 textarea.write{width:100%;min-height:200px;border:2px solid #9fb6c8;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.5}
 .checklist{list-style:none;padding:0;margin:8px 0}.checklist li{padding:4px 0;font-weight:650}.checklist li:before{content:'⬜ ';}.checklist li.ok:before{content:'✅ '}.checklist li.no:before{content:'❗ '}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50}.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));max-width:min(92vw,560px);text-align:center;transform:translate(-50%,-30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
-@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "mist" "jour"}}
+@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ready" "ref" "mist" "jour"}}
+/* readiness */
+#ready>summary{background:linear-gradient(120deg,#e6f7ef,#eef4ff)}
+.rdy-top{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.ring{width:66px;height:66px;border-radius:50%;background:conic-gradient(#43b6a8 calc(var(--p)*1%),#ece5d6 0);display:grid;place-items:center;flex:0 0 66px}
+.ring b{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;font-weight:900}
+.rrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;background:#fff;border:1px solid #e6e0d2;border-radius:12px;padding:7px 10px;margin:0 0 6px;cursor:pointer;font-size:14px;min-height:44px}
+.rrow .bar{display:block;grid-column:1/-1;height:8px;margin:3px 0}.rrow small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.mks{display:inline-flex;gap:3px;align-items:flex-end;height:16px;margin-right:6px;vertical-align:middle}.mks i{width:6px;background:#8c7bd6;border-radius:2px}
+.ivd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:10px 0 2px}.ivd input{font-size:16px;border:2px solid #9fb6c8;border-radius:10px;padding:4px 8px;min-height:40px;background:#fff}
+.tag{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;border-radius:999px;padding:0 8px;border:1.5px solid currentColor;white-space:nowrap}
+.rub th small{display:block;font-size:11px;font-weight:700}@media(max-width:360px){.rub th small{font-size:9px}.rub th,.rub td{padding:4px 2px}.fb .rub{font-size:12px}}
+[tabindex="-1"]:focus{outline:none}
+@media(min-width:1200px){.qsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}.qleft{position:sticky;top:56px}.options.pair{grid-template-columns:1fr 1fr}}
+@media(min-width:1600px){.app{max-width:1560px}.main{grid-template-columns:minmax(0,1fr) 400px}.prompt{font-size:22px}.qbox{font-size:18.5px}.opt{font-size:17.5px}}
 @media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.options{grid-template-columns:1fr}
  .toprow h2{font-size:23px}.prompt{font-size:18px}.stops{grid-template-columns:repeat(4,minmax(0,1fr))}.demo{grid-template-columns:1fr}.meters{grid-template-columns:1fr}.card{padding:14px}
  .rub{font-size:12.5px}.rub th,.rub td{padding:5px 3px}}
@@ -153,15 +169,17 @@ textarea.write{width:100%;min-height:200px;border:2px solid #9fb6c8;border-radiu
 <div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
  <li>New here? Go in order: <b>The Path → Practice → Test yourself</b>.</li>
  <li>Every choice explains itself. Wrong picks come back later in 🔁 My misses and the Mock Interview.</li>
- <li>Rules differ by district and change over time. Check the <b>📋 Check before you apply</b> panel.</li></ul></details></div>
+ <li>Rules differ by district and change over time. Check the <b>📋 Check before you apply</b> panel.</li>
+ <li>On a keyboard: <b>1–3</b> or <b>A–C</b> picks an answer, <b>Enter</b> goes on.</li></ul></details></div>
 <nav class="modes dd-modes-wide" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <section class="card" id="practice">
  <div class="toprow"><h2 id="modeTitle">Mode</h2><div class="stats">
   <span class="stat s1"><b id="nStars">0</b><small>⭐ Stars</small></span><span class="stat s2"><b id="nBadges">0</b><small>🏅 Badges</small></span></div></div>
- <div id="stage" aria-live="polite"></div>
+ <div id="stage"></div>
 </section>
-<details class="card side" id="refPanel" open><summary>📋 Check before you apply</summary><div class="body" id="refBody"></div></details>
+<details class="card side" id="ready" open><summary>🎯 My readiness <span class="badge" id="rChip" style="margin-left:auto;margin-right:6px">0%</span></summary><div class="body" id="readyBody"></div></details>
+<details class="card side" id="refPanel"><summary>📋 Check before you apply</summary><div class="body" id="refBody"></div></details>
 <details class="card side" id="mistPanel"><summary>⚠️ Common mistakes</summary><div class="body" id="mistBody"></div></details>
 <details class="card side" id="journey"><summary>🧭 My Path <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Level 1</span></summary><div class="body">
  <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
@@ -741,7 +759,7 @@ const S={mode:MODES.some(m=>m.id===params.get('mode'))?params.get('mode'):MODES.
 const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,stars:{},badges:{},miss:{},path:{step:0,done:{}},demo:{topic:'yield',limit:15,plan:[]},draft:''});
 let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
 const saveJ=()=>{try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}};
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),Math.min(6000,2000+t.length*45))}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
 function bigParty(){try{if(window.ddParty&&ddParty.big)ddParty.big()}catch(e){}confetti()}
 const totalStars=()=>Object.values(J.stars).reduce((a,b)=>a+b,0);
@@ -756,24 +774,65 @@ function setStars(key,n){if((J.stars[key]||0)<n){J.stars[key]=n;saveJ()}renderJ(
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`Level ${l} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;saveJ();toast('Badge earned: '+t)}});
  $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${t}</b>${d}</div>`).join('');
- pop('nStars',totalStars());pop('nBadges',Object.keys(J.badges).length)}
+ pop('nStars',totalStars());pop('nBadges',Object.keys(J.badges).length);renderReady()}
+/* ---------- 🎯 readiness, streak, interview countdown ---------- */
+const dayOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day0=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const daysAgo=ts=>Math.round((day0(Date.now())-day0(ts))/864e5);
+const ago=ts=>{const n=daysAgo(ts);return n<=0?'today':n===1?'yesterday':n+' days ago'};
+const wc=t=>(t.trim().match(/\S+/g)||[]).length;
+const grow=el=>{el.style.height='auto';el.style.height=(el.scrollHeight+4)+'px'};
+function markDay(){J.days=J.days||[];const t=dayOf(new Date());if(!J.days.includes(t)){J.days.push(t);J.days=J.days.slice(-180)}J.last=J.last||{};J.last[S.mode]=Date.now()}
+function streak(){const ds=new Set(J.days||[]),d=new Date();let n=0;if(!ds.has(dayOf(d)))d.setDate(d.getDate()-1);while(ds.has(dayOf(d))){n++;d.setDate(d.getDate()-1)}return n}
+function ivDays(){if(!J.iv)return null;const t=new Date(J.iv+'T00:00:00');return isNaN(t)?null:Math.round((t-day0(Date.now()))/864e5)}
+function readiness(){const st=J.stars,sum=ks=>ks.reduce((a,k)=>a+(st[k]||0),0),pk=Object.keys(DOCS),pkS=sum(pk.map(d=>'packet:'+d));
+ const pathN=PATH.filter(p=>J.path.done[p.id]).length,seen=J.seen||{},pkM=missList('pk').length,iqM=missList('iq').filter(id=>IQ.some(q=>q.id===id)).length;
+ const mast=IQ.filter(q=>(seen[q.id]||(st['iq:'+q.cat]||0)>=1)&&!J.miss['iq:'+q.id]).length,demo3=Object.keys(TOPICS).filter(k=>st['demo:'+k]===3).length;
+ const mk=J.mocks||[],lm=mk[mk.length-1];
+ return [{m:'path',l:'🗺️ The Path',p:pathN/PATH.length,d:`${pathN} of ${PATH.length} stops`},
+  {m:'packet',l:'📝 Packet',p:pkS/(3*pk.length),d:`${pkS} of ${3*pk.length} stars`+(pkM?` • ${pkM} to review`:'')},
+  {m:'interview',l:'🎤 Interview',p:mast/IQ.length,d:`${mast} of ${IQ.length} questions mastered`+(iqM?` • ${iqM} to review`:'')},
+  {m:'demo',l:'🧪 Demo',p:Math.min(1,demo3/3),d:`${demo3} topic${demo3===1?'':'s'} at 3 stars (aim for 3)`},
+  {m:'mock',l:'⏱️ Mock Interview',p:lm?lm.sum/lm.max:0,d:lm?`Last score ${Math.round(lm.sum/lm.max*100)}%`+(mk.length>1?`, ${mk.length} mocks so far`:''):'Not tried yet',mk},
+  {m:'cycle',l:'🏁 Hiring Cycle',p:(st.cycle||0)/3,d:st.cycle===3?'Got the offer':'Play the story to the offer'}]}
+function nextStep(R){const iqM=missList('iq').filter(id=>IQ.some(q=>q.id===id)).length,dd=ivDays(),lm=(J.mocks||[]).slice(-1)[0];
+ if(dd!==null&&dd>=0&&dd<=2)return['Run a full Mock Interview, then print your prep sheet','mock'];
+ if(iqM)return[`Review ${iqM} missed interview question${iqM>1?'s':''}`,'interview','_miss'];
+ const r=R.find(x=>x.p<1);if(r)return['Keep going: '+r.l,r.m];
+ return[lm&&daysAgo(lm.d)<1?'Pick a topic and redo a demo plan':'Stay sharp: run another Mock Interview',lm&&daysAgo(lm.d)<1?'demo':'mock']}
+function renderReady(){const b=$('readyBody');if(!b)return;const R=readiness(),pct=Math.round(R.reduce((a,r)=>a+r.p,0)/R.length*100),sk=streak(),dd=ivDays(),nd=(J.days||[]).length,[nl,nm,nr]=nextStep(R);
+ $('rChip').textContent=pct+'% ready';
+ const plan=dd===null?'Add the date for a countdown and a daily plan.':dd<0?'That date has passed. Add your next one.':dd===0?'Today! Read your prep sheet once, then stop studying.':`${dd} day${dd>1?'s':''} to go. `+(dd<=2?'Run one Mock Interview, then print your prep sheet.':dd<=7?'One Mock Interview a day, plus your misses.':'A little each day: your misses first, then a new round.');
+ b.innerHTML=`<div class="rdy-top"><div class="ring" style="--p:${pct}" role="img" aria-label="${pct}% ready"><b>${pct}%</b></div><div><b>${pct>=85?'Committee-ready':pct>=50?'Getting there':pct>0?'Off to a start':'Just starting'}</b><br><span class="tip">${sk>1?`🔥 ${sk}-day streak • `:''}${nd?`practiced on ${nd} day${nd>1?'s':''}`:'Your progress shows up here'}</span></div></div>
+ <button type="button" class="btn dd-btn dd-wide" id="nextUp" style="width:100%;font-size:16px">Do this next: ${nl} →</button>
+ <label class="ivd">📅 My interview is on <input type="date" id="ivDate" value="${J.iv||''}"></label><p class="tip">${plan}</p>
+ ${R.map(r=>`<button type="button" class="rrow" data-m="${r.m}"><b>${r.l}</b><span>${r.mk&&r.mk.length>1?`<span class="mks" aria-hidden="true">${r.mk.slice(-5).map(x=>`<i style="height:${Math.max(2,Math.round(x.sum/x.max*16))}px"></i>`).join('')}</span>`:''}${Math.round(r.p*100)}%</span><span class="bar"><i style="width:${r.p*100}%"></i></span><small>${r.d}${J.last&&J.last[r.m]?' • last practiced '+ago(J.last[r.m]):''}</small></button>`).join('')}`;
+ b.querySelectorAll('.rrow').forEach(x=>x.onclick=()=>{setMode(x.dataset.m);goTop()});
+ $('nextUp').onclick=()=>{setMode(nm);if(nr&&S.mode==='interview')startIq(nr);goTop()};
+ $('ivDate').onchange=e=>{J.iv=e.target.value;saveJ();renderReady()}}
 function pop(id,v){const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}
-function award(first,right){const before=Math.floor(J.xp/100);J.xp+=first&&right?10:3;if(first)J.answered=(J.answered||0)+1;if(first&&right)J.correct++;saveJ();if(Math.floor(J.xp/100)>before)toast('Level up!');renderJ()}
+function award(first,right){markDay();const before=Math.floor(J.xp/100);J.xp+=first&&right?10:3;if(first)J.answered=(J.answered||0)+1;if(first&&right)J.correct++;saveJ();if(Math.floor(J.xp/100)>before)toast('Level up!');renderJ()}
 function track(o){try{if(window.ddTrack)ddTrack(Object.assign({game:GAME_ID,course:'faculty',mode:MODES.find(m=>m.id===S.mode).title,sec:Math.round((Date.now()-S.t0)/1000)},o))}catch(e){}S.t0=Date.now()}
 const mcard=slip=>MISTAKES[slip]?`<div class="mcard">${MISTAKES[slip][0]}</div>`:'';
 /* Scrolling only through ddView (embed.js), never scrollIntoView */
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
 function reveal(el,keep){if(window.ddView&&el)ddView.reveal(el,keep?{keep}:{})}
 function buildModes(){const fresh=!J.xp;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).map(([g,ms],gi)=>`<div class="dd-mgroup" style="--n:${ms.length}"><h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===S.mode?'on':''}" aria-pressed="${m.id===S.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic art"><img src="assets/mode-${m.id}.webp" alt="" onerror="this.parentNode.classList.remove('art');this.parentNode.textContent='${m.icon}'"></span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${m.short}</small></button>`).join('')+'</div>').join('');
- $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ui.mode=S.mode;saveUI();buildModes();openMode();goTop()})}
-function openMode(){stopTimer();$('modeTitle').textContent=MODES.find(m=>m.id===S.mode).title;S.t0=Date.now();({path:pathRender,packet:packetMenu,interview:iqMenu,demo:demoRender,cycle:cycleStart,mock:mockStart})[S.mode]()}
-const stage=h=>{$('stage').innerHTML=h};
+ $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{if(setMode(b.dataset.m)!==false)goTop()})}
+function setMode(m){if(S.mode==='cycle'&&m!=='cycle'&&S.c&&(S.c.i>0||S.c.picked!==null)&&!S.c.over&&!confirm('Leave the hiring cycle? Your place in the story will be lost.'))return false;
+ S.mode=m;ui.mode=m;saveUI();try{const u=new URL(location.href);u.searchParams.set('mode',m);u.searchParams.delete('round');history.replaceState(history.state,'',u)}catch(e){}buildModes();openMode()}
+function openMode(){stopTimer();$('modeTitle').textContent=MODES.find(m=>m.id===S.mode).title;S.t0=Date.now();({path:pathOpen,packet:packetMenu,interview:iqMenu,demo:demoRender,cycle:cycleStart,mock:mockStart})[S.mode]()}
+const pathOpen=()=>PATH.every(p=>J.path.done[p.id])&&J.path.step===PATH.length-1?pathFinish():pathRender();
+function stage(h){const st=$('stage'),a=document.activeElement,had=a&&a!==st&&st.contains(a);let key=null;
+ if(had)for(const n of ['data-add','data-del','data-up','data-t','data-l','data-style','id']){const v=a.getAttribute(n);if(v!==null){key=`[${n}="${v}"]`;break}}
+ st.innerHTML=h;if(!had)return;let f=key&&st.querySelector(key);if(f&&!f.disabled)return f.focus({preventScroll:true});
+ f=st.querySelector('.qbox,.prompt,.scene h3,.fb,.tip');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
 const hintBtn=`<button type="button" class="btn dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button>`;
 function wireHint(txt){const b=$('hintBtn');if(b)b.onclick=()=>{$('hintOut').innerHTML=`<div class="hintbox">💡 ${txt}</div>`;b.disabled=true}}
 
 /* ---------- 🗺️ The Path ---------- */
-function pathRender(){const P=J.path,st=PATH[Math.min(P.step,PATH.length-1)];P.ci=P.ci||0;if(P.ci>=st.checks.length)P.ci=0;
- const bar=`<div class="stops" role="list">${PATH.map((p,k)=>`<button type="button" role="listitem" class="stop ${k===P.step?'on':''} ${P.done[p.id]?'done':''}" data-k="${k}" aria-label="Stop ${k+1}: ${p.t}${P.done[p.id]?' (done)':''}"><span class="e">${P.done[p.id]?'✅':p.icon}</span>${k+1}. ${p.lab}</button>`).join('')}</div>`;
+function pathRender(){const P=J.path,st=PATH[Math.min(P.step,PATH.length-1)];P.ci=P.ci||0;if(P.ci>=st.checks.length)P.ci=0;if(!P.ci)P.right=0;
+ const bar=`<div class="stops">${PATH.map((p,k)=>`<button type="button" class="stop ${k===P.step?'on':''} ${P.done[p.id]?'done':''}" data-k="${k}"${k===P.step?' aria-current="step"':''} aria-label="Stop ${k+1}: ${p.t}${P.done[p.id]?' (done)':''}"><span class="e">${P.done[p.id]?'✅':p.icon}</span>${k+1}. ${p.lab}</button>`).join('')}</div>`;
  const c=st.checks[P.ci];S.order=shuf(c.o.map((x,k)=>k));S.first=true;
  stage(bar+`<p class="tip">Stop ${P.step+1} of ${PATH.length}</p><div class="lesson"><h3 style="margin:0 0 6px">${st.icon} ${st.t}</h3>${st.card}<div class="tip2">💡 ${st.tip}</div></div>
   <p class="prompt">Quick check ${P.ci+1} of ${st.checks.length}: ${c.q}</p><div class="options one">${S.order.map((k,n)=>`<button type="button" class="opt" data-k="${k}"><span class="L">${n+1}</span><span>${c.o[k]}</span></button>`).join('')}</div>
@@ -794,7 +853,7 @@ function pathRender(){const P=J.path,st=PATH[Math.min(P.step,PATH.length-1)];P.c
 function pathFinish(){const done=PATH.filter(p=>J.path.done[p.id]).length;stage(`<div class="fb good" style="font-size:18px">🎓 You walked the whole path: ${done} of ${PATH.length} stops.</div><p>Next, practice each piece:</p>
  <div class="rounds">${MODES.filter(m=>m.group!=='Learn').map(m=>`<button type="button" class="round" data-m="${m.id}"><b>${m.icon} ${m.title}</b><small>${m.short}</small></button>`).join('')}</div>
  <div class="row"><button type="button" class="btn dd-btn-quiet" id="again">↺ Walk the path again</button></div>`);
- $('stage').querySelectorAll('.round').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ui.mode=S.mode;saveUI();buildModes();openMode();goTop()});
+ $('stage').querySelectorAll('.round').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);goTop()});
  $('again').onclick=()=>{J.path.step=0;J.path.ci=0;saveJ();pathRender()}}
 
 /* ---------- shared round menu ---------- */
@@ -802,7 +861,7 @@ const stars=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
 function roundMenu(intro,list,onPick,extra){stage(`<p class="tip" style="font-size:15px">${intro}</p><div class="rounds">${list.map(r=>`<button type="button" class="round" data-r="${r.id}"><span class="st" aria-label="${r.star||0} of 3 stars">${r.noStar?'':stars(r.star||0)}</span><b>${r.t}</b><small>${r.s}</small></button>`).join('')}</div>${extra||''}`);
  $('stage').querySelectorAll('.round').forEach(b=>b.onclick=()=>{onPick(b.dataset.r);goTop()})}
 const missList=kind=>Object.keys(J.miss).filter(k=>k.startsWith(kind+':')).map(k=>k.slice(kind.length+1));
-function saveMiss(kind,id,on){const k=kind+':'+id;if(on)J.miss[k]=Date.now();else delete J.miss[k];saveJ()}
+function saveMiss(kind,id,on){const k=kind+':'+id,v=J.miss[k];if(on)J.miss[k]=2;else if(v>1){J.miss[k]=1;toast('Right! Get it once more later to clear it from 🔁 My misses.')}else delete J.miss[k];saveJ()}
 
 /* ---------- 📝 Packet Clinic ---------- */
 function packetMenu(){const ms=missList('pk').filter(id=>PACKET.some(p=>p.id===id));
@@ -813,7 +872,7 @@ function packetMenu(){const ms=missList('pk').filter(id=>PACKET.some(p=>p.id===i
   S.round={kind:'packet',key:id==='_miss'?null:'packet:'+id,items:shuf(items),i:0,right:0};packetItem()})}
 function packetItem(){const R=S.round,it=R.items[R.i];S.first=true;S.answered=false;const ord=shuf(['g','x']);
  stage(`<p class="tip">${(DOCS[it.doc]||['',''])[0]} • ${R.i+1} of ${R.items.length}</p><p class="prompt">${it.p}</p>
-  <div class="options one">${ord.map((k,n)=>`<button type="button" class="opt para" data-k="${k}"><span class="L">${'AB'[n]}</span><span>${it[k]}</span></button>`).join('')}</div>
+  <div class="options one pair">${ord.map((k,n)=>`<button type="button" class="opt para" data-k="${k}"><span class="L">${'AB'[n]}</span><span>${it[k]}</span></button>`).join('')}</div>
   <div class="row">${hintBtn}<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button></div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
  wireHint('Which one gives the committee something specific to score: a course, an action, students, a result?');$('backBtn').onclick=packetMenu;
  $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.answered)return;S.answered=true;const ok=b.dataset.k==='g';
@@ -824,7 +883,7 @@ function packetItem(){const R=S.round,it=R.items[R.i];S.first=true;S.answered=fa
 function nextBtn(R,again,menu){const last=R.i===R.items.length-1;$('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">${last?'See my stars →':'Next →'}</button></div>`;
  $('nextBtn').onclick=()=>{if(!last){R.i++;again();goTop();return}roundDone(R,menu)};reveal($('nextBtn'),$('stage').querySelector('.prompt'))}
 function roundDone(R,menu){const n=starsFor(R.right,R.items.length);if(R.key)setStars(R.key,n);if(n===3)bigParty();
- stage(`<div class="fb ${n===3?'good':n>=2?'mid':'bad'}" style="font-size:18px">${stars(n)} ${R.right} of ${R.items.length} on the first try.</div><p>${n===3?'Committee-ready.':'Missed ones wait in 🔁 My misses, and in the Mock Interview.'}</p>
+ stage(`<div class="fb ${n===3?'good':n>=2?'mid':'bad'}" style="font-size:18px">${stars(n)} ${R.right} of ${R.items.length} on the first try.</div><p>${n===3?'Committee-ready.':R.kind==='iq'?'Missed ones wait in 🔁 My misses, and come first in the Mock Interview.':'Missed ones wait in 🔁 My misses.'}</p>
   <div class="row"><button type="button" class="btn dd-btn dd-wide" id="menuBtn">Back to rounds</button></div>`);$('menuBtn').onclick=()=>{menu();goTop()};goTop()}
 /* ✍️ builder with live checklist (Real Life 101 message builder pattern) */
 const WRITE_Q='Describe how you have supported (or would support) students from diverse backgrounds in a chemistry course.';
@@ -836,33 +895,40 @@ function writeRender(){stage(`<p class="prompt">✍️ ${WRITE_Q}</p><p class="t
  <textarea class="write" id="draft" aria-label="Your draft">${esc(J.draft||'')}</textarea><p class="tip" id="wc"></p><ul class="checklist" id="cl"></ul>
  <div class="row"><button type="button" class="btn dd-btn" id="copyBtn">📋 Copy my draft</button>${hintBtn}<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button></div><div id="hintOut"></div>`);
  wireHint('Use barrier → action → result: what got in students’ way, what you did, and what changed. One story beats five claims.');
- const upd=()=>{const t=$('draft').value;J.draft=t;saveJ();$('wc').textContent=((t.trim().match(/\S+/g)||[]).length)+' words';$('cl').innerHTML=WCHECK.map(([l,f])=>`<li class="${f(t)?'ok':''}">${l}</li>`).join('')};
+ const upd=()=>{const t=$('draft').value;J.draft=t;saveJ();grow($('draft'));$('wc').textContent=wc(t)+(wc(t)===1?' word':' words');$('cl').innerHTML=WCHECK.map(([l,f])=>`<li class="${f(t)?'ok':''}">${l}</li>`).join('')};
  $('draft').oninput=upd;upd();$('backBtn').onclick=packetMenu;
  $('copyBtn').onclick=()=>{const t=$('draft').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied!'),()=>{$('draft').select();toast('Select all and copy')})}}
 
 /* ---------- 🎤 Interview Room ---------- */
-const styleChips=()=>`<div class="chips" role="group" aria-label="How to answer">${[['pick','🎯 Pick the best'],['own','✍️ Answer it myself']].map(([k,l])=>{const on=(ui.style==='own')===(k==='own');return `<button type="button" class="chip ${on?'on':''}" aria-pressed="${on}" data-style="${k}">${l}</button>`}).join('')}</div>`;
+const styleChips=(x='')=>`<div class="chips" role="group" aria-label="How to answer">${[['pick','🎯 Pick the best'],['own','✍️ Answer it myself']].map(([k,l])=>{const on=(ui.style==='own')===(k==='own');return `<button type="button" class="chip ${on?'on':''}" aria-pressed="${on}" data-style="${k}">${l}</button>`}).join('')}${x}</div>`;
 function wireStyle(re){$('stage').querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{ui.style=b.dataset.style;saveUI();re()})}
 function iqMenu(){stopTimer();const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id));
  const list=Object.entries(CATS).map(([c,[t,s]])=>({id:c,t,s:s+` • ${IQ.filter(q=>q.cat===c).length} question${IQ.filter(q=>q.cat===c).length>1?'s':''}`,star:J.stars['iq:'+c]}));
  if(ms.length)list.unshift({id:'_miss',t:`🔁 My misses (${ms.length})`,s:'Questions where you didn’t give the strongest answer',noStar:1});
- roundMenu(ui.style==='own'?'Answer each question yourself, out loud or in notes, with a 3-minute guide timer. Then compare with the strong answer and score yourself on the rubric.':'Read the committee’s question. Tap the answer that would score highest. Then see the rubric for all three.',list,id=>{const items=id==='_miss'?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat===id);
-  S.round={kind:'iq',key:id==='_miss'?null:'iq:'+id,items:shuf(items),i:0,right:0};iqItem()},printBtn);wirePrint();
- $('stage').insertAdjacentHTML('afterbegin',styleChips());wireStyle(iqMenu)}
-function rubricTable(q,picked){return `<table class="rub"><thead><tr><th>Answer</th>${RUBRIC.map(([,l])=>`<th title="${l}">${l.split(' ')[0]}</th>`).join('')}<th>Total</th></tr></thead><tbody>${S.ord.map((k,n)=>{const r=q.a[k][1],t=r.reduce((a,b)=>a+b,0);
-  return `<tr class="${k===picked?'me':''}"><td>${'ABC'[n]} ${['😬 weak','🤔 okay','💪 strong'][tierOf(r)]}${k===picked?' (you)':''}</td>${r.map(v=>`<td><span class="dots" aria-label="${v} of 2">${'<i class="f"></i>'.repeat(v)}${'<i></i>'.repeat(2-v)}</span></td>`).join('')}<td><b>${t}/8</b></td></tr>`}).join('')}</tbody></table>
+ const own=ui.style==='own',tOn=ui.timer!==false;
+ roundMenu(own?`Answer each question yourself, out loud or in notes${tOn?', with a 3-minute guide timer':''}. Then compare with the strong answer and score yourself on the rubric.`:'Read the committee’s question. Tap the answer that would score highest. Then see the rubric for all three.',list,startIq,printBtn);wirePrint();
+ $('stage').insertAdjacentHTML('afterbegin',styleChips(own?`<button type="button" class="chip" id="tmChip" aria-pressed="${tOn}">⏱️ Timer: ${tOn?'on':'off'}</button>`:''));wireStyle(iqMenu);if($('tmChip'))$('tmChip').onclick=()=>{ui.timer=!tOn;saveUI();iqMenu()}}
+function startIq(id){const ms=missList('iq').filter(x=>IQ.some(q=>q.id===x)),items=id==='_miss'?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat===id);if(!items.length)return iqMenu();
+ S.round={kind:'iq',key:id==='_miss'?null:'iq:'+id,items:shuf(items),i:0,right:0};iqItem()}
+function rubricTable(q,picked){return `<table class="rub"><thead><tr><th>Answer</th>${RUBRIC.map(([,l],i)=>`<th title="${l}">${l.split(' ')[0]}<small>${['Parts','Students','Example','Equity'][i]}</small></th>`).join('')}<th>Total</th></tr></thead><tbody>${S.ord.map((k,n)=>{const r=q.a[k][1],t=r.reduce((a,b)=>a+b,0);
+  return `<tr class="${k===picked?'me':''}"><td>${'ABC'[n]} ${['😬 weak','🤔 okay','💪 strong'][tierOf(r)]}${k===picked?' (you)':''}</td>${r.map(v=>`<td><span class="dots" role="img" aria-label="${v} of 2">${'<i class="f"></i>'.repeat(v)}${'<i></i>'.repeat(2-v)}</span></td>`).join('')}<td><b>${t}/8</b></td></tr>`}).join('')}</tbody></table>
   <p class="tip">${RUBRIC.map(([,l])=>l).join(' · ')}</p>`}
-function startTimer(sec,onEnd){stopTimer();let t=sec;
- const show=()=>{const e=$('tm');if(!e){stopTimer();return false}const s=Math.max(0,t);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');e.classList.toggle('low',t<=Math.max(10,sec/6));return true};
- if(show())TM=setInterval(()=>{t--;if(!show())return;if(t<=0){stopTimer();if(onEnd)onEnd()}},1000)}
+/* Counts clock time, not ticks, so a phone that pauses the tab still ends on time */
+function startTimer(sec,onEnd){stopTimer();const end=Date.now()+sec*1000,left=()=>Math.max(0,Math.ceil((end-Date.now())/1000));let warned=false;
+ const show=()=>{const e=$('tm');if(!e){stopTimer();return false}const s=left();e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');e.classList.toggle('low',s<=Math.max(10,sec/6));
+  if(sec>=180&&s<=60&&s>0&&!warned){warned=true;toast('⏱️ 1 minute left')}return true};
+ const tick=()=>{if(!show())return;if(left()<=0){stopTimer();if(onEnd)onEnd()}};
+ if(show()){TM=setInterval(tick,1000);TMtick=tick}}
 /* One committee question, in either style. o.done gets [{r,tier}] for it, plus its follow-up if it has one. */
 function askQ(q,o){const own=ui.style==='own',ord=shuf([0,1,2]);S.ord=ord;S.answered=false;
  const best=q.a.findIndex(a=>tierOf(a[1])===2),weak=q.a.findIndex(a=>tierOf(a[1])===0);
- const top=(o.count||o.limit)?`<div class="toprow"><span class="tip">${o.count||''}</span>${o.limit?'<span class="timer" id="tm" role="timer"></span>':''}</div>`:'';
+ const top=(o.count||o.limit)?`<div class="toprow${o.limit?' tmrow':''}"><span class="tip">${o.count||''}</span>${o.limit?'<span class="timer" id="tm" role="timer"></span>':''}</div>`:'';
  const notes=o.notes?`<details class="notes" open><summary>📝 Your prep notes</summary><div>${esc(o.notes)}</div></details>`:'';
- const body=own?`<p class="tip">🗣️ Answer out loud or jot bullet points, the way you would at the table.</p><textarea class="write own" id="ownTxt" autocomplete="off" aria-label="Your answer" placeholder="Bullet points are fine"></textarea><div class="row"><button type="button" class="btn dd-btn" id="showBtn">Show the strong answer</button></div>`
+ const ownKey=q.id+(o.fu?'~fu':''),prev=(J.own||{})[ownKey];
+ const body=own?`<p class="tip">🗣️ Answer out loud or jot bullet points, the way you would at the table.</p>${prev?`<details class="notes"><summary>🕘 Your last answer (${ago(prev.d)})</summary><div>${esc(prev.t)}</div></details>`:''}<textarea class="write own" id="ownTxt" autocomplete="off" aria-label="Your answer" placeholder="Bullet points are fine"></textarea><p class="tip" id="ownWc" aria-live="off">0 words</p><div class="row"><button type="button" class="btn dd-btn" id="showBtn">Show the strong answer</button></div>`
   :`<p class="tip">🗣️ Try saying your own answer out loud first. Then pick the one that would score highest.</p><div class="options one">${ord.map((k,n)=>`<button type="button" class="opt para" data-k="${k}"><span class="L">${'ABC'[n]}</span><span>${q.a[k][0]}</span></button>`).join('')}</div>`;
- stage(top+`<p class="tip">${o.head}</p><div class="qbox"><b>Committee:</b> “${q.q}”</div>${notes}`+body+`<div class="row">${hintBtn}${o.back?'<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button>':''}</div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
+ stage(top+`<div class="qsplit"><div class="qleft"><p class="tip">${o.head}</p><div class="qbox"><b>Committee:</b> “${q.q}”</div>${notes}</div><div class="qright">`+body+`<div class="row">${hintBtn}${o.back?'<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button>':''}</div><div id="hintOut"></div></div></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
+ if(own){const ta=$('ownTxt');ta.oninput=()=>{grow(ta);$('ownWc').textContent=wc(ta.value)+(wc(ta.value)===1?' word':' words');if(ta.value.trim()){J.own=J.own||{};J.own[ownKey]={t:ta.value,d:Date.now()};saveJ()}}}
  wireHint(HINT_CAT[q.cat]);if(o.back)$('backBtn').onclick=iqMenu;
  function finish(r,tier,slip){award(true,tier===2);track({topic:o.topic+CATS[q.cat][0]+(o.fu?' (follow-up)':''),correct:tier===2,slip:tier===2?'':slip});
   const res={r,tier},f=!o.fu&&FOLLOW[q.id];if(!f)return o.done([res]);
@@ -874,23 +940,23 @@ function askQ(q,o){const own=ui.style==='own',ord=shuf([0,1,2]);S.ord=ord;S.answ
   $('out').className='fb '+['bad','mid','good'][tier];
   $('out').innerHTML=(k<0?'<b>⏱️ Time’s up.</b> In a real interview, a short complete answer beats a long unfinished one. '+mcard('time'):`<b>${['😬 Weak answer.','🤔 Okay, but it leaves points on the table.','💪 Strongest answer!'][tier]}</b> ${q.a[k][2]}${tier===2?'':`<br><b>Why the strongest scores higher:</b> ${q.a[best][2]}`}`)+rubricTable(q,k);
   finish(r,tier,k<0?'time':['weak','okay'][tier])}
- function showIt(late){if(S.answered)return;S.answered=true;stopTimer();$('ownTxt').readOnly=true;$('showBtn').disabled=true;const sb=q.a[best][1],me=[null,null,null,null];
+ function showIt(late){if(S.answered)return;S.answered=true;stopTimer();$('ownTxt').readOnly=true;if(late)$('ownTxt').blur();grow($('ownTxt'));$('showBtn').disabled=true;const sb=q.a[best][1],me=[null,null,null,null];
   $('out').className='fb';
   $('out').innerHTML=(late?'<p><b>⏱️ Time.</b> The committee moves on. Score what you said so far.</p>':'')+`<div class="model"><b>💪 Strong answer</b><p>${q.a[best][0]}</p><small>${q.a[best][2]}</small></div><div class="model trap"><b>😬 The trap</b><p>${q.a[weak][0]}</p><small>${q.a[weak][2]}</small></div>
    <p><b>Score your own answer</b>, one tap per line: 0 = missing, 1 = partly, 2 = fully. If any fact was wrong, 🎯 gets 0. The strong answer scores ${RUBRIC.map(([,l],i)=>l.split(' ')[0]+' '+sb[i]).join(', ')}.</p>
-   <div class="selfscore">${RUBRIC.map(([,l],i)=>`<div class="ssrow"><span>${l}</span><span class="seg3" role="group" aria-label="${l}">${[0,1,2].map(v=>`<button type="button" class="ss" data-i="${i}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</span></div>`).join('')}</div><div id="ssOut"></div>`;
-  $('out').querySelectorAll('.ss').forEach(b=>b.onclick=()=>{if(me.every(v=>v!==null))return;me[+b.dataset.i]=+b.dataset.v;b.parentNode.querySelectorAll('.ss').forEach(x=>x.setAttribute('aria-pressed',x===b));
-   if(me.some(v=>v===null))return;$('out').querySelectorAll('.ss').forEach(x=>x.disabled=true);const tier=tierOf(me),t=me.reduce((a,v)=>a+v,0);
+   <div class="selfscore">${RUBRIC.map(([,l],i)=>`<div class="ssrow"><span>${l}</span><span class="seg3" role="group" aria-label="${l}">${[0,1,2].map(v=>`<button type="button" class="ss" data-i="${i}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</span></div>`).join('')}</div><div class="row"><button type="button" class="btn dd-btn" id="ssSave" disabled>Save my score</button></div><div id="ssOut"></div>`;
+  $('out').querySelectorAll('.ss').forEach(b=>b.onclick=()=>{if(b.disabled)return;me[+b.dataset.i]=+b.dataset.v;b.parentNode.querySelectorAll('.ss').forEach(x=>x.setAttribute('aria-pressed',x===b));$('ssSave').disabled=me.some(v=>v===null)});
+  $('ssSave').onclick=()=>{if(me.some(v=>v===null))return;$('ssSave').disabled=true;$('out').querySelectorAll('.ss').forEach(x=>x.disabled=true);const tier=tierOf(me),t=me.reduce((a,v)=>a+v,0);
    $('out').className='fb '+['bad','mid','good'][tier];
    $('ssOut').innerHTML=`<p><b>${['😬 Weak','🤔 Okay','💪 Strong'][tier]}: ${t}/8.</b> ${tier===2?'Committee-ready.':'Compare yours with the strong answer line by line, then try again from 🔁 My misses.'}</p>`;
-   finish(me,tier,['weak','okay'][tier]||'')});
+   finish(me,tier,['weak','okay'][tier]||'')};
   reveal($('out'),$('stage').querySelector('.qbox'))}
  if(own)$('showBtn').onclick=()=>showIt(false);else $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickIt(+b.dataset.k));
  if(o.limit)startTimer(o.limit,o.auto?()=>own?showIt(true):pickIt(-1):null)}
 function iqItem(){const R=S.round,q=R.items[R.i];
- askQ(q,{head:`${CATS[q.cat][0]} • ${R.i+1} of ${R.items.length}`,back:1,limit:ui.style==='own'?180:0,topic:'Interview: ',done:rs=>{const ok=rs.every(x=>x.tier===2);if(ok)R.right++;saveMiss('iq',q.id,!ok);
+ askQ(q,{head:`${CATS[q.cat][0]} • ${R.i+1} of ${R.items.length}`,back:1,limit:ui.style==='own'&&ui.timer!==false?180:0,topic:'Interview: ',done:rs=>{const ok=rs.every(x=>x.tier===2);if(ok)R.right++;(J.seen=J.seen||{})[q.id]=1;saveMiss('iq',q.id,!ok);
   if(!ok&&rs[0].tier===2)toast('The follow-up counts too: this one goes to 🔁 My misses.');nextBtn(R,iqItem,iqMenu)}})}
-function markIq(q,k){$('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;const kk=+x.dataset.k,t=tierOf(q.a[kk][1]);if(kk===k||t===2)x.classList.add(['wrong','okay','right'][t]);else x.style.opacity=.65})}
+function markIq(q,k){$('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;const kk=+x.dataset.k,t=tierOf(q.a[kk][1]);if(kk===k||t===2){x.classList.add(['wrong','okay','right'][t]);x.lastElementChild.insertAdjacentHTML('beforeend',(t===2?'<span class="tag">✓ strongest</span>':'')+(kk===k?'<span class="tag">your pick</span>':''))}else x.style.opacity=.85})}
 /* ---------- 🧪 Demo Planner ---------- */
 function demoRender(){const D=J.demo,T=TOPICS[D.topic]||TOPICS.limit,min=D.plan.reduce((a,id)=>a+(SEGS.find(s=>s.id===id)||{min:0}).min,0);
  const segHTML=(s,extra)=>`<span><b>${s.t}</b>${SEG_SHOW[s.id]?`<small>${T[SEG_SHOW[s.id]]}</small>`:''}</span><span class="m">${s.min} min</span>${extra||''}`;
@@ -908,8 +974,8 @@ function demoRender(){const D=J.demo,T=TOPICS[D.topic]||TOPICS.limit,min=D.plan.
  $('stage').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[D.plan[i-1],D.plan[i]]=[D.plan[i],D.plan[i-1]];saveJ();demoRender()});
  $('stage').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{D.plan.splice(+b.dataset.del,1);saveJ();demoRender()});
  $('clearPlan').onclick=()=>{D.plan=[];saveJ();demoRender()};
- $('checkPlan').onclick=()=>{const r=scoreDemo(D.plan,D.limit);setStars('demo:'+D.topic,r.stars);award(true,r.stars===3);track({topic:'Demo: '+T.n,correct:r.stars===3,slip:r.stars===3?'':(r.notes.find(n=>!n[0]&&n[2])||[,,'plan'])[2]});
-  if(r.stars===3)bigParty();
+ $('checkPlan').onclick=()=>{const r=scoreDemo(D.plan,D.limit),sig=D.topic+'|'+D.limit+'|'+D.plan.join(),fresh=D.checked!==sig;D.checked=sig;setStars('demo:'+D.topic,r.stars);if(fresh){award(true,r.stars===3);track({topic:'Demo: '+T.n,correct:r.stars===3,slip:r.stars===3?'':(r.notes.find(n=>!n[0]&&n[2])||[,,'plan'])[2]})}
+  if(r.stars===3&&fresh)bigParty();
   $('out').className='fb '+(r.stars===3?'good':r.stars===2?'mid':'bad');
   $('out').innerHTML=`<b>${stars(r.stars)} ${r.score}/100</b><ul class="checklist">${r.notes.map(([ok,t,slip])=>`<li class="${ok?'ok':'no'}">${t}${!ok&&slip?' '+mcard(slip):''}</li>`).join('')}</ul>${r.stars<3?'Fix the ❗ items and check again.':'Committee-ready. Try another topic or the other time limit.'}`;reveal($('out'))}}
 
@@ -926,14 +992,14 @@ function choose(k){const C=S.c,sc=CYCLE.scenes[C.i],c=sc.ch[k],d=c[3]||{},first=
  if(first){C.snap={...C.m};C.picked=k}else C.m={...C.snap};
  for(const key in d)C.m[key]=Math.max(0,Math.min(100,C.m[key]+d[key]));
  if(first){if(c[0]===2){C.best++;if(c[4])C.cards.push(c[4])}award(true,c[0]===2);track({topic:'Cycle: '+sc.t,correct:c[0]===2,slip:c[0]===2?'':'tier'+c[0]})}
- sceneRender(d);$('stage').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.disabled=false;if(kk===k)b.classList.add(['wrong','okay','right'][c[0]]);else b.style.opacity=.6});
+ sceneRender(d);$('stage').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.disabled=false;if(kk===k){b.classList.add(['wrong','okay','right'][c[0]]);b.lastElementChild.insertAdjacentHTML('beforeend','<span class="tag">your pick</span>')}else b.style.opacity=.85});
  const best=sc.ch.find(x=>x[0]===2);$('out').className='fb '+['bad','mid','good'][c[0]];
  $('out').innerHTML=`<b>${['😬 Rough call.','🤔 Okay, but…','💪 Strong move!'][c[0]]}</b> ${c[2]}${c[0]<2?`<br><span class="tip">Tap another choice to see how it would go (the first pick counts for stars).</span>`:''}<br><b>Takeaway:</b> ${sc.take}${c[4]?`<div class="mcard">${c[4]}</div>`:''}`;
  const last=C.i===CYCLE.scenes.length-1;$('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">${last?'See how it ends →':'Next scene →'}</button></div>`;
  $('nextBtn').onclick=()=>{C.m={...C.snap};const pc=sc.ch[C.picked][3]||{};for(const key in pc)C.m[key]=Math.max(0,Math.min(100,C.m[key]+pc[key]));C.picked=null;
   if(last)return cycleFinish();C.i++;sceneRender();goTop()};
  reveal($('nextBtn'),$('stage').querySelector('.prompt'))}
-function cycleFinish(){const C=S.c,e=cycleEnd(C.m);setStars('cycle',e.stars);if(e.stars===3)bigParty();
+function cycleFinish(){const C=S.c,e=cycleEnd(C.m);C.over=1;setStars('cycle',e.stars);if(e.stars===3)bigParty();
  stage(metersHTML()+`<div class="fb ${e.stars===3?'good':e.stars===2?'mid':'bad'}" style="font-size:18px"><b>${e.t}</b> ${stars(e.stars)}<br>${e.x}</div>${e.stars>=2?`<img class="endart" src="assets/end-${e.stars===3?'offer':'finalist'}.webp" alt="${e.stars===3?'A handshake and a new faculty ID card':'A phone ringing on a desk'}" onerror="this.remove()">`:''}<p>Strongest choice on the first try: <b>${C.best} of ${CYCLE.scenes.length}</b>.</p>
  ${C.cards.length?`<p><b>Cards earned:</b></p><div>${C.cards.map(c=>`<div class="mcard">${c}</div>`).join(' ')}</div>`:''}
  <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ Play the cycle again</button></div>`);$('again').onclick=()=>{cycleStart();goTop()};goTop()}
@@ -941,38 +1007,48 @@ function cycleFinish(){const C=S.c,e=cycleEnd(C.m);setStars('cycle',e.stars);if(
 /* ---------- 🖨️ Printable prep sheet: misses (or the expertise round) with strong answers, traps and follow-ups ---------- */
 const printBtn=`<div class="row"><button type="button" class="btn dd-btn-quiet" id="printBtn">🖨️ Print my prep sheet</button></div>`;
 function wirePrint(){const b=$('printBtn');if(b)b.onclick=prepSheet}
-function prepSheet(){const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id)),qs=ms.length?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat==='expert');
+function prepSheet(){buildSheet();track({topic:'Prep sheet',correct:true});toast('Opening print… choose “Save as PDF” to keep a copy.');setTimeout(()=>window.print(),300)}
+addEventListener('beforeprint',()=>buildSheet());
+function buildSheet(){const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id)),qs=ms.length?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat==='expert');
  const tier=(q,t)=>q.a.find(a=>tierOf(a[1])===t);
- const item=(q,head)=>`<div class="ps-q"><p class="ps-h">${head}</p><p><b>“${q.q}”</b></p><p><b>Strong answer:</b> ${tier(q,2)[0]}</p><p class="ps-trap"><b>Trap:</b> ${tier(q,0)[0]} <i>Why it fails: ${tier(q,0)[2]}</i></p></div>`;
- const notes=S.mk&&S.mk.notes&&Object.keys(S.mk.notes).length?`<h2>My prep-room notes</h2>${Object.entries(S.mk.notes).map(([id,t])=>{const q=IQ.find(x=>x.id===id);return q?`<p><b>${q.q}</b><br>${esc(t)}</p>`:''}).join('')}`:'';
+ const mine=k=>{const o=(J.own||{})[k];return o?`<p><b>Your last answer:</b> ${esc(o.t)}</p>`:''};
+ const item=(q,head,k)=>`<div class="ps-q"><p class="ps-h">${head}</p><p><b>“${q.q}”</b></p>${mine(k)}<p><b>Strong answer:</b> ${tier(q,2)[0]}</p><p class="ps-trap"><b>Trap:</b> ${tier(q,0)[0]} <i>Why it fails: ${tier(q,0)[2]}</i></p></div>`;
+ const mkn=(S.mk||J.mk||{}).notes||{};
+ const notes=Object.keys(mkn).length?`<h2>My prep-room notes</h2>${Object.entries(mkn).map(([id,t])=>{const q=IQ.find(x=>x.id===id);return q?`<p><b>${q.q}</b><br>${esc(t)}</p>`:''}).join('')}`:'';
  const mq=ui.mq&&ui.mq[0]&&(ui.mq[1]||ui.mq[0]==='none'||ui.mq[0]==='chemistry')?`<p><b>🎓 My MQ check:</b> ${mqCheck(ui.mq[0],ui.mq[1]).t}</p>`:'';
  $('printSheet').innerHTML=`<h1>Hired! Interview prep sheet</h1><p>${new Date().toLocaleDateString()} · ${ms.length?`The ${qs.length} question${qs.length>1?'s':''} you missed`:'No misses yet, so here is the 🔥 Chemistry expertise round'}${qs.some(q=>FOLLOW[q.id])?', with the committee follow-ups':''}.</p>
-  <p><b>Rubric:</b> ${RUBRIC.map(([,l])=>l).join(' · ')}</p>${mq}${notes}<h2>Questions</h2>${qs.map(q=>item(q,CATS[q.cat][0])+(FOLLOW[q.id]?item(FOLLOW[q.id],'🔁 Follow-up'):'')).join('')}
-  <p class="ps-foot">General practice only, not legal or HR advice. Rules differ by district: check the posting and the current Disciplines List.</p>`;
- track({topic:'Prep sheet',correct:true});toast('Opening print… choose “Save as PDF” to keep a copy.');setTimeout(()=>window.print(),300)}
+  <p><b>Rubric:</b> ${RUBRIC.map(([,l])=>l).join(' · ')}</p>${mq}${notes}<h2>Questions</h2>${qs.map(q=>item(q,CATS[q.cat][0],q.id)+(FOLLOW[q.id]?item(FOLLOW[q.id],'🔁 Follow-up',q.id+'~fu'):'')).join('')}
+  <p class="ps-foot">General practice only, not legal or HR advice. Rules differ by district: check the posting and the current Disciplines List.</p>`}
 /* ---------- ⏱️ Mock Interview ---------- */
-let TM=null;function stopTimer(){if(TM){clearInterval(TM);TM=null}}
-function mockStart(){stopTimer();const timerOn=ui.timer!==false,own=ui.style==='own';
+let TM=null,TMtick=null;function stopTimer(){if(TM){clearInterval(TM);TM=null;const e=$('tm'),r=e&&e.closest('.tmrow');if(r)r.classList.remove('tmrow')}TMtick=null}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&TMtick)TMtick()});
+const saveMk=()=>{const M=S.mk;J.mk=M?{items:M.items.map(q=>q.id),prep:M.prep.map(q=>q.id),i:M.at||0,picks:M.picks,fu:M.fu,notes:M.notes,phase:M.phase}:null;saveJ()};
+function loadMk(){const m=J.mk;if(!m||!m.items)return null;const f=id=>IQ.find(q=>q.id===id),items=m.items.map(f),prep=(m.prep||[]).map(f);if(items.some(x=>!x)||prep.some(x=>!x))return null;
+ return {items,prep,i:m.i||0,at:m.i||0,picks:m.picks||[],fu:m.fu||0,notes:m.notes||{},phase:m.phase||'prep'}}
+function mockStart(){stopTimer();const timerOn=ui.timer!==false,own=ui.style==='own',saved=loadMk();
  stage(styleChips()+`<div class="scene"><h3>⏱️ Mock Interview</h3><p>First the 🗂️ prep room: five questions to make notes on. Then six questions at the table, with the ones you missed before first. At least two are hard chemistry content questions, and the chemistry professor follows up on each one. One question won’t be on your prep sheet. ${own?'Answer each one yourself, then score yourself on the rubric.':'Pick the strongest answer.'} Every question and follow-up is worth 8 rubric points.</p>
  <p class="tip">${timerOn?`Timer: 15 minutes to prep, then ${own?'3 minutes a question, about what a real answer takes.':'60 seconds a question. In a real interview you’d talk for 2–4 minutes; here you’re choosing, so it’s shorter.'}`:'Timer off.'}</p></div>
- <div class="row"><button type="button" class="btn dd-btn" id="go">Go to the prep room →</button><button type="button" class="btn dd-btn-quiet" id="tmBtn" aria-pressed="${timerOn}">⏱️ Timer: ${timerOn?'on':'off'}</button></div>`);
+ ${saved?`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="resume">▶ Continue your mock: ${saved.phase==='table'?`question ${Math.min(saved.i+1,saved.items.length)} of ${saved.items.length}`:'prep room'}</button></div>`:''}
+ <div class="row"><button type="button" class="btn ${saved?'dd-btn-soft':'dd-btn'}" id="go">${saved?'Start a new mock':'Go to the prep room →'}</button><button type="button" class="btn dd-btn-quiet" id="tmBtn" aria-pressed="${timerOn}">⏱️ Timer: ${timerOn?'on':'off'}</button></div>`);
+ if(saved)$('resume').onclick=()=>{S.mk=saved;if(saved.phase!=='table')prepRender();else if(saved.i>=saved.items.length)mockDone();else mockItem();goTop()};
  wireStyle(mockStart);$('tmBtn').onclick=()=>{ui.timer=!timerOn;saveUI();mockStart()};
  $('go').onclick=()=>{const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id)),missed=shuf(IQ.filter(q=>ms.includes(q.id))),rest=shuf(IQ.filter(q=>!ms.includes(q.id)));
   const sc=shuf(IQ.filter(q=>q.cat==='scenario')).sort((a,b)=>ms.includes(b.id)-ms.includes(a.id)),p=prepPick(missed,rest,sc[0],1+Math.floor(Math.random()*4));
-  S.mk={items:p.items,prep:p.prep,i:0,picks:[],fu:0,notes:{}};prepRender();goTop()}}
+  S.mk={items:p.items,prep:p.prep,i:0,at:0,picks:[],fu:0,notes:{},phase:'prep'};saveMk();prepRender();goTop()}}
 function prepRender(){const M=S.mk,timerOn=ui.timer!==false;
- stage(`<div class="toprow"><span class="tip">🗂️ Prep room • ${M.prep.length} questions</span>${timerOn?'<span class="timer" id="tm" role="timer"></span>':''}</div><div class="scene"><p style="margin-top:0">Many colleges hand you the questions 10–15 minutes before the interview. For each one, jot a structure and one example, not a script. Your notes come into the room with you. Expect a question at the table that isn’t on this sheet.</p></div>
- ${M.prep.map((q,n)=>`<div class="prepq"><p><b>${n+1}.</b> ${q.q}</p><textarea class="write prep" autocomplete="off" data-id="${q.id}" aria-label="Notes for question ${n+1}" placeholder="Notes"></textarea></div>`).join('')}
+ stage(`<div class="toprow tmrow"><span class="tip">🗂️ Prep room • ${M.prep.length} questions</span>${timerOn?'<span class="timer" id="tm" role="timer"></span>':''}</div><div class="scene"><p style="margin-top:0">Many colleges hand you the questions 10–15 minutes before the interview. For each one, jot a structure and one example, not a script. Your notes come into the room with you. Expect a question at the table that isn’t on this sheet.</p></div>
+ ${M.prep.map((q,n)=>`<div class="prepq"><p><b>${n+1}.</b> ${q.q}</p><textarea class="write prep" autocomplete="off" data-id="${q.id}" aria-label="Notes for question ${n+1}" placeholder="Notes">${esc(M.notes[q.id]||'')}</textarea></div>`).join('')}
  <div class="row"><button type="button" class="btn dd-btn dd-wide" id="go">I’m ready: start the interview →</button></div>`);
- const go=()=>{stopTimer();$('stage').querySelectorAll('textarea.prep').forEach(x=>{if(x.value.trim())M.notes[x.dataset.id]=x.value.trim()});mockItem();goTop()};
+ $('stage').querySelectorAll('textarea.prep').forEach(x=>{grow(x);x.oninput=()=>{grow(x);const t=x.value.trim();if(t)M.notes[x.dataset.id]=t;else delete M.notes[x.dataset.id];saveMk()}});
+ const go=()=>{stopTimer();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();$('stage').querySelectorAll('textarea.prep').forEach(x=>{if(x.value.trim())M.notes[x.dataset.id]=x.value.trim()});M.phase='table';saveMk();mockItem();goTop()};
  $('go').onclick=go;if(timerOn)startTimer(900,go)}
 function mockItem(){const M=S.mk,q=M.items[M.i],timerOn=ui.timer!==false,own=ui.style==='own',surprise=!M.prep.includes(q);
  askQ(q,{head:(surprise?'📩 Not on your prep sheet • ':'')+CATS[q.cat][0],count:`Question ${M.i+1} of ${M.items.length}`,limit:timerOn?(own?180:60):0,auto:1,topic:'Mock: ',notes:M.notes[q.id],done:rs=>{
-  rs.forEach(x=>M.picks.push(x.r));M.fu+=rs.length-1;saveMiss('iq',q.id,!rs.every(x=>x.tier===2));
+  rs.forEach(x=>M.picks.push(x.r));M.fu+=rs.length-1;M.at=M.i+1;(J.seen=J.seen||{})[q.id]=1;saveMiss('iq',q.id,!rs.every(x=>x.tier===2));saveMk();
   const last=M.i===M.items.length-1;$('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">${last?'See my scorecard →':'Next question →'}</button></div>`;
   $('nextBtn').onclick=()=>{if(last)return mockDone();M.i++;mockItem();goTop()};reveal($('nextBtn'),$('stage').querySelector('.qbox'))}})}
-function mockDone(){const r=scoreMock(S.mk.picks);setStars('mock',r.stars);if(r.stars===3)bigParty();
- stage(`<div class="fb ${r.stars===3?'good':r.stars===2?'mid':'bad'}" style="font-size:18px"><b>${stars(r.stars)} ${r.sum} of ${r.max} points</b></div><p class="tip">${S.mk.items.length} questions and ${S.mk.fu} follow-up${S.mk.fu===1?'':'s'}, 8 points each.</p>
+function mockDone(){const r=scoreMock(S.mk.picks),prev=(J.mocks||[]).slice(-1)[0];J.mocks=(J.mocks||[]).concat({d:Date.now(),sum:r.sum,max:r.max}).slice(-20);J.mk=null;saveJ();setStars('mock',r.stars);if(r.stars===3)bigParty();
+ stage(`<div class="fb ${r.stars===3?'good':r.stars===2?'mid':'bad'}" style="font-size:18px"><b>${stars(r.stars)} ${r.sum} of ${r.max} points</b></div><p class="tip">${S.mk.items.length} questions and ${S.mk.fu} follow-up${S.mk.fu===1?'':'s'}, 8 points each.${prev?` Last mock: ${Math.round(prev.sum/prev.max*100)}%. This one: ${Math.round(r.sum/r.max*100)}%${r.sum/r.max>prev.sum/prev.max?' 📈':''}.`:''}</p>
  <table class="rub"><thead><tr><th>Rubric line</th><th>Points</th></tr></thead><tbody>${RUBRIC.map(([,l],i)=>`<tr><td>${l}</td><td><b>${r.tot[i]}</b> / ${S.mk.picks.length*2}</td></tr>`).join('')}</tbody></table>
  <p>${(()=>{const lo=r.tot.indexOf(Math.min(...r.tot));return `Lowest line: <b>${RUBRIC[lo][1]}</b>. ${['Answer every part of each question, briefly.','Center what students do and learn.','Bring one real example to every answer.','Tie answers to community college students and equity.'][lo]}`})()}</p>
  <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ New mock interview</button></div>${printBtn}`);$('again').onclick=()=>{mockStart();goTop()};wirePrint();goTop()}
@@ -986,20 +1062,24 @@ $('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${t}</b><
  if(ui.mq){$('mqM').value=ui.mq[0]||'';$('mqB').value=ui.mq[1]||''}$('mqM').onchange=$('mqB').onchange=upd;if(ui.mq&&ui.mq[0])upd()}
 $('mistBody').innerHTML=Object.values(MISTAKES).map(([t,d])=>`<div class="refcard m"><b>${t}</b><div>${d}</div></div>`).join('');
 {let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();saveJ();$('resetBtn').textContent='Reset progress';renderJ();buildModes();openMode()}}
-if(!matchMedia('(max-width:1000px)').matches){$('journey').open=true;$('mistPanel').open=true}
+if(!matchMedia('(max-width:1000px)').matches){$('refPanel').open=true;$('journey').open=true}
 /* keyboard: 1–9 picks an option, Enter presses the filled button */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t)||e.target.isContentEditable)return;
- const bs=[...$('stage').querySelectorAll('.opt')];if(/^[1-9]$/.test(e.key)&&bs[e.key-1]&&!bs[e.key-1].disabled){bs[e.key-1].click();return}
+ const bs=[...$('stage').querySelectorAll('.opt')],n=/^[1-9]$/.test(e.key)?+e.key:/^[a-c]$/i.test(e.key)?'abc'.indexOf(e.key.toLowerCase())+1:0;if(n&&bs[n-1]&&!bs[n-1].disabled){bs[n-1].click();return}
  if(e.key==='Enter'&&!/^(BUTTON|SUMMARY|A)$/.test(t)){const nb=$('nextBtn');if(nb){e.preventDefault();nb.click()}}});
 const TOUR_STEPS=[
  ['#modes','Go in order: The Path teaches the hiring steps, then practice the packet, interview and demo, then test yourself.'],
  ['#stage','Tap your best choice. Every choice explains itself, right or wrong. In the Interview Room and Mock Interview, ✍️ Answer it myself hides the choices: you answer first, then score yourself. 🖨️ Print my prep sheet turns your misses into pages to study.'],
  ['#hintBtn','Stuck? 💡 Hint gives a nudge.'],
+ ['#ready','🎯 My readiness: how far along you are in each stage, your streak, and what to do next. Add your interview date for a countdown.'],
  ['#refPanel','🎓 Check your degrees against the chemistry MQ here. Rules differ by district and change, so confirm with these sources before you apply.'],
  ['#mistPanel','The most common mistakes. Your wrong picks point to these cards.'],
  ['#journey','Your XP, stars and badges are saved on this device.']];
+if(/^(own|pick)$/.test(params.get('style')||'')){ui.style=params.get('style');saveUI()}
 buildModes();renderJ();openMode();
+{const rp=params.get('round');if(S.mode==='interview'&&rp&&(CATS[rp]||rp==='_miss'))startIq(rp)}
 if(params.get('mode'))addEventListener('load',()=>setTimeout(goTop,300));   /* deep link: open on the game card */
+else if(J.xp&&matchMedia('(max-width:700px)').matches)addEventListener('load',()=>setTimeout(()=>{if(window.ddView&&!ddView.inCanvas())goTop()},300));   /* returning phone player: skip the hero */
 if(window.ddTour)ddTour.init({id:'facultypath',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!params.get('mode')});
 </script>
 <div id="printSheet" aria-hidden="true"></div>
