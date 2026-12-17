@@ -119,6 +119,9 @@ textarea.write.own{min-height:130px}textarea.write.prep{min-height:72px}.prepq{m
 #refPanel>summary{background:linear-gradient(120deg,#f2ecff,#eaf5ff)}#mistPanel>summary{background:linear-gradient(120deg,#fff1e6,#fdeef2)}#journey>summary{background:linear-gradient(120deg,#fff8e6,#eef6ff)}
 .mq label{display:block;margin:6px 0;font-weight:700}.mq select{display:block;width:100%;margin-top:3px;min-height:40px;border:2px solid #9fb6c8;border-radius:10px;background:#fff;font-size:15px;padding:4px 8px}.mq small{display:block;color:var(--muted);margin-top:6px}
 .mqr{margin:8px 0;padding:8px 10px;border-radius:10px;font-weight:700}.mqr.yes{background:#e6f6ea}.mqr.maybe{background:#fff6dd}.mqr.no{background:#fdeeed}
+#printSheet{display:none}
+@media print{body{background:#fff!important;min-height:0}body>*:not(#printSheet){display:none!important}#printSheet{display:block;font:10.5pt/1.35 Georgia,'Times New Roman',serif;color:#000;margin:0}
+ #printSheet h1{font-size:17pt;margin:0 0 4pt}#printSheet h2{font-size:13pt;margin:10pt 0 4pt}#printSheet p{margin:3pt 0}.ps-q{break-inside:avoid;border-top:1px solid #999;padding-top:5pt;margin-top:6pt}.ps-h{font-size:9pt;color:#444}.ps-trap{color:#333}.ps-foot{font-size:8.5pt;color:#555;margin-top:10pt}}
 .refcard{background:#fff;border:1px solid #e6e0d2;border-left:5px solid #82afd2;border-radius:12px;padding:7px 10px;font-size:13.5px;margin-bottom:7px}
 .refcard.m{border-left-color:#e0a05a}
 .xprow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}
@@ -844,7 +847,7 @@ function iqMenu(){stopTimer();const ms=missList('iq').filter(id=>IQ.some(q=>q.id
  const list=Object.entries(CATS).map(([c,[t,s]])=>({id:c,t,s:s+` • ${IQ.filter(q=>q.cat===c).length} question${IQ.filter(q=>q.cat===c).length>1?'s':''}`,star:J.stars['iq:'+c]}));
  if(ms.length)list.unshift({id:'_miss',t:`🔁 My misses (${ms.length})`,s:'Questions where you didn’t give the strongest answer',noStar:1});
  roundMenu(ui.style==='own'?'Answer each question yourself, out loud or in notes, with a 3-minute guide timer. Then compare with the strong answer and score yourself on the rubric.':'Read the committee’s question. Tap the answer that would score highest. Then see the rubric for all three.',list,id=>{const items=id==='_miss'?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat===id);
-  S.round={kind:'iq',key:id==='_miss'?null:'iq:'+id,items:shuf(items),i:0,right:0};iqItem()});
+  S.round={kind:'iq',key:id==='_miss'?null:'iq:'+id,items:shuf(items),i:0,right:0};iqItem()},printBtn);wirePrint();
  $('stage').insertAdjacentHTML('afterbegin',styleChips());wireStyle(iqMenu)}
 function rubricTable(q,picked){return `<table class="rub"><thead><tr><th>Answer</th>${RUBRIC.map(([,l])=>`<th title="${l}">${l.split(' ')[0]}</th>`).join('')}<th>Total</th></tr></thead><tbody>${S.ord.map((k,n)=>{const r=q.a[k][1],t=r.reduce((a,b)=>a+b,0);
   return `<tr class="${k===picked?'me':''}"><td>${'ABC'[n]} ${['😬 weak','🤔 okay','💪 strong'][tierOf(r)]}${k===picked?' (you)':''}</td>${r.map(v=>`<td><span class="dots" aria-label="${v} of 2">${'<i class="f"></i>'.repeat(v)}${'<i></i>'.repeat(2-v)}</span></td>`).join('')}<td><b>${t}/8</b></td></tr>`}).join('')}</tbody></table>
@@ -935,6 +938,18 @@ function cycleFinish(){const C=S.c,e=cycleEnd(C.m);setStars('cycle',e.stars);if(
  ${C.cards.length?`<p><b>Cards earned:</b></p><div>${C.cards.map(c=>`<div class="mcard">${c}</div>`).join(' ')}</div>`:''}
  <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ Play the cycle again</button></div>`);$('again').onclick=()=>{cycleStart();goTop()};goTop()}
 
+/* ---------- 🖨️ Printable prep sheet: misses (or the expertise round) with strong answers, traps and follow-ups ---------- */
+const printBtn=`<div class="row"><button type="button" class="btn dd-btn-quiet" id="printBtn">🖨️ Print my prep sheet</button></div>`;
+function wirePrint(){const b=$('printBtn');if(b)b.onclick=prepSheet}
+function prepSheet(){const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id)),qs=ms.length?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat==='expert');
+ const tier=(q,t)=>q.a.find(a=>tierOf(a[1])===t);
+ const item=(q,head)=>`<div class="ps-q"><p class="ps-h">${head}</p><p><b>“${q.q}”</b></p><p><b>Strong answer:</b> ${tier(q,2)[0]}</p><p class="ps-trap"><b>Trap:</b> ${tier(q,0)[0]} <i>Why it fails: ${tier(q,0)[2]}</i></p></div>`;
+ const notes=S.mk&&S.mk.notes&&Object.keys(S.mk.notes).length?`<h2>My prep-room notes</h2>${Object.entries(S.mk.notes).map(([id,t])=>{const q=IQ.find(x=>x.id===id);return q?`<p><b>${q.q}</b><br>${esc(t)}</p>`:''}).join('')}`:'';
+ const mq=ui.mq&&ui.mq[0]&&(ui.mq[1]||ui.mq[0]==='none'||ui.mq[0]==='chemistry')?`<p><b>🎓 My MQ check:</b> ${mqCheck(ui.mq[0],ui.mq[1]).t}</p>`:'';
+ $('printSheet').innerHTML=`<h1>Hired! Interview prep sheet</h1><p>${new Date().toLocaleDateString()} · ${ms.length?`The ${qs.length} question${qs.length>1?'s':''} you missed`:'No misses yet, so here is the 🔥 Chemistry expertise round'}${qs.some(q=>FOLLOW[q.id])?', with the committee follow-ups':''}.</p>
+  <p><b>Rubric:</b> ${RUBRIC.map(([,l])=>l).join(' · ')}</p>${mq}${notes}<h2>Questions</h2>${qs.map(q=>item(q,CATS[q.cat][0])+(FOLLOW[q.id]?item(FOLLOW[q.id],'🔁 Follow-up'):'')).join('')}
+  <p class="ps-foot">General practice only, not legal or HR advice. Rules differ by district: check the posting and the current Disciplines List.</p>`;
+ track({topic:'Prep sheet',correct:true});toast('Opening print… choose “Save as PDF” to keep a copy.');setTimeout(()=>window.print(),300)}
 /* ---------- ⏱️ Mock Interview ---------- */
 let TM=null;function stopTimer(){if(TM){clearInterval(TM);TM=null}}
 function mockStart(){stopTimer();const timerOn=ui.timer!==false,own=ui.style==='own';
@@ -960,7 +975,7 @@ function mockDone(){const r=scoreMock(S.mk.picks);setStars('mock',r.stars);if(r.
  stage(`<div class="fb ${r.stars===3?'good':r.stars===2?'mid':'bad'}" style="font-size:18px"><b>${stars(r.stars)} ${r.sum} of ${r.max} points</b></div><p class="tip">${S.mk.items.length} questions and ${S.mk.fu} follow-up${S.mk.fu===1?'':'s'}, 8 points each.</p>
  <table class="rub"><thead><tr><th>Rubric line</th><th>Points</th></tr></thead><tbody>${RUBRIC.map(([,l],i)=>`<tr><td>${l}</td><td><b>${r.tot[i]}</b> / ${S.mk.picks.length*2}</td></tr>`).join('')}</tbody></table>
  <p>${(()=>{const lo=r.tot.indexOf(Math.min(...r.tot));return `Lowest line: <b>${RUBRIC[lo][1]}</b>. ${['Answer every part of each question, briefly.','Center what students do and learn.','Bring one real example to every answer.','Tie answers to community college students and equity.'][lo]}`})()}</p>
- <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ New mock interview</button></div>`);$('again').onclick=()=>{mockStart();goTop()};goTop()}
+ <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ New mock interview</button></div>${printBtn}`);$('again').onclick=()=>{mockStart();goTop()};wirePrint();goTop()}
 
 /* ---------- panels, start ---------- */
 $('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${t}</b><div>${d}</div></div>`).join('');
@@ -978,7 +993,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key==='Enter'&&!/^(BUTTON|SUMMARY|A)$/.test(t)){const nb=$('nextBtn');if(nb){e.preventDefault();nb.click()}}});
 const TOUR_STEPS=[
  ['#modes','Go in order: The Path teaches the hiring steps, then practice the packet, interview and demo, then test yourself.'],
- ['#stage','Tap your best choice. Every choice explains itself, right or wrong. In the Interview Room and Mock Interview, ✍️ Answer it myself hides the choices: you answer first, then score yourself.'],
+ ['#stage','Tap your best choice. Every choice explains itself, right or wrong. In the Interview Room and Mock Interview, ✍️ Answer it myself hides the choices: you answer first, then score yourself. 🖨️ Print my prep sheet turns your misses into pages to study.'],
  ['#hintBtn','Stuck? 💡 Hint gives a nudge.'],
  ['#refPanel','🎓 Check your degrees against the chemistry MQ here. Rules differ by district and change, so confirm with these sources before you apply.'],
  ['#mistPanel','The most common mistakes. Your wrong picks point to these cards.'],
@@ -987,4 +1002,5 @@ buildModes();renderJ();openMode();
 if(params.get('mode'))addEventListener('load',()=>setTimeout(goTop,300));   /* deep link: open on the game card */
 if(window.ddTour)ddTour.init({id:'facultypath',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!params.get('mode')});
 </script>
+<div id="printSheet" aria-hidden="true"></div>
 </body></html>
