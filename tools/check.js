@@ -8,13 +8,15 @@
       every topic has every text a segment shows
    5. Full Hiring Cycle: every scene has one choice per tier; all-strong ends with the offer, all-weak does not, all-okay is in between
    6. Mock Interview scoring and round stars
+   Follow-ups: every expertise question has one, held to the same tier and length rules, with its numbers recomputed
+   Prep room: 5 questions on the sheet (2+ expertise, no scenarios) and one surprise scenario at the table
    Interview and Packet: the strong choice is not much longer than the others, so length doesn't give it away
    7. Accuracy guards: key facts are still stated; no real college or district names; no "always/never" claims about district rules */
 const fs = require('fs'), path = require('path');
 const file = process.argv[2] || path.join(__dirname, '..', 'index.html');
 const src = fs.readFileSync(file, 'utf8');
 const core = src.split('/*CORE-START*/')[1].split('/*CORE-END*/')[0];
-const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,mockPick,starsFor};')();
+const K = new Function(core + '\nreturn {RUBRIC,tierOf,MISTAKES,PATH,PACKET,DOCS,IQ,CATS,HINT_CAT,SEGS,TOPICS,SEG_SHOW,scoreDemo,CYCLE,METERS,cycleEnd,scoreMock,mockPick,prepPick,FOLLOW,starsFor};')();
 let fails = 0; const bad = m => { fails++; console.log('  ✗ ' + m); };
 const strip = s => String(s).replace(/<[^>]+>/g, '');
 
@@ -88,6 +90,40 @@ for (const m of [[], nonEx.slice(0, 3), nonEx.slice(0, 8)]) {
   const pick = K.mockPick(m, K.IQ.filter(q => !m.includes(q)));
   if (pick.length !== 6 || new Set(pick).size !== 6) bad('mockPick should give 6 different questions');
   if (pick.filter(q => q.cat === 'expert').length < 2) bad('mock interview has fewer than 2 expertise questions');
+}
+/* committee follow-ups: one per expertise question, same rules */
+console.log('   follow-ups');
+for (const q of EX) if (!K.FOLLOW[q.id]) bad(q.id + ': no committee follow-up');
+for (const [id, f] of Object.entries(K.FOLLOW)) {
+  if (!EX.some(q => q.id === id)) bad('follow-up ' + id + ' has no expertise question');
+  if (!f.q || f.a.length !== 3) { bad(id + ' follow-up: needs a question and 3 answers'); continue; }
+  const tiers = f.a.map(a => { if (!a[0] || !a[2] || a[1].length !== 4) bad(id + ' follow-up: incomplete answer'); return K.tierOf(a[1]); });
+  if ([...tiers].sort().join() !== '0,1,2') bad(`${id} follow-up: tiers are ${tiers.join(',')}`);
+  const L = f.a.map(a => a[0].length), si = tiers.indexOf(2), other = Math.max(...L.filter((x, i) => i !== si));
+  if (L[si] > 1.25 * other) bad(`${id} follow-up: strong answer is ${(L[si] / other).toFixed(2)}× the longest other (limit 1.25×)`);
+  L.forEach((x, i) => { if (i !== si && x < 0.6 * L[si]) bad(`${id} follow-up: answer ${i + 1} is much shorter than the strong one`); });
+}
+const fans = id => K.FOLLOW[id].a.map(a => a[0]).join(' ');
+const nEu = nO * 2 / 7, H = (1e-8 + Math.sqrt(1e-16 + 4e-14)) / 2, hA = Math.sqrt(1.8e-5 * 0.10);
+const fnums = {x1: [r1(nEu, 2) + ' mol', r1(nE - nEu, 2) + ' mol', r1((nE - nEu) * 30.07, 0) + ' g'],
+  x2: [r1(31.2 / (nO * 4 / 7 * 22.4) * 100, 1) + '%', r1(31.2 / (nO * 4 / 7 * 22.7) * 100, 1) + '%'],
+  x4: [r1(H / 1e-7, 2) + ' × 10⁻⁷', r1(-Math.log10(H), 2), r1(-Math.log10(1.1e-7), 2)],
+  x5: [String(2 ** 2 / (2 * 2 ** 3) === 0.25 ? '1/4' : 'BAD')],
+  x6: [String(40000 / 100) + ' K', String(40 / 100) + ' K'],
+  x11: [String(293 * 2) + ' K', String(293 * 2 - 273) + ' °C', r1(((40 + 273.15) / (20 + 273.15) - 1) * 100, 0) + '%'],
+  x12: [r1(hA / 1e-3, 1) + ' × 10⁻³', r1(-Math.log10(hA), 2), '3.00'],
+  x14: [r1(2 * 8.314 * 298.15 / 1000, 1) + ' kJ', '−890', '−885']};
+for (const [id, list] of Object.entries(fnums)) for (const n of list) if (!fans(id).replace(/about /g, '').includes(n) && !K.FOLLOW[id].a.map(a => a[2]).join(' ').includes(n)) bad(`${id} follow-up: expected the number ${n}`);
+/* scenarios and the prep room */
+const SC = K.IQ.filter(q => q.cat === 'scenario');
+if (SC.length < 5) bad('want at least 5 scenarios, have ' + SC.length);
+const noSc = K.IQ.filter(q => q.cat !== 'scenario' && q.cat !== 'expert');
+for (const m of [[], noSc.slice(0, 3), noSc.slice(0, 8), SC.slice(0, 2)]) for (const pos of [1, 2, 3, 4]) {
+  const p = K.prepPick(m, K.IQ.filter(q => !m.includes(q)), SC[0], pos);
+  if (p.prep.length !== 5 || p.items.length !== 6 || new Set(p.items).size !== 6) bad('prepPick: wants 5 on the sheet and 6 at the table');
+  if (p.prep.filter(q => q.cat === 'expert').length < 2) bad('prep sheet has fewer than 2 expertise questions');
+  if (p.prep.some(q => q.cat === 'scenario')) bad('a scenario leaked onto the prep sheet');
+  if (p.items[pos] !== SC[0] || p.items.filter(q => !p.prep.includes(q)).length !== 1) bad('the surprise scenario is not where it should be');
 }
 const chemN = K.IQ.filter(q => q.cat === 'chem' || q.cat === 'safety' || q.cat === 'expert').length;
 if (chemN < 8) bad('want at least 8 chemistry or lab-safety questions, have ' + chemN);

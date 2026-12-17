@@ -92,6 +92,11 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 /* demo planner */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:2px solid #cfdbe6;background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;min-height:40px;font-size:14.5px}
+.model{border:2px solid #9fd3b0;background:#f3fbf5;border-radius:14px;padding:10px 12px;margin:10px 0}.model.trap{border-color:#efb2ab;background:#fff5f3}.model p{margin:6px 0}.model small{color:var(--muted)}
+textarea.write.own{min-height:130px}textarea.write.prep{min-height:72px}.prepq{margin:12px 0}.prepq p{margin:0 0 6px}
+.notes{border:2px dashed #b9c7d6;border-radius:12px;padding:6px 10px;margin:8px 0;white-space:pre-wrap}.notes summary{font-weight:800;cursor:pointer}
+.selfscore{display:grid;gap:8px;margin:8px 0}.ssrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.seg3{display:inline-flex;gap:6px}
+.ss{min-width:44px;min-height:44px;border:2px solid #9fb6c8;border-radius:12px;background:#fff;font-weight:900;font-size:16px;cursor:pointer}.ss[aria-pressed="true"]{background:#263840;border-color:#263840;color:#fff}.ss:disabled{cursor:default}
 .chip.on{background:#263840;color:#fff;border-color:#263840}
 .demo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 .lib,.line{display:flex;flex-direction:column;gap:6px}
@@ -441,6 +446,30 @@ const IQ=[
   ['Acids and bases. Students test household products with red-cabbage indicator, rank them by pH, and then we explain the colors with equilibrium. Pre-nursing students connect it to blood pH right away. When students bring in things to test the following week, I know it worked.',[2,2,2,1],'A real topic, what students do, and how you know it landed.'],
   ['Thermodynamics, because it explains why anything happens at all. I share my excitement by telling stories about how the laws were discovered, and I think when students see that I love the subject, a lot of that enthusiasm rubs off on them.',[1,1,0,1],'Your excitement is a start. What do students do?'],
   ['Honestly, quantum mechanics, because that’s what my research was in, and I’d love to teach it at a deeper level than the textbook does. Most students won’t share my excitement, and that’s fine: the ones who go on in chemistry will appreciate it later.',[1,0,0,0],'About you, not students, and a topic far from the courses you’d teach most.']]},
+ {id:'sc1',cat:'scenario',q:'Scenario: two lab reports in your section have identical data tables and the same wording in the discussion. What do you do?',a:[
+  ['Meet with each student privately and ask them to walk me through their own report. Lab partners may share data, so the real question is the writing. I follow the college’s academic integrity process and document it. Then I fix the cause: my lab handouts now say exactly what partners may share.',[2,2,2,1],'Fair process, a real conversation, and a fix for the cause.'],
+  ['Follow the syllabus: both students get a zero on the report, and I file the college’s academic integrity report so it is documented. Being consistent matters, and students need to see that copying has a real cost in a college course.',[1,0,1,1],'Documented and consistent, but no conversation first, and partners may share data.'],
+  ['Let it go. Lab partners are supposed to work together, and confronting students over one lab report isn’t worth damaging the relationship. I would just mention academic integrity to the whole class next week.',[0,1,0,0],'Ignoring it is unfair to the students who did their own work.']]},
+ {id:'sc2',cat:'scenario',q:'Scenario: in your first week, you find an unlabeled beaker of clear liquid in the shared prep room, and the eyewash station won’t run. What do you do?',a:[
+  ['I don’t guess about the beaker or pour it out. I label it “unknown, do not use,” leave it somewhere safe, and tell the lab technician, who handles it as unknown waste. The eyewash gets reported the same day, and no lab that needs it runs in that room until it works.',[2,2,2,0],'Treats the unknown as hazardous and stops labs that need the eyewash.'],
+  ['Tell the lab technician about both and let them take care of it, since the prep room is their area. I wouldn’t want to step on anyone’s toes in my first week, and they know the college’s procedures better than I do.',[1,1,1,0],'Reporting is right, but label the beaker and keep labs out of a room with a broken eyewash.'],
+  ['It’s clear, so it’s almost certainly water. I would pour it down the sink with plenty of running water to be safe, and put a sign on the eyewash telling students to use the sink until it gets fixed.',[0,0,0,0],'Never pour an unknown down the drain, and a sink is not an eyewash.']]},
+ {id:'sc3',cat:'scenario',q:'Scenario: a student stays after class and tells you they’ve been skipping meals to pay rent and may drop. What do you say?',a:[
+  ['Thank them for telling me, then walk them to the basic-needs center or food pantry, or call ahead, so it isn’t just a flyer. We look at their options together: my late-work policy, the drop deadline, an incomplete if it qualifies. I check in with them the next week.',[2,2,2,2],'A warm handoff, real academic options, and a follow-up.'],
+  ['Give them the flyer for the campus food pantry and the counseling center, tell them I hope things get better, and remind them of the drop deadline in case they decide they need it.',[1,1,1,1],'Kind, but a flyer is easy to lose. Walk them over and talk through options.'],
+  ['Tell them college has to come first and that they need to plan their budget better. I can’t make exceptions for one student, so they should decide quickly whether to stay in the course.',[0,0,0,0],'Basic needs come first. This answer loses the committee and the student.']]},
+ {id:'sc4',cat:'scenario',q:'Scenario: in lecture, a student says loudly that your exam was unfair, and several others nod. What do you do?',a:[
+  ['Stay calm and thank them for saying it. I say I’ll look at how every question performed and report back next class, and I invite anyone to office hours. Then I check the item data. If a question was flawed, I fix it for everyone and say so.',[2,2,2,1],'Calm, open, and backed by data.'],
+  ['Tell the student I’m happy to talk about it in office hours, then move on with the lesson so the class doesn’t lose any more time. Arguing about an exam in front of everyone doesn’t help anyone.',[1,1,0,1],'Calm, but the students who nodded need to hear that you’ll check.'],
+  ['Go through the exam right there and explain why each question was fair, so the class sees the student is wrong and doesn’t start complaining about every exam from now on.',[0,0,0,0],'Proving a student wrong in public costs trust with the whole class.']]},
+ {id:'sc5',cat:'scenario',q:'Scenario: a student has an accommodation for extended time on exams. Your timed lab practical is in a room that is booked right after your section. What do you do?',a:[
+  ['Contact the college’s disability services office (DSPS in California community colleges) ahead of time and set up an alternate time or space with the same setup, so the student gets the full extended time. I keep it private, and I plan practicals so every accommodation can be met.',[2,2,1,2],'Works with disability services, protects privacy, and plans ahead.'],
+  ['Give the student extra time on the written part of the practical, since the hands-on part can’t run over into the next section. That way they get most of their accommodation without disrupting the next class.',[1,1,0,1],'Part of an accommodation isn’t the accommodation. Plan an alternate time.'],
+  ['Explain that extended time applies to exams, not lab work, so the practical runs on the normal schedule for everyone. Everyone in a lab has to work at the same pace for safety.',[0,0,0,0],'Approved accommodations apply to assessments, and that includes timed lab practicals.']]},
+ {id:'sc6',cat:'scenario',q:'Scenario: a senior colleague tells you to stop offering exam retakes because your pass rates make other sections look bad. What do you do?',a:[
+  ['Listen first, then ask what worries them: rigor, fairness or consistency. I share how my retakes work and how my students do in the next course. Then I suggest we look at common outcomes and assessments as a department, so it’s about student learning, not one person’s policy.',[2,2,2,1],'Respectful, based on data, and moves the talk to shared outcomes.'],
+  ['Explain politely that academic freedom covers my grading policies, so I will keep offering retakes. I am happy to share how they work, but each instructor gets to decide for their own sections.',[1,1,0,1],'Academic freedom is real, but leading with it shuts down the conversation.'],
+  ['Agree and drop the retakes right away. As a new hire on the tenure track, keeping senior colleagues happy matters more than any one policy, and pass rates that stand out could look bad at evaluation time.',[0,0,0,0],'Dropping a practice that helps students, just to fit in, isn’t what committees want to hear.']]},
  {id:'s1',cat:'safety',q:'During lab, you see a student without goggles pouring hydrochloric acid. What do you do?',a:[
   ['I stop them right away, calmly: set it down, goggles on. I check that no one was splashed, remind the class why without shaming anyone, and follow our lab rules for documenting it. Then I look at why it happened: are goggles fogging, or is there no spare pair at that bench?',[2,2,2,1],'Immediate safety, respect for the student, and a fix for the cause.'],
   ['I’d tell the student to put their goggles on right away and give them a verbal warning. I’d remind them that goggles are required whenever chemicals are out, and if it happened again I’d ask them to leave the lab for the day. Rules only work if they’re enforced.',[1,1,0,1],'Right action, but check for splashes, and look at why it happened.'],
@@ -469,8 +498,66 @@ const IQ=[
   ['Two: How does the chemistry department work with nursing and allied health faculty on what their students need? And what support do new faculty get in their first year, like mentoring or a teaching center?',[2,1,1,2],'Real interest in students and in growing here.'],
   ['Yes: What do your students struggle with most in general chemistry? And how many sections would I usually teach each term, and at what times of day?',[1,1,0,1],'The first question is good. The second is about your schedule; ask about students or support for new faculty instead.'],
   ['No, I think you covered everything really well. I appreciate your time today, and I just want to say again how excited I am about this opportunity.',[0,0,0,0],'No questions can read as no interest.']]}];
-const CATS={fit:['🏫 Why here?','Fit and motivation'],teach:['🧑‍🏫 Teaching','Learning, checks, reflection'],equity:['🌉 Equity and students','Gaps, belonging, access'],chem:['⚗️ Chemistry teaching','Stoichiometry, nursing, OER, labs'],expert:['🔥 Chemistry expertise','Hard content questions: find the error'],safety:['🥽 Lab safety','Goggles, first lab, spills'],college:['🤝 Colleagues and college','Service and teamwork'],close:['❓ Your questions','The last question']};
-const HINT_CAT={fit:'Look for a teaching-first reason tied to these students, with a real example.',teach:'Look for what students do, how the instructor checks, and what changed.',equity:'Look for data, an action in the instructor’s control, and a check on whether it worked.',chem:'Look for one clear method, links to students’ goals, and practice before students work alone.',expert:'Every answer sounds sure of itself. Check the chemistry first, then whether it answers every part, then how it would be taught.',safety:'Safety first, right away. Then the cause, and teaching from it.',college:'Look for a specific way to serve or work with others.',close:'Ask about students or support, not salary.'};
+/* Committee follow-ups: one per expertise question, asked right after it (Interview Room and Mock). Same three-tier rubric. */
+const FOLLOW={
+ x1:{q:'Follow-up: how many grams of the excess reactant are left over? Walk us through it.',a:[
+  ['Start from the limiting reactant: 15.0 mol O₂ × 2/7 = 4.29 mol ethane used. 7.98 − 4.29 = 3.70 mol ethane left, × 30.07 g/mol ≈ 111 g. I lay it out as a before–change–after table, the same layout students meet again in equilibrium ICE tables.',[2,2,2,0],'Uses moles from the limiting reactant, gets 111 g, and links the table to later topics.'],
+  ['About 111 g of ethane is left over. The oxygen is used up, so the leftover is whatever ethane the oxygen didn’t need. Students mostly get this one if they found the limiting reactant correctly, so I keep it short.',[1,1,1,0],'Right number, but no method, and the students who “mostly get it” are the ones who didn’t ask.'],
+  ['Subtract the masses: 480.0 g − 240.0 g = 240.0 g of oxygen left over. Since there’s more oxygen by mass, oxygen is the excess reactant, and the extra mass is what doesn’t react. I teach it as a quick mass check.',[0,0,0,0],'Masses of different substances can’t be subtracted, and O₂ is the limiting reactant, not the excess.']]},
+ x2:{q:'Follow-up: a student used 22.7 L/mol instead of 22.4 L/mol and got a different percent yield. Who is right?',a:[
+  ['Both, if they say which standard they used. 22.4 L/mol is the molar volume at 0 °C and 1 atm; 22.7 L/mol is at 0 °C and 1 bar, the IUPAC standard since 1982. Here it moves the yield from 16.2% to 16.0%. I name our course’s convention on day one and show that PV = nRT gives either value.',[2,2,2,0],'Names both conditions, shows the size of the effect, and roots it in PV = nRT.'],
+  ['Both values show up in different textbooks, so I would accept either one as long as the student is consistent. The difference in the final percent yield is tiny, under one percentage point, so it shouldn’t cost anyone points on an exam or a lab report.',[1,1,1,0],'Fair, but it never says why the two numbers differ.'],
+  ['22.4 L/mol is the molar volume of every gas at STP, so 22.7 must be a typo or a rounding error in the student’s book. I would mark the answer wrong and remind the class that 22.4 is the number to memorize for the exam.',[0,0,0,0],'22.7 L/mol is the IUPAC value at 1 bar. Marking it wrong punishes a correct student.']]},
+ x3:{q:'Follow-up: then what is the O–O bond order in ozone, and how would students predict its bond length?',a:[
+  ['Each bond is 1.5: one double and one single bond in each structure, spread over two O–O links. So the length should fall between an O–O single bond (148 pm) and O=O (121 pm), and it does: both bonds measure 128 pm. I have students predict the range before I show the data.',[2,2,2,0],'Bond order, a predicted range, and the measured 128 pm that confirms it.'],
+  ['The bond order is 1.5, so the bond length is somewhere between a single and a double bond. Students can usually get that by averaging the two resonance structures, and I would move on to the next resonance example from there.',[1,1,1,0],'Correct, but no numbers and no evidence.'],
+  ['One bond is a double bond at 121 pm and the other is a single bond at 148 pm. Resonance just means the molecule’s energy is an average of the two drawings, so the bond order of each bond stays 1 or 2, exactly as drawn.',[0,0,0,0],'Both bonds are identical at 128 pm. That is the evidence against unequal bonds.']]},
+ x4:{q:'Follow-up: show us how you actually get a pH of about 6.98.',a:[
+  ['Charge balance: [H⁺] = [Cl⁻] + [OH⁻] = 1.0 × 10⁻⁸ + Kw/[H⁺]. That gives a quadratic, x² − 1.0 × 10⁻⁸x − 1.0 × 10⁻¹⁴ = 0, so x = 1.05 × 10⁻⁷ M and pH = 6.98. The acid holds back water’s own ionization, so you can’t simply add the two sources.',[2,2,2,0],'Charge balance, the quadratic, and why simple addition fails.'],
+  ['Water contributes about 1 × 10⁻⁷ M H⁺, ten times more than the acid, so the pH has to be just under 7, about 6.98. The full calculation uses a quadratic, which is beyond most general chemistry courses, so I give students the idea only.',[1,1,1,0],'Right idea and right value, but the committee asked you to show it.'],
+  ['Add the two sources: [H⁺] = 1.0 × 10⁻⁷ + 1.0 × 10⁻⁸ = 1.1 × 10⁻⁷ M, so pH = 6.96. Water and the acid each give their own H⁺, and the total sets the pH. It’s a quick fix students can use on any very dilute acid problem.',[0,0,0,0],'Close number, wrong reasoning: the acid suppresses water’s ionization, so the two don’t simply add.']]},
+ x5:{q:'Follow-up: now you compress the same mixture to half its volume. Which way does it shift, and what happens to K?',a:[
+  ['Right, toward fewer moles of gas, and K doesn’t change; only temperature changes K. Halving the volume doubles every partial pressure, so Q becomes 2²/(2 × 2³) = 1/4 of K. Q < K, so it shifts right. I have students compute Q so Le Châtelier becomes something they can check.',[2,2,2,0],'Direction, K unchanged, and Q to prove it.'],
+  ['It shifts right, toward the side with fewer moles of gas, because Le Châtelier says the system relieves the added pressure. K stays the same. Students can count moles of gas on each side, four on the left and two on the right, to predict it every time.',[1,1,1,0],'Correct, but a rule without the Q check students can verify.'],
+  ['It shifts right, and K gets larger, since higher pressure favors the product side. That is why the Haber process runs at high pressure: the higher pressure raises the equilibrium constant, so more ammonia forms at equilibrium.',[0,0,0,0],'Pressure changes Q, not K. Only temperature changes K.']]},
+ x6:{q:'Follow-up: a reaction has ΔH = +40 kJ and ΔS = +100 J/K. Above what temperature is it spontaneous?',a:[
+  ['Above 400 K. Set ΔG = 0: T = ΔH/ΔS = 40,000 J ÷ 100 J/K = 400 K. At 400 K, ΔG is zero; above it, the −TΔS term wins. The trap is kJ against J, which gives 0.4 K. I make students write units on every line so the mismatch shows.',[2,2,2,0],'Says “above,” shows the units, and names the trap.'],
+  ['At 400 K, because 40,000 J divided by 100 J/K is 400 K. Both ΔH and ΔS are positive, so this kind of reaction only becomes spontaneous once it is hot enough, and students should know that pattern from the sign table.',[1,1,1,0],'The number is right, but at exactly 400 K ΔG = 0. It is spontaneous above 400 K.'],
+  ['Set ΔG = ΔH − TΔS = 0, so T = 40 ÷ 100 = 0.4 K. Since that is barely above absolute zero, the reaction is spontaneous at essentially any temperature, which fits with the positive entropy change driving it.',[0,0,0,0],'kJ divided by J/K: the units weren’t converted, so the answer is off by 1,000.']]},
+ x7:{q:'Follow-up: then why is the angle in H₂S only about 92°, when sulfur also has two lone pairs?',a:[
+  ['VSEPR alone predicts the same bent shape for both. Sulfur is larger, so the S–H bonding pairs sit farther apart and repel less, and sulfur barely mixes its s and p orbitals: its bonds use nearly pure 3p orbitals, which point 90° apart. I show the group trend: 104.5°, 92°, 91° for H₂O, H₂S, H₂Se.',[2,2,2,0],'Size, nearly pure p bonding, and a trend students can see.'],
+  ['Sulfur is a bigger atom than oxygen, so VSEPR doesn’t work as well for it. VSEPR gives the best predictions for second-row elements, and I tell students to expect real angles for heavier atoms to come out somewhat smaller than the model says.',[1,1,1,0],'True that VSEPR works best for row 2, but no reason why.'],
+  ['Sulfur has more lone pairs than oxygen because it sits lower in the group, and the extra lone pairs push the two hydrogens closer together. Each extra lone pair takes a few more degrees away from the ideal 109.5° angle.',[0,0,0,0],'Both have exactly two lone pairs on the central atom.']]},
+ x8:{q:'Follow-up: if a catalyst doesn’t change K, why does every ammonia plant use one?',a:[
+  ['Speed. Making ammonia is exothermic, so a lower temperature gives a larger K but a painfully slow rate. The catalyst lets plants run at a moderate temperature, around 400–450 °C, and still reach equilibrium fast enough to be practical. I put the trade-off on a graph of yield against temperature.',[2,2,2,0],'Ties the catalyst to the temperature trade-off that makes it worth paying for.'],
+  ['Because it speeds up the reaction, so the plant can make ammonia faster. Time is money in industry, so even though the catalyst doesn’t change how much ammonia you get at equilibrium, it helps the plant make more product every day with the same equipment.',[1,1,1,0],'True, but it misses why speed matters so much here: the temperature trade-off.'],
+  ['Because the catalyst raises the yield of ammonia. It lowers the activation energy of the forward reaction, so more of the nitrogen and hydrogen turns into product before the reaction stops, which is why every plant pays for one.',[0,0,0,0],'A catalyst lowers both activation energies equally. The yield at equilibrium doesn’t change.']]},
+ x9:{q:'Follow-up: then why does water boil at 100 °C while H₂S, a heavier molecule, boils near −60 °C?',a:[
+  ['Water molecules hydrogen-bond to each other; H₂S molecules have only weak dipole–dipole forces and dispersion. Down the group, H₂S, H₂Se and H₂Te boil higher as they get heavier, so by that trend water should boil near −80 °C. Its 100 °C is the hydrogen bonding. I show the graph.',[2,2,2,0],'Hydrogen bonding plus the group trend that shows how unusual water is.'],
+  ['Water can hydrogen-bond and H₂S can’t, because oxygen is far more electronegative than sulfur. That one difference outweighs the extra mass of H₂S, and students can remember it with the rule that N, O and F are the hydrogen-bonding atoms.',[1,1,1,0],'Correct, but no trend or numbers to show the size of the effect.'],
+  ['The O–H bond is much stronger than the S–H bond, so it takes more energy to pull water molecules apart when it boils. A stronger covalent bond means a higher boiling point, which is why water boils so much higher than H₂S.',[0,0,0,0],'The same misconception again: boiling separates molecules. It doesn’t break covalent bonds.']]},
+ x10:{q:'Follow-up: how many moles of electrons move per mole of MnO₄⁻, and how does that show up in a titration problem?',a:[
+  ['Five: Mn goes from +7 to +2, which is why five Fe²⁺ each give up one electron. In a titration, mol Fe²⁺ = 5 × mol MnO₄⁻ at the endpoint. Permanganate is its own indicator: the first pink that lasts means the Fe²⁺ is gone. I have students find the 5 from oxidation numbers first.',[2,2,2,0],'Five electrons, the 5 : 1 mole ratio, and the endpoint students will see.'],
+  ['Five electrons, since manganese goes from +7 in permanganate to +2. Students can find the oxidation numbers first and use the change to see how many electrons each half-reaction moves, which also helps them check their balanced equation.',[1,1,1,0],'Right count, but it doesn’t answer the titration half.'],
+  ['One electron, because each Fe²⁺ loses one electron to become Fe³⁺. In a titration, that makes it a one-to-one reaction, so moles of MnO₄⁻ at the endpoint equal moles of Fe²⁺, the same as an HCl and NaOH titration.',[0,0,0,0],'Each MnO₄⁻ takes 5 electrons, so the ratio is 5 Fe²⁺ to 1 MnO₄⁻, not 1 : 1.']]},
+ x11:{q:'Follow-up: a gas at 20 °C is heated at constant pressure until its volume doubles. What is the final temperature in °C?',a:[
+  ['Convert first: 20 °C = 293 K. Doubling the volume at constant pressure doubles the kelvin temperature, to 586 K, which is 313 °C. The trap answer is 40 °C. I have students estimate first: doubling from 293 K has to mean hundreds of degrees, not twenty.',[2,2,2,0],'The right answer, and it names and heads off the trap.'],
+  ['313 °C. Add 273 to get 293 K, double it to 586 K, and subtract 273. It’s a standard Charles’s law problem, so I would assign a few more like it for homework and move on to Boyle’s law next.',[1,1,1,0],'Correct steps, but nothing about the 40 °C trap students fall into.'],
+  ['40 °C. Volume is directly proportional to temperature, so doubling the volume doubles the temperature from 20 °C to 40 °C. That’s Charles’s law, V₁/T₁ = V₂/T₂, and with the numbers plugged in it works out neatly.',[0,0,0,0],'Charles’s law needs kelvins: 20 °C to 40 °C is only about a 7% volume increase.']]},
+ x12:{q:'Follow-up: which has the lower pH, 0.10 M acetic acid or 0.0010 M HCl?',a:[
+  ['The acetic acid, barely. With Ka = 1.8 × 10⁻⁵, [H⁺] ≈ √(1.8 × 10⁻⁵ × 0.10) = 1.3 × 10⁻³ M, so pH ≈ 2.87. The HCl is fully ionized: [H⁺] = 1.0 × 10⁻³ M, pH = 3.00. A weak acid can be more acidic than a dilute strong one. I let students guess first.',[2,2,2,0],'Does the math and lands the surprise: here the weak acid wins.'],
+  ['You can’t tell from strength alone: acetic acid is weak, but it is a hundred times more concentrated. You would have to calculate both pH values with the Ka of acetic acid to know, so I would have students set up an ICE table for it.',[1,1,1,0],'The right instinct, but the committee wanted the answer.'],
+  ['The HCl, because it is a strong acid and acetic acid is weak. A strong acid ionizes completely, so it always produces more H⁺ ions than a weak acid does, no matter what the concentrations are. That’s what makes it strong.',[0,0,0,0],'Concentration matters too: here acetic acid gives 1.3 × 10⁻³ M H⁺, more than the HCl.']]},
+ x13:{q:'Follow-up: what does that rigid, flat peptide bond mean for the shape of a protein?',a:[
+  ['The backbone becomes a chain of flat amide units that can only rotate at the bonds to the alpha carbon, the φ and ψ angles. That limits which shapes are possible, and the α-helix and β-sheet are the patterns those angles allow. A paper chain of flat cards, hinged at the corners, shows it.',[2,2,2,0],'Names where rotation is still allowed and links it to helices and sheets.'],
+  ['It makes the protein backbone stiffer, which helps proteins hold their shape once they fold. That stiffness is part of why proteins have well-defined structures, so I mention it when we get to protein structure later in the course, next to hydrogen bonding.',[1,1,1,0],'True, but vague: where can the backbone still rotate?'],
+  ['It means the backbone can’t bend at all, so a protein gets its shape only from its side chains folding around a straight backbone. That’s why the order of the side chains, the primary structure, decides how a protein folds.',[0,0,0,0],'The backbone does bend, at the bonds to the alpha carbon. That is how helices and sheets form.']]},
+ x14:{q:'Follow-up: when 1 mol of CH₄ burns at 25 °C to make liquid water, is ΔH larger or smaller in size than ΔU, and by about how much?',a:[
+  ['Gas moles go from 3 to 1, so Δn = −2. ΔH = ΔU + ΔnRT = ΔU − 2(8.314)(298) ≈ ΔU − 5.0 kJ, so ΔH is about 5 kJ more negative: about −890 kJ against −885 kJ. The atmosphere does work on the shrinking system. I show it as a piston moving in.',[2,2,2,0],'Gets Δn right, the size, and the direction.'],
+  ['They differ by ΔnRT, which works out to only a few kilojoules here, a small fraction of the roughly −890 kJ released. So for combustion the two are close, and I tell students the difference mainly matters when the moles of gas change a lot.',[1,1,1,0],'The right idea, but no sign and no number, and the question asked for both.'],
+  ['They’re equal. Three moles of reactants make three moles of products (one CO₂ and two H₂O), so the moles of gas don’t change, Δn = 0, and no pressure–volume work is done. ΔH and ΔU come out exactly the same.',[0,0,0,0],'The water is liquid, so only 1 mol of gas forms from 3: Δn = −2.']]}};
+const CATS={fit:['🏫 Why here?','Fit and motivation'],teach:['🧑‍🏫 Teaching','Learning, checks, reflection'],equity:['🌉 Equity and students','Gaps, belonging, access'],chem:['⚗️ Chemistry teaching','Stoichiometry, nursing, OER, labs'],expert:['🔥 Chemistry expertise','Hard content questions, with follow-ups'],scenario:['🎬 Scenarios','Surprises: cheating, spills, a student in crisis'],safety:['🥽 Lab safety','Goggles, first lab, spills'],college:['🤝 Colleagues and college','Service and teamwork'],close:['❓ Your questions','The last question']};
+const HINT_CAT={scenario:'Look for the safe, fair first step, a conversation with the people involved, the college’s own process, and a fix so it doesn’t happen again.',fit:'Look for a teaching-first reason tied to these students, with a real example.',teach:'Look for what students do, how the instructor checks, and what changed.',equity:'Look for data, an action in the instructor’s control, and a check on whether it worked.',chem:'Look for one clear method, links to students’ goals, and practice before students work alone.',expert:'Every answer sounds sure of itself. Check the chemistry first, then whether it answers every part, then how it would be taught.',safety:'Safety first, right away. Then the cause, and teaching from it.',college:'Look for a specific way to serve or work with others.',close:'Ask about students or support, not salary.'};
 
 /* Demo Planner: segments and topics */
 const SEGS=[
@@ -559,8 +646,10 @@ function cycleEnd(m){const avg=(m.p+m.c+m.f)/3;return avg>=75?{stars:3,t:'🎉 O
 
 /* Mock Interview: score picks on the rubric */
 /* Mock Interview: missed questions first, and at least `need` hard chemistry-expertise questions in every set of 6 */
-const mockPick=(missed,rest,need=2)=>{const pool=[...missed,...rest],items=pool.slice(0,6),ex=pool.filter(q=>q.cat==='expert'&&!items.includes(q));
+const mockPick=(missed,rest,need=2,n=6)=>{const pool=[...missed,...rest],items=pool.slice(0,n),ex=pool.filter(q=>q.cat==='expert'&&!items.includes(q));
  for(let j=items.length-1;j>=0&&ex.length&&items.filter(q=>q.cat==='expert').length<need;j--)if(items[j].cat!=='expert')items[j]=ex.shift();return items};
+/* Prep room: 5 questions on the prep sheet (2+ expertise, no scenarios), then one surprise scenario at the table at position pos */
+const prepPick=(missed,rest,scen,pos)=>{const noS=q=>q.cat!=='scenario',prep=mockPick(missed.filter(noS),rest.filter(noS),2,5),items=prep.slice();items.splice(pos,0,scen);return {prep,items}};
 function scoreMock(picks){const tot=[0,0,0,0];picks.forEach(r=>r.forEach((v,i)=>tot[i]+=v));const sum=tot.reduce((a,b)=>a+b,0),max=picks.length*8;
  return {tot,sum,max,stars:sum>=max*5/6?3:sum>=max*2/3?2:sum>=max/2?1:0}}
 const starsFor=(right,n)=>n?(right===n?3:right>=n*2/3?2:right>=n/3?1:0):0;
@@ -571,10 +660,10 @@ const GAME_ID='facultypath',GAME_KEY='itsdrdan-facultypath';
 const MODES=[
  {id:'path',title:'The Path',short:'8 stops from posting to tenure',icon:'🗺️',mb:'#efe9ff',ma:'#8c7bd6',group:'Learn'},
  {id:'packet',title:'Packet Clinic',short:'Pick the stronger paragraph',icon:'📝',mb:'#e6f2ff',ma:'#5a9bd0',group:'Practice'},
- {id:'interview',title:'Interview Room',short:'Committee questions + rubric',icon:'🎤',mb:'#e6f6f2',ma:'#43a596',group:'Practice'},
+ {id:'interview',title:'Interview Room',short:'Questions, follow-ups + rubric',icon:'🎤',mb:'#e6f6f2',ma:'#43a596',group:'Practice'},
  {id:'demo',title:'Demo Planner',short:'Plan a 15–20 min teaching demo',icon:'🧪',mb:'#fff3dd',ma:'#d99a3a',group:'Practice'},
  {id:'cycle',title:'Full Hiring Cycle',short:'One story from posting to offer',icon:'🏁',mb:'#fdeeed',ma:'#d9776f',group:'Test yourself'},
- {id:'mock',title:'Mock Interview',short:'6 timed questions, 2+ hard chemistry',icon:'⏱️',mb:'#f0f2f5',ma:'#4c6170',group:'Test yourself'}];
+ {id:'mock',title:'Mock Interview',short:'Prep room, 6 questions, follow-ups',icon:'⏱️',mb:'#f0f2f5',ma:'#4c6170',group:'Test yourself'}];
 const GROUPS=['Learn','Practice','Test yourself'];
 const REFERENCE=[
  ['Minimum qualifications','The current edition of the Chancellor’s Office handbook <i>Minimum Qualifications for Faculty and Administrators in California Community Colleges</i> (Disciplines List) at <a href="https://www.cccco.edu" target="_blank" rel="noopener">cccco.edu</a>. The Academic Senate (<a href="https://www.asccc.org" target="_blank" rel="noopener">asccc.org</a>) recommends changes to it.'],
@@ -693,26 +782,56 @@ function writeRender(){stage(`<p class="prompt">✍️ ${WRITE_Q}</p><p class="t
  $('copyBtn').onclick=()=>{const t=$('draft').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied!'),()=>{$('draft').select();toast('Select all and copy')})}}
 
 /* ---------- 🎤 Interview Room ---------- */
-function iqMenu(){const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id));
+const styleChips=()=>`<div class="chips" role="group" aria-label="How to answer">${[['pick','🎯 Pick the best'],['own','✍️ Answer it myself']].map(([k,l])=>{const on=(ui.style==='own')===(k==='own');return `<button type="button" class="chip ${on?'on':''}" aria-pressed="${on}" data-style="${k}">${l}</button>`}).join('')}</div>`;
+function wireStyle(re){$('stage').querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{ui.style=b.dataset.style;saveUI();re()})}
+function iqMenu(){stopTimer();const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id));
  const list=Object.entries(CATS).map(([c,[t,s]])=>({id:c,t,s:s+` • ${IQ.filter(q=>q.cat===c).length} question${IQ.filter(q=>q.cat===c).length>1?'s':''}`,star:J.stars['iq:'+c]}));
- if(ms.length)list.unshift({id:'_miss',t:`🔁 My misses (${ms.length})`,s:'Questions where you didn’t pick the strongest answer',noStar:1});
- roundMenu('Read the committee’s question. Tap the answer that would score highest. Then see the rubric for all three.',list,id=>{const items=id==='_miss'?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat===id);
-  S.round={kind:'iq',key:id==='_miss'?null:'iq:'+id,items:shuf(items),i:0,right:0};iqItem()})}
+ if(ms.length)list.unshift({id:'_miss',t:`🔁 My misses (${ms.length})`,s:'Questions where you didn’t give the strongest answer',noStar:1});
+ roundMenu(ui.style==='own'?'Answer each question yourself, out loud or in notes, with a 3-minute guide timer. Then compare with the strong answer and score yourself on the rubric.':'Read the committee’s question. Tap the answer that would score highest. Then see the rubric for all three.',list,id=>{const items=id==='_miss'?IQ.filter(q=>ms.includes(q.id)):IQ.filter(q=>q.cat===id);
+  S.round={kind:'iq',key:id==='_miss'?null:'iq:'+id,items:shuf(items),i:0,right:0};iqItem()});
+ $('stage').insertAdjacentHTML('afterbegin',styleChips());wireStyle(iqMenu)}
 function rubricTable(q,picked){return `<table class="rub"><thead><tr><th>Answer</th>${RUBRIC.map(([,l])=>`<th title="${l}">${l.split(' ')[0]}</th>`).join('')}<th>Total</th></tr></thead><tbody>${S.ord.map((k,n)=>{const r=q.a[k][1],t=r.reduce((a,b)=>a+b,0);
   return `<tr class="${k===picked?'me':''}"><td>${'ABC'[n]} ${['😬 weak','🤔 okay','💪 strong'][tierOf(r)]}${k===picked?' (you)':''}</td>${r.map(v=>`<td><span class="dots" aria-label="${v} of 2">${'<i class="f"></i>'.repeat(v)}${'<i></i>'.repeat(2-v)}</span></td>`).join('')}<td><b>${t}/8</b></td></tr>`}).join('')}</tbody></table>
   <p class="tip">${RUBRIC.map(([,l])=>l).join(' · ')}</p>`}
-function iqQuestionHTML(q,head){return `<p class="tip">${head}</p><div class="qbox"><b>Committee:</b> “${q.q}”</div><p class="tip">🗣️ Try saying your own answer out loud first. Then pick the one that would score highest.</p>
- <div class="options one">${S.ord.map((k,n)=>`<button type="button" class="opt para" data-k="${k}"><span class="L">${'ABC'[n]}</span><span>${q.a[k][0]}</span></button>`).join('')}</div>`}
-function iqItem(){const R=S.round,q=R.items[R.i];S.ord=shuf([0,1,2]);S.answered=false;
- stage(iqQuestionHTML(q,`${CATS[q.cat][0]} • ${R.i+1} of ${R.items.length}`)+`<div class="row">${hintBtn}<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button></div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
- wireHint(HINT_CAT[q.cat]);$('backBtn').onclick=iqMenu;
- $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.answered)return;S.answered=true;const k=+b.dataset.k,tier=tierOf(q.a[k][1]),ok=tier===2;
-  markIq(q,k);if(ok)R.right++;award(true,ok);track({topic:'Interview: '+CATS[q.cat][0],correct:ok,slip:ok?'':['weak','okay'][tier]});saveMiss('iq',q.id,!ok);
-  const best=q.a.findIndex(a=>tierOf(a[1])===2);
-  $('out').className='fb '+['bad','mid','good'][tier];$('out').innerHTML=`<b>${['😬 Weak answer.','🤔 Okay, but it leaves points on the table.','💪 Strongest answer!'][tier]}</b> ${q.a[k][2]}${ok?'':`<br><b>Why the strongest scores higher:</b> ${q.a[best][2]}`}`+rubricTable(q,k);
-  nextBtn(R,iqItem,iqMenu)})}
+function startTimer(sec,onEnd){stopTimer();let t=sec;
+ const show=()=>{const e=$('tm');if(!e){stopTimer();return false}const s=Math.max(0,t);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');e.classList.toggle('low',t<=Math.max(10,sec/6));return true};
+ if(show())TM=setInterval(()=>{t--;if(!show())return;if(t<=0){stopTimer();if(onEnd)onEnd()}},1000)}
+/* One committee question, in either style. o.done gets [{r,tier}] for it, plus its follow-up if it has one. */
+function askQ(q,o){const own=ui.style==='own',ord=shuf([0,1,2]);S.ord=ord;S.answered=false;
+ const best=q.a.findIndex(a=>tierOf(a[1])===2),weak=q.a.findIndex(a=>tierOf(a[1])===0);
+ const top=(o.count||o.limit)?`<div class="toprow"><span class="tip">${o.count||''}</span>${o.limit?'<span class="timer" id="tm" role="timer"></span>':''}</div>`:'';
+ const notes=o.notes?`<details class="notes" open><summary>📝 Your prep notes</summary><div>${esc(o.notes)}</div></details>`:'';
+ const body=own?`<p class="tip">🗣️ Answer out loud or jot bullet points, the way you would at the table.</p><textarea class="write own" id="ownTxt" autocomplete="off" aria-label="Your answer" placeholder="Bullet points are fine"></textarea><div class="row"><button type="button" class="btn dd-btn" id="showBtn">Show the strong answer</button></div>`
+  :`<p class="tip">🗣️ Try saying your own answer out loud first. Then pick the one that would score highest.</p><div class="options one">${ord.map((k,n)=>`<button type="button" class="opt para" data-k="${k}"><span class="L">${'ABC'[n]}</span><span>${q.a[k][0]}</span></button>`).join('')}</div>`;
+ stage(top+`<p class="tip">${o.head}</p><div class="qbox"><b>Committee:</b> “${q.q}”</div>${notes}`+body+`<div class="row">${hintBtn}${o.back?'<button type="button" class="btn dd-btn-quiet" id="backBtn">← All rounds</button>':''}</div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
+ wireHint(HINT_CAT[q.cat]);if(o.back)$('backBtn').onclick=iqMenu;
+ function finish(r,tier,slip){award(true,tier===2);track({topic:o.topic+CATS[q.cat][0]+(o.fu?' (follow-up)':''),correct:tier===2,slip:tier===2?'':slip});
+  const res={r,tier},f=!o.fu&&FOLLOW[q.id];if(!f)return o.done([res]);
+  $('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">🔁 Committee follow-up →</button></div>`;
+  $('nextBtn').onclick=()=>{askQ({id:q.id,cat:q.cat,q:f.q,a:f.a},Object.assign({},o,{fu:true,notes:'',head:'🔁 The chemistry professor follows up',done:rs=>o.done([res].concat(rs))}));goTop()};
+  reveal($('nextBtn'),$('stage').querySelector('.qbox'))}
+ function pickIt(k){if(S.answered)return;S.answered=true;stopTimer();const r=k<0?[0,0,0,0]:q.a[k][1],tier=tierOf(r);
+  if(k>=0)markIq(q,k);else $('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(tierOf(q.a[+x.dataset.k][1])===2)x.classList.add('right')});
+  $('out').className='fb '+['bad','mid','good'][tier];
+  $('out').innerHTML=(k<0?'<b>⏱️ Time’s up.</b> In a real interview, a short complete answer beats a long unfinished one. '+mcard('time'):`<b>${['😬 Weak answer.','🤔 Okay, but it leaves points on the table.','💪 Strongest answer!'][tier]}</b> ${q.a[k][2]}${tier===2?'':`<br><b>Why the strongest scores higher:</b> ${q.a[best][2]}`}`)+rubricTable(q,k);
+  finish(r,tier,k<0?'time':['weak','okay'][tier])}
+ function showIt(late){if(S.answered)return;S.answered=true;stopTimer();$('ownTxt').readOnly=true;$('showBtn').disabled=true;const sb=q.a[best][1],me=[null,null,null,null];
+  $('out').className='fb';
+  $('out').innerHTML=(late?'<p><b>⏱️ Time.</b> The committee moves on. Score what you said so far.</p>':'')+`<div class="model"><b>💪 Strong answer</b><p>${q.a[best][0]}</p><small>${q.a[best][2]}</small></div><div class="model trap"><b>😬 The trap</b><p>${q.a[weak][0]}</p><small>${q.a[weak][2]}</small></div>
+   <p><b>Score your own answer</b>, one tap per line: 0 = missing, 1 = partly, 2 = fully. If any fact was wrong, 🎯 gets 0. The strong answer scores ${RUBRIC.map(([,l],i)=>l.split(' ')[0]+' '+sb[i]).join(', ')}.</p>
+   <div class="selfscore">${RUBRIC.map(([,l],i)=>`<div class="ssrow"><span>${l}</span><span class="seg3" role="group" aria-label="${l}">${[0,1,2].map(v=>`<button type="button" class="ss" data-i="${i}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</span></div>`).join('')}</div><div id="ssOut"></div>`;
+  $('out').querySelectorAll('.ss').forEach(b=>b.onclick=()=>{if(me.every(v=>v!==null))return;me[+b.dataset.i]=+b.dataset.v;b.parentNode.querySelectorAll('.ss').forEach(x=>x.setAttribute('aria-pressed',x===b));
+   if(me.some(v=>v===null))return;$('out').querySelectorAll('.ss').forEach(x=>x.disabled=true);const tier=tierOf(me),t=me.reduce((a,v)=>a+v,0);
+   $('out').className='fb '+['bad','mid','good'][tier];
+   $('ssOut').innerHTML=`<p><b>${['😬 Weak','🤔 Okay','💪 Strong'][tier]}: ${t}/8.</b> ${tier===2?'Committee-ready.':'Compare yours with the strong answer line by line, then try again from 🔁 My misses.'}</p>`;
+   finish(me,tier,['weak','okay'][tier]||'')});
+  reveal($('out'),$('stage').querySelector('.qbox'))}
+ if(own)$('showBtn').onclick=()=>showIt(false);else $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickIt(+b.dataset.k));
+ if(o.limit)startTimer(o.limit,o.auto?()=>own?showIt(true):pickIt(-1):null)}
+function iqItem(){const R=S.round,q=R.items[R.i];
+ askQ(q,{head:`${CATS[q.cat][0]} • ${R.i+1} of ${R.items.length}`,back:1,limit:ui.style==='own'?180:0,topic:'Interview: ',done:rs=>{const ok=rs.every(x=>x.tier===2);if(ok)R.right++;saveMiss('iq',q.id,!ok);
+  if(!ok&&rs[0].tier===2)toast('The follow-up counts too: this one goes to 🔁 My misses.');nextBtn(R,iqItem,iqMenu)}})}
 function markIq(q,k){$('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;const kk=+x.dataset.k,t=tierOf(q.a[kk][1]);if(kk===k||t===2)x.classList.add(['wrong','okay','right'][t]);else x.style.opacity=.65})}
-
 /* ---------- 🧪 Demo Planner ---------- */
 function demoRender(){const D=J.demo,T=TOPICS[D.topic]||TOPICS.limit,min=D.plan.reduce((a,id)=>a+(SEGS.find(s=>s.id===id)||{min:0}).min,0);
  const segHTML=(s,extra)=>`<span><b>${s.t}</b>${SEG_SHOW[s.id]?`<small>${T[SEG_SHOW[s.id]]}</small>`:''}</span><span class="m">${s.min} min</span>${extra||''}`;
@@ -762,25 +881,27 @@ function cycleFinish(){const C=S.c,e=cycleEnd(C.m);setStars('cycle',e.stars);if(
 
 /* ---------- ⏱️ Mock Interview ---------- */
 let TM=null;function stopTimer(){if(TM){clearInterval(TM);TM=null}}
-function mockStart(){const timerOn=ui.timer!==false;
- stage(`<div class="scene"><h3>⏱️ Mock Interview</h3><p>Six committee questions, with the ones you missed before first. At least two are hard chemistry content questions, the kind a chemistry professor on the committee asks. Pick the strongest answer. Scores add up on the rubric: 8 points a question, 48 in all.</p><p class="tip">Timer: 60 seconds a question. In a real interview you’d talk for 2–4 minutes; here you’re choosing, so it’s shorter.</p></div>
- <div class="row"><button type="button" class="btn dd-btn" id="go">Start the mock interview →</button><button type="button" class="btn dd-btn-quiet" id="tmBtn" aria-pressed="${timerOn}">⏱️ Timer: ${timerOn?'on':'off'}</button></div>`);
- $('tmBtn').onclick=()=>{ui.timer=!timerOn;saveUI();mockStart()};
+function mockStart(){stopTimer();const timerOn=ui.timer!==false,own=ui.style==='own';
+ stage(styleChips()+`<div class="scene"><h3>⏱️ Mock Interview</h3><p>First the 🗂️ prep room: five questions to make notes on. Then six questions at the table, with the ones you missed before first. At least two are hard chemistry content questions, and the chemistry professor follows up on each one. One question won’t be on your prep sheet. ${own?'Answer each one yourself, then score yourself on the rubric.':'Pick the strongest answer.'} Every question and follow-up is worth 8 rubric points.</p>
+ <p class="tip">${timerOn?`Timer: 15 minutes to prep, then ${own?'3 minutes a question, about what a real answer takes.':'60 seconds a question. In a real interview you’d talk for 2–4 minutes; here you’re choosing, so it’s shorter.'}`:'Timer off.'}</p></div>
+ <div class="row"><button type="button" class="btn dd-btn" id="go">Go to the prep room →</button><button type="button" class="btn dd-btn-quiet" id="tmBtn" aria-pressed="${timerOn}">⏱️ Timer: ${timerOn?'on':'off'}</button></div>`);
+ wireStyle(mockStart);$('tmBtn').onclick=()=>{ui.timer=!timerOn;saveUI();mockStart()};
  $('go').onclick=()=>{const ms=missList('iq').filter(id=>IQ.some(q=>q.id===id)),missed=shuf(IQ.filter(q=>ms.includes(q.id))),rest=shuf(IQ.filter(q=>!ms.includes(q.id)));
-  S.mk={items:mockPick(missed,rest),i:0,picks:[]};mockItem();goTop()}}
-function mockItem(){const M=S.mk,q=M.items[M.i],timerOn=ui.timer!==false;S.ord=shuf([0,1,2]);S.answered=false;
- stage(`<div class="toprow"><span class="tip">Question ${M.i+1} of ${M.items.length}</span>${timerOn?`<span class="timer" id="tm" role="timer">1:00</span>`:''}</div>`+iqQuestionHTML(q,CATS[q.cat][0])+`<div class="row">${hintBtn}</div><div id="hintOut"></div><div id="out" class="fb" role="status"></div><div id="nextRow"></div>`);
- wireHint(HINT_CAT[q.cat]);
- const pickIt=k=>{if(S.answered)return;S.answered=true;stopTimer();const r=k<0?[0,0,0,0]:q.a[k][1],tier=tierOf(r);M.picks.push(r);
-  if(k>=0)markIq(q,k);else $('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(tierOf(q.a[+x.dataset.k][1])===2)x.classList.add('right')});
-  award(true,tier===2);track({topic:'Mock: '+CATS[q.cat][0],correct:tier===2,slip:k<0?'time':tier===2?'':['weak','okay'][tier]});saveMiss('iq',q.id,tier!==2);
-  $('out').className='fb '+['bad','mid','good'][tier];$('out').innerHTML=(k<0?'<b>⏱️ Time’s up.</b> In a real interview, a short complete answer beats a long unfinished one. '+mcard('time'):`<b>${['😬 Weak.','🤔 Okay.','💪 Strongest!'][tier]}</b> ${q.a[k][2]}`)+rubricTable(q,k);
+  const sc=shuf(IQ.filter(q=>q.cat==='scenario')).sort((a,b)=>ms.includes(b.id)-ms.includes(a.id)),p=prepPick(missed,rest,sc[0],1+Math.floor(Math.random()*4));
+  S.mk={items:p.items,prep:p.prep,i:0,picks:[],fu:0,notes:{}};prepRender();goTop()}}
+function prepRender(){const M=S.mk,timerOn=ui.timer!==false;
+ stage(`<div class="toprow"><span class="tip">🗂️ Prep room • ${M.prep.length} questions</span>${timerOn?'<span class="timer" id="tm" role="timer"></span>':''}</div><div class="scene"><p style="margin-top:0">Many colleges hand you the questions 10–15 minutes before the interview. For each one, jot a structure and one example, not a script. Your notes come into the room with you. Expect a question at the table that isn’t on this sheet.</p></div>
+ ${M.prep.map((q,n)=>`<div class="prepq"><p><b>${n+1}.</b> ${q.q}</p><textarea class="write prep" autocomplete="off" data-id="${q.id}" aria-label="Notes for question ${n+1}" placeholder="Notes"></textarea></div>`).join('')}
+ <div class="row"><button type="button" class="btn dd-btn dd-wide" id="go">I’m ready: start the interview →</button></div>`);
+ const go=()=>{stopTimer();$('stage').querySelectorAll('textarea.prep').forEach(x=>{if(x.value.trim())M.notes[x.dataset.id]=x.value.trim()});mockItem();goTop()};
+ $('go').onclick=go;if(timerOn)startTimer(900,go)}
+function mockItem(){const M=S.mk,q=M.items[M.i],timerOn=ui.timer!==false,own=ui.style==='own',surprise=!M.prep.includes(q);
+ askQ(q,{head:(surprise?'📩 Not on your prep sheet • ':'')+CATS[q.cat][0],count:`Question ${M.i+1} of ${M.items.length}`,limit:timerOn?(own?180:60):0,auto:1,topic:'Mock: ',notes:M.notes[q.id],done:rs=>{
+  rs.forEach(x=>M.picks.push(x.r));M.fu+=rs.length-1;saveMiss('iq',q.id,!rs.every(x=>x.tier===2));
   const last=M.i===M.items.length-1;$('nextRow').innerHTML=`<div class="row"><button type="button" class="btn dd-btn dd-wide" id="nextBtn">${last?'See my scorecard →':'Next question →'}</button></div>`;
-  $('nextBtn').onclick=()=>{if(last)return mockDone();M.i++;mockItem();goTop()};reveal($('nextBtn'),$('stage').querySelector('.qbox'))};
- $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickIt(+b.dataset.k));
- if(timerOn){let t=60;TM=setInterval(()=>{t--;const e=$('tm');if(!e){stopTimer();return}e.textContent='0:'+String(Math.max(0,t)).padStart(2,'0');e.classList.toggle('low',t<=10);if(t<=0)pickIt(-1)},1000)}}
+  $('nextBtn').onclick=()=>{if(last)return mockDone();M.i++;mockItem();goTop()};reveal($('nextBtn'),$('stage').querySelector('.qbox'))}})}
 function mockDone(){const r=scoreMock(S.mk.picks);setStars('mock',r.stars);if(r.stars===3)bigParty();
- stage(`<div class="fb ${r.stars===3?'good':r.stars===2?'mid':'bad'}" style="font-size:18px"><b>${stars(r.stars)} ${r.sum} of ${r.max} points</b></div>
+ stage(`<div class="fb ${r.stars===3?'good':r.stars===2?'mid':'bad'}" style="font-size:18px"><b>${stars(r.stars)} ${r.sum} of ${r.max} points</b></div><p class="tip">${S.mk.items.length} questions and ${S.mk.fu} follow-up${S.mk.fu===1?'':'s'}, 8 points each.</p>
  <table class="rub"><thead><tr><th>Rubric line</th><th>Points</th></tr></thead><tbody>${RUBRIC.map(([,l],i)=>`<tr><td>${l}</td><td><b>${r.tot[i]}</b> / ${S.mk.picks.length*2}</td></tr>`).join('')}</tbody></table>
  <p>${(()=>{const lo=r.tot.indexOf(Math.min(...r.tot));return `Lowest line: <b>${RUBRIC[lo][1]}</b>. ${['Answer every part of each question, briefly.','Center what students do and learn.','Bring one real example to every answer.','Tie answers to community college students and equity.'][lo]}`})()}</p>
  <div class="row"><button type="button" class="btn dd-btn dd-wide" id="again">↺ New mock interview</button></div>`);$('again').onclick=()=>{mockStart();goTop()};goTop()}
@@ -796,7 +917,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key==='Enter'&&!/^(BUTTON|SUMMARY|A)$/.test(t)){const nb=$('nextBtn');if(nb){e.preventDefault();nb.click()}}});
 const TOUR_STEPS=[
  ['#modes','Go in order: The Path teaches the hiring steps, then practice the packet, interview and demo, then test yourself.'],
- ['#stage','Tap your best choice. Every choice explains itself, right or wrong.'],
+ ['#stage','Tap your best choice. Every choice explains itself, right or wrong. In the Interview Room and Mock Interview, ✍️ Answer it myself hides the choices: you answer first, then score yourself.'],
  ['#hintBtn','Stuck? 💡 Hint gives a nudge.'],
  ['#refPanel','Rules differ by district and change. Check these sources before you apply.'],
  ['#mistPanel','The most common mistakes. Your wrong picks point to these cards.'],
