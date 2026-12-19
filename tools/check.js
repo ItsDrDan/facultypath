@@ -79,7 +79,7 @@ for (const q of EX) {   /* expertise is the hard round: no length tell at all */
 const ans = id => K.IQ.find(q => q.id === id).a.map(a => a[0]).join(' ');
 const r1 = (x, d) => x.toFixed(d), nE = 240.0 / (2 * 12.011 + 6 * 1.008), nO = 480.0 / 31.998;
 const nums = {x1: [r1(nE, 2) + ' mol', r1(nO, 1) + ' mol', r1(nE * 3.5, 1) + ' mol'],
-  x2: [r1(nO * 4 / 7, 2) + ' mol', r1(nO * 4 / 7 * 22.4, 0) + ' L', r1(31.2 / (nO * 4 / 7 * 22.4) * 100, 1) + '%', r1(nE * 2 * 22.4, 0) + ' L', r1(31.2 / (nE * 2 * 22.4) * 100, 2) + '%'],
+  x2: [r1(nO * 4 / 7, 2) + ' mol', r1(nO * 4 / 7 * 22.4, 0) + ' L', r1(31.0 / (nO * 4 / 7 * 22.4) * 100, 1) + '%', r1(nE * 2 * 22.4, 0) + ' L', r1(31.0 / (nE * 2 * 22.4) * 100, 2) + '%'],
   x4: [r1(-Math.log10((1e-8 + Math.sqrt(1e-16 + 4e-14)) / 2), 2)],
   x10: ['+' + (5 * 2 - 1 + 8), '+' + (5 * 3 + 2)],
   x11: [r1((293 / 283 - 1) * 100, 1) + '%']};
@@ -106,7 +106,7 @@ for (const [id, f] of Object.entries(K.FOLLOW)) {
 const fans = id => K.FOLLOW[id].a.map(a => a[0]).join(' ');
 const nEu = nO * 2 / 7, H = (1e-8 + Math.sqrt(1e-16 + 4e-14)) / 2, hA = Math.sqrt(1.8e-5 * 0.10);
 const fnums = {x1: [r1(nEu, 2) + ' mol', r1(nE - nEu, 2) + ' mol', r1((nE - nEu) * 30.07, 0) + ' g'],
-  x2: [r1(31.2 / (nO * 4 / 7 * 22.4) * 100, 1) + '%', r1(31.2 / (nO * 4 / 7 * 22.7) * 100, 1) + '%'],
+  x2: [r1(31.0 / (nO * 4 / 7 * 22.4) * 100, 1) + '%', r1(31.0 / (nO * 4 / 7 * 22.7) * 100, 1) + '%'],
   x4: [r1(H / 1e-7, 2) + ' × 10⁻⁷', r1(-Math.log10(H), 2), r1(-Math.log10(1.1e-7), 2)],
   x5: [String(2 ** 2 / (2 * 2 ** 3) === 0.25 ? '1/4' : 'BAD')],
   x6: [String(40000 / 100) + ' K', String(40 / 100) + ' K'],
